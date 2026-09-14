@@ -201,9 +201,9 @@
 
     <!-- 顶部导航栏 -->
     <header class="top-nav">
-        <div class="logo" onclick="window.location.href = 'tiku_pc.html'">
-            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=red%20background%20with%20white%20chinese%20characters%20%E5%BA%93%E8%AF%BE%20with%20registered%20trademark%20symbol%20simple%20clean%20logo&image_size=square" alt="库课网校" />
-            <span style="font-weight: bold; color: #333; margin-left: 8px;">库课网校</span>
+        <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
+            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=red%20background%20with%20white%20chinese%20characters%20%E5%BA%93%E8%AF%BE%20with%20registered%20trademark%20symbol%20simple%20clean%20logo&image_size=square" alt="库课网校" style="cursor: pointer;">
+            <span style="font-weight: bold; color: #333; margin-left: 8px; cursor: pointer;">库课网校</span>
         </div>
         <div class="nav-menu">
             <a href="tiku_pc.html" class="nav-item">首页</a>
@@ -215,17 +215,17 @@
         </div>
         <div class="search-user">
             <div class="search-box">
-                <input type="text" placeholder="请输入搜索内容" />
+                <input type="text" placeholder="请输入搜索内容">
                 <button class="search-btn">搜索</button>
             </div>
             <div class="user-links">
                 <a href="xuexi_zhongxin_pc.html" class="user-link">学习中心</a>
-                <div class="notification">
+                <div class="notification" style="cursor: pointer;" onclick="window.location.href='xiaoxi_pc.html'">
                     <i class="fas fa-bell"></i>
                     <span class="notification-badge">3</span>
                 </div>
-                <div class="user-avatar">
-                    <i class="fas fa-user" style="font-size: 18px; color: #666"></i>
+                <div class="user-avatar" style="cursor: pointer;" onclick="window.location.href='xuexi_zhongxin_pc.html'">
+                    <i class="fas fa-user" style="font-size: 18px; color: #666;"></i>
                 </div>
             </div>
         </div>
