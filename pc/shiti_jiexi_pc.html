@@ -1136,6 +1136,602 @@
                 grid-template-columns: repeat(3, 1fr);
             }
         }
+
+        /* 答题区顶部工具栏（章节名 + 模式设置直出按钮） */
+        .answer-area-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .answer-area-top .chapter-name {
+            margin-bottom: 0;
+            text-align: left;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .pc-mode-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pc-mode-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 11px;
+            border: 1px solid #d9d9d9;
+            border-radius: 16px;
+            background-color: #fff;
+            color: #666;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pc-mode-btn:hover {
+            border-color: #ff4d4f;
+            color: #ff4d4f;
+        }
+
+        .pc-mode-btn.active {
+            border-color: #1890ff;
+            background-color: #e6f7ff;
+            color: #1890ff;
+            font-weight: 500;
+        }
+
+        .pc-mode-btn[data-mode="eye"].active {
+            border-color: #389e0d;
+            background-color: #f6ffed;
+            color: #389e0d;
+        }
+
+        .pc-mode-btn[data-mode="night"].active {
+            border-color: #3b82f6;
+            background-color: #1f2937;
+            color: #93c5fd;
+        }
+
+        /* 操作按钮状态 */
+        .action-btn {
+            position: relative;
+        }
+
+        .action-btn.has-note {
+            border-color: #722ed1;
+            background-color: #f9f0ff;
+            color: #722ed1;
+        }
+
+        .action-btn.has-note::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #722ed1;
+            border: 1px solid #fff;
+        }
+
+        .action-btn.is-favorite {
+            border-color: #faad14;
+            background-color: #fffbe6;
+            color: #d48806;
+        }
+
+        /* PC 笔记本弹窗 */
+        .pc-modal-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pc-modal-mask.active {
+            display: flex;
+        }
+
+        .pc-notebook-card {
+            width: 90%;
+            max-width: 480px;
+            background-color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .notebook-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            background-color: #fff;
+        }
+
+        .notebook-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .notebook-icon-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background-color: #f9f0ff;
+            color: #722ed1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .notebook-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .notebook-close-btn {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: #f5f5f5;
+            border-radius: 50%;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notebook-close-btn:hover {
+            background: #e5e7eb;
+        }
+
+        .notebook-body {
+            padding: 18px 20px;
+        }
+
+        .notebook-textarea-wrap {
+            position: relative;
+        }
+
+        .notebook-textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 12px 14px 32px 14px;
+            border: 1px solid #d9d9d9;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fafafa;
+            resize: none;
+            font-family: inherit;
+        }
+
+        .notebook-textarea:focus {
+            outline: none;
+            border-color: #722ed1;
+            background-color: #fff;
+            box-shadow: 0 0 0 2px rgba(114, 46, 209, 0.12);
+        }
+
+        .notebook-char-counter {
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            font-size: 12px;
+            color: #9ca3af;
+            pointer-events: none;
+        }
+
+        .notebook-char-counter.near-limit {
+            color: #fa8c16;
+            font-weight: 500;
+        }
+
+        .notebook-char-counter.at-limit {
+            color: #ff4d4f;
+            font-weight: 600;
+        }
+
+        .notebook-footer {
+            padding: 12px 20px 16px 20px;
+            border-top: 1px solid #f0f0f0;
+            background-color: #fff;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .notebook-save-btn {
+            padding: 8px 28px;
+            border: none;
+            background-color: #722ed1;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .notebook-save-btn:hover {
+            background-color: #531dab;
+        }
+
+        .pc-toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.78);
+            color: #fff;
+            padding: 9px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            z-index: 3500;
+            display: none;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        /* PC 草稿纸浮层 */
+        .scratchpad-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2500;
+            display: none;
+            flex-direction: column;
+            background: rgba(128, 128, 128, 0.16);
+        }
+
+        .scratchpad-overlay.active {
+            display: flex;
+        }
+
+        .scratchpad-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 56px;
+            padding: 0 24px;
+            background-color: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            z-index: 2;
+        }
+
+        .scratchpad-tools-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .scratchpad-color-btn {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        .scratchpad-color-btn.active {
+            border-color: #1890ff;
+            transform: scale(1.15);
+            box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+        }
+
+        .scratchpad-tool-btn {
+            padding: 6px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            background: #fff;
+            color: #4b5563;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .scratchpad-tool-btn.active {
+            border-color: #1890ff;
+            background-color: #e6f7ff;
+            color: #1890ff;
+            font-weight: 500;
+        }
+
+        .scratchpad-close-btn {
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.06);
+            color: #4b5563;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .scratchpad-close-btn:hover {
+            background-color: rgba(0, 0, 0, 0.12);
+            color: #1f2937;
+        }
+
+        .scratchpad-canvas-wrap {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            cursor: crosshair;
+        }
+
+        #scratchpad-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* 护眼模式 */
+        body.theme-eye {
+            background-color: #dcebd5;
+            color: #2b3a29;
+        }
+
+        body.theme-eye .top-nav,
+        body.theme-eye .footer,
+        body.theme-eye .error-detail,
+        body.theme-eye .answer-card,
+        body.theme-eye .answer-card-header,
+        body.theme-eye .pc-notebook-card,
+        body.theme-eye .notebook-header,
+        body.theme-eye .notebook-footer {
+            background-color: #edf5e8;
+            color: #2b3a29;
+            border-color: #cfe0c5;
+        }
+
+        body.theme-eye .top-nav,
+        body.theme-eye .answer-card-header {
+            background-color: #e4f0dd;
+        }
+
+        body.theme-eye .nav-item,
+        body.theme-eye .user-link,
+        body.theme-eye .chapter-name,
+        body.theme-eye .question-type,
+        body.theme-eye .question-header,
+        body.theme-eye .option-content,
+        body.theme-eye .analysis-content,
+        body.theme-eye .answer-card-header span,
+        body.theme-eye .notebook-title {
+            color: #2b3a29;
+        }
+
+        body.theme-eye .answer-area-top,
+        body.theme-eye .question-navigation,
+        body.theme-eye .analysis-section {
+            border-color: #cfe0c5;
+        }
+
+        body.theme-eye .option:not(.correct):not(.wrong),
+        body.theme-eye .material-content,
+        body.theme-eye .question-actions,
+        body.theme-eye .answer-analysis {
+            background-color: #e2eedb;
+        }
+
+        body.theme-eye .video-analysis {
+            background-color: #e7f2e1 !important;
+        }
+
+        body.theme-eye .action-btn,
+        body.theme-eye .nav-btn,
+        body.theme-eye .return-btn,
+        body.theme-eye .pc-mode-btn,
+        body.theme-eye .notebook-textarea {
+            background-color: #f4faef;
+            border-color: #c3d9b8;
+            color: #2b3a29;
+        }
+
+        body.theme-eye .action-btn.has-note {
+            border-color: #722ed1;
+            background-color: #f9f0ff;
+            color: #722ed1;
+        }
+
+        body.theme-eye .action-btn.is-favorite {
+            border-color: #faad14;
+            background-color: #fffbe6;
+            color: #d48806;
+        }
+
+        /* 夜间模式 */
+        body.theme-night {
+            background-color: #11141a;
+            color: #e5e7eb;
+        }
+
+        body.theme-night .top-nav,
+        body.theme-night .footer,
+        body.theme-night .error-detail,
+        body.theme-night .answer-card,
+        body.theme-night .answer-card-header,
+        body.theme-night .pc-notebook-card,
+        body.theme-night .notebook-header,
+        body.theme-night .notebook-footer {
+            background-color: #1d222b;
+            color: #e5e7eb;
+            border-color: #2d3442;
+        }
+
+        body.theme-night .error-detail {
+            background-color: #161a22;
+        }
+
+        body.theme-night .nav-item,
+        body.theme-night .user-link,
+        body.theme-night .logo span,
+        body.theme-night .chapter-name,
+        body.theme-night .question-type,
+        body.theme-night .question-header,
+        body.theme-night .option-content,
+        body.theme-night .analysis-content,
+        body.theme-night .analysis-header,
+        body.theme-night .answer-detail,
+        body.theme-night .answer-card-header span,
+        body.theme-night .stat-item,
+        body.theme-night .material-question,
+        body.theme-night .question-answer span,
+        body.theme-night .correct-answer > span,
+        body.theme-night .notebook-title {
+            color: #e5e7eb !important;
+        }
+
+        body.theme-night .answer-area-top,
+        body.theme-night .question-navigation,
+        body.theme-night .analysis-section {
+            border-color: #2d3442;
+        }
+
+        body.theme-night .search-box {
+            background-color: #232936;
+        }
+
+        body.theme-night .search-box input {
+            color: #e5e7eb;
+        }
+
+        body.theme-night .option,
+        body.theme-night .material-content,
+        body.theme-night .question-actions,
+        body.theme-night .answer-analysis {
+            background-color: #232936;
+        }
+
+        body.theme-night .option.correct {
+            background-color: rgba(82, 196, 26, 0.16);
+        }
+
+        body.theme-night .option.wrong {
+            background-color: rgba(255, 77, 79, 0.18);
+        }
+
+        body.theme-night .video-analysis {
+            background-color: #1d222b !important;
+            color: #e5e7eb;
+        }
+
+        body.theme-night .correct-answer > div {
+            background-color: rgba(82, 196, 26, 0.16) !important;
+            color: #95de64 !important;
+        }
+
+        body.theme-night .ai-correction > div:last-child {
+            background-color: #1d222b !important;
+            border-color: #2d3442 !important;
+            color: #d1d5db !important;
+        }
+
+        body.theme-night .ai-correction > div:first-child {
+            color: #e5e7eb !important;
+        }
+
+        body.theme-night .option-label,
+        body.theme-night .notebook-close-btn {
+            background-color: #323a4a;
+            color: #d1d5db;
+        }
+
+        body.theme-night .action-btn,
+        body.theme-night .nav-btn,
+        body.theme-night .return-btn,
+        body.theme-night .pc-mode-btn,
+        body.theme-night .notebook-textarea,
+        body.theme-night .question-answer input,
+        body.theme-night .question-answer textarea,
+        body.theme-night .material-question textarea {
+            background-color: #232936 !important;
+            border-color: #374151 !important;
+            color: #e5e7eb !important;
+        }
+
+        body.theme-night .action-btn.has-note {
+            border-color: #b37feb;
+            background-color: rgba(114, 46, 209, 0.2) !important;
+            color: #d3adf7 !important;
+        }
+
+        body.theme-night .action-btn.has-note::after {
+            border-color: #1d222b;
+        }
+
+        body.theme-night .action-btn.is-favorite {
+            border-color: #faad14;
+            background-color: rgba(250, 173, 20, 0.15) !important;
+            color: #ffd666 !important;
+        }
+
+        body.theme-night .answer-item.unanswered {
+            background-color: #262c38;
+            border-color: #374151;
+            color: #d1d5db;
+        }
+
+        body.theme-night .scratchpad-overlay {
+            background: rgba(55, 65, 81, 0.24);
+        }
+
+        body.theme-night .scratchpad-toolbar {
+            background-color: rgba(29, 34, 43, 0.96);
+            border-bottom: 1px solid #2d3442;
+        }
+
+        body.theme-night .scratchpad-tool-btn {
+            background-color: #232936;
+            border-color: #374151;
+            color: #e5e7eb;
+        }
+
+        body.theme-night .scratchpad-tool-btn.active {
+            border-color: #3b82f6;
+            background-color: rgba(24, 144, 255, 0.2);
+            color: #60a5fa;
+        }
+
+        body.theme-night .scratchpad-close-btn {
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #e5e7eb;
+        }
     </style>
 </head>
 <body>
@@ -1184,8 +1780,24 @@
                 <div class="question-content-tab" id="single-choice-content" style="display: block;">
                     <!-- 错题详情 -->
                     <div class="error-detail">
-                        <!-- 章节名称 -->
-            <div class="chapter-name">【章节练习】郑伯克段于鄢《左传》</div>
+                        <!-- 章节名称与模式设置（直出按钮） -->
+                        <div class="answer-area-top">
+                            <div class="chapter-name">【章节练习】郑伯克段于鄢《左传》</div>
+                            <div class="pc-mode-group">
+                                <button class="pc-mode-btn active" data-mode="day" onclick="setDisplayMode('day')">
+                                    <i class="fas fa-sun"></i>
+                                    <span>默认模式</span>
+                                </button>
+                                <button class="pc-mode-btn" data-mode="eye" onclick="setDisplayMode('eye')">
+                                    <i class="fas fa-leaf"></i>
+                                    <span>护眼模式</span>
+                                </button>
+                                <button class="pc-mode-btn" data-mode="night" onclick="setDisplayMode('night')">
+                                    <i class="fas fa-moon"></i>
+                                    <span>夜间模式</span>
+                                </button>
+                            </div>
+                        </div>
                         
                         <!-- 试题题型 -->
                         <div class="question-type">单选题</div>
@@ -1217,8 +1829,8 @@
                         </div>
 
                         <!-- 题目操作 -->
-                        <div class="question-actions" style="margin-top: 36px; display: flex; justify-content: space-between; align-items: center;">
-                            <div style="display: flex; gap: 12px;">
+                        <div class="question-actions" style="margin-top: 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                                 <button class="action-btn ai-help">
                                     <i class="fas fa-robot"></i>
                                     <span>AI答疑</span>
@@ -1228,16 +1840,24 @@
                                     <span>人工答疑</span>
                                 </button>
                             </div>
-                            <div style="display: flex; gap: 12px;">
-                                <button class="action-btn share">
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <button class="action-btn scratchpad" onclick="openScratchpad()">
+                                    <i class="fas fa-pencil-alt"></i>
+                                    <span>草稿</span>
+                                </button>
+                                <button class="action-btn share" onclick="showPcToast('分享功能开发中')">
                                     <i class="fas fa-share-alt"></i>
                                     <span>分享</span>
                                 </button>
-                                <button class="action-btn report">
-                                    <i class="fas fa-flag"></i>
+                                <button class="action-btn report" onclick="showPcToast('纠错功能开发中')">
+                                    <i class="fas fa-exclamation-circle"></i>
                                     <span>纠错</span>
                                 </button>
-                                <button class="action-btn collect">
+                                <button class="action-btn notebook" onclick="openNotebookModal()">
+                                    <i class="fas fa-book"></i>
+                                    <span>笔记</span>
+                                </button>
+                                <button class="action-btn collect" onclick="toggleFavoriteQuestion()">
                                     <i class="fas fa-star"></i>
                                     <span>收藏</span>
                                 </button>
@@ -1318,8 +1938,24 @@
                 <div class="question-content-tab" id="multiple-choice-content" style="display: none;">
                     <!-- 错题详情 -->
                     <div class="error-detail">
-                        <!-- 章节名称 -->
-                        <div class="chapter-name">【章节练习】郑伯克段于鄢《左传》</div>
+                        <!-- 章节名称与模式设置（直出按钮） -->
+                        <div class="answer-area-top">
+                            <div class="chapter-name">【章节练习】郑伯克段于鄢《左传》</div>
+                            <div class="pc-mode-group">
+                                <button class="pc-mode-btn active" data-mode="day" onclick="setDisplayMode('day')">
+                                    <i class="fas fa-sun"></i>
+                                    <span>默认模式</span>
+                                </button>
+                                <button class="pc-mode-btn" data-mode="eye" onclick="setDisplayMode('eye')">
+                                    <i class="fas fa-leaf"></i>
+                                    <span>护眼模式</span>
+                                </button>
+                                <button class="pc-mode-btn" data-mode="night" onclick="setDisplayMode('night')">
+                                    <i class="fas fa-moon"></i>
+                                    <span>夜间模式</span>
+                                </button>
+                            </div>
+                        </div>
                         
                         <!-- 试题题型 -->
                         <div class="question-type">多选题</div>
@@ -1351,8 +1987,8 @@
                         </div>
 
                         <!-- 题目操作 -->
-                        <div class="question-actions" style="margin-top: 36px; display: flex; justify-content: space-between; align-items: center;">
-                            <div style="display: flex; gap: 12px;">
+                        <div class="question-actions" style="margin-top: 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                                 <button class="action-btn ai-help">
                                     <i class="fas fa-robot"></i>
                                     <span>AI答疑</span>
@@ -1362,16 +1998,24 @@
                                     <span>人工答疑</span>
                                 </button>
                             </div>
-                            <div style="display: flex; gap: 12px;">
-                                <button class="action-btn share">
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <button class="action-btn scratchpad" onclick="openScratchpad()">
+                                    <i class="fas fa-pencil-alt"></i>
+                                    <span>草稿</span>
+                                </button>
+                                <button class="action-btn share" onclick="showPcToast('分享功能开发中')">
                                     <i class="fas fa-share-alt"></i>
                                     <span>分享</span>
                                 </button>
-                                <button class="action-btn report">
-                                    <i class="fas fa-flag"></i>
+                                <button class="action-btn report" onclick="showPcToast('纠错功能开发中')">
+                                    <i class="fas fa-exclamation-circle"></i>
                                     <span>纠错</span>
                                 </button>
-                                <button class="action-btn collect">
+                                <button class="action-btn notebook" onclick="openNotebookModal()">
+                                    <i class="fas fa-book"></i>
+                                    <span>笔记</span>
+                                </button>
+                                <button class="action-btn collect" onclick="toggleFavoriteQuestion()">
                                     <i class="fas fa-star"></i>
                                     <span>收藏</span>
                                 </button>
@@ -1452,8 +2096,24 @@
                 <div class="question-content-tab" id="indefinite-choice-content" style="display: none;">
                     <!-- 错题详情 -->
                     <div class="error-detail">
-                        <!-- 章节名称 -->
-                        <div class="chapter-name">【章节练习】郑伯克段于鄢《左传》</div>
+                        <!-- 章节名称与模式设置（直出按钮） -->
+                        <div class="answer-area-top">
+                            <div class="chapter-name">【章节练习】郑伯克段于鄢《左传》</div>
+                            <div class="pc-mode-group">
+                                <button class="pc-mode-btn active" data-mode="day" onclick="setDisplayMode('day')">
+                                    <i class="fas fa-sun"></i>
+                                    <span>默认模式</span>
+                                </button>
+                                <button class="pc-mode-btn" data-mode="eye" onclick="setDisplayMode('eye')">
+                                    <i class="fas fa-leaf"></i>
+                                    <span>护眼模式</span>
+                                </button>
+                                <button class="pc-mode-btn" data-mode="night" onclick="setDisplayMode('night')">
+                                    <i class="fas fa-moon"></i>
+                                    <span>夜间模式</span>
+                                </button>
+                            </div>
+                        </div>
                         
                         <!-- 试题题型 -->
                         <div class="question-type">不定项选择题</div>
@@ -1485,8 +2145,8 @@
                         </div>
 
                         <!-- 题目操作 -->
-                        <div class="question-actions" style="margin-top: 36px; display: flex; justify-content: space-between; align-items: center;">
-                            <div style="display: flex; gap: 12px;">
+                        <div class="question-actions" style="margin-top: 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                                 <button class="action-btn ai-help">
                                     <i class="fas fa-robot"></i>
                                     <span>AI答疑</span>
@@ -1496,16 +2156,24 @@
                                     <span>人工答疑</span>
                                 </button>
                             </div>
-                            <div style="display: flex; gap: 12px;">
-                                <button class="action-btn share">
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <button class="action-btn scratchpad" onclick="openScratchpad()">
+                                    <i class="fas fa-pencil-alt"></i>
+                                    <span>草稿</span>
+                                </button>
+                                <button class="action-btn share" onclick="showPcToast('分享功能开发中')">
                                     <i class="fas fa-share-alt"></i>
                                     <span>分享</span>
                                 </button>
-                                <button class="action-btn report">
-                                    <i class="fas fa-flag"></i>
+                                <button class="action-btn report" onclick="showPcToast('纠错功能开发中')">
+                                    <i class="fas fa-exclamation-circle"></i>
                                     <span>纠错</span>
                                 </button>
-                                <button class="action-btn collect">
+                                <button class="action-btn notebook" onclick="openNotebookModal()">
+                                    <i class="fas fa-book"></i>
+                                    <span>笔记</span>
+                                </button>
+                                <button class="action-btn collect" onclick="toggleFavoriteQuestion()">
                                     <i class="fas fa-star"></i>
                                     <span>收藏</span>
                                 </button>
@@ -1586,8 +2254,24 @@
                 <div class="question-content-tab" id="fill-blank-content" style="display: none;">
                     <!-- 错题详情 -->
                     <div class="error-detail">
-                        <!-- 章节名称 -->
-                        <div class="chapter-name">【章节练习】郑伯克段于鄢《左传》</div>
+                        <!-- 章节名称与模式设置（直出按钮） -->
+                        <div class="answer-area-top">
+                            <div class="chapter-name">【章节练习】郑伯克段于鄢《左传》</div>
+                            <div class="pc-mode-group">
+                                <button class="pc-mode-btn active" data-mode="day" onclick="setDisplayMode('day')">
+                                    <i class="fas fa-sun"></i>
+                                    <span>默认模式</span>
+                                </button>
+                                <button class="pc-mode-btn" data-mode="eye" onclick="setDisplayMode('eye')">
+                                    <i class="fas fa-leaf"></i>
+                                    <span>护眼模式</span>
+                                </button>
+                                <button class="pc-mode-btn" data-mode="night" onclick="setDisplayMode('night')">
+                                    <i class="fas fa-moon"></i>
+                                    <span>夜间模式</span>
+                                </button>
+                            </div>
+                        </div>
                         
                         <!-- 试题题型 -->
                         <div class="question-type">填空题</div>
@@ -1621,8 +2305,8 @@
                         </div>
 
                         <!-- 题目操作 -->
-                        <div class="question-actions" style="margin-top: 36px; display: flex; justify-content: space-between; align-items: center;">
-                            <div style="display: flex; gap: 12px;">
+                        <div class="question-actions" style="margin-top: 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                                 <button class="action-btn ai-help">
                                     <i class="fas fa-robot"></i>
                                     <span>AI答疑</span>
@@ -1632,16 +2316,24 @@
                                     <span>人工答疑</span>
                                 </button>
                             </div>
-                            <div style="display: flex; gap: 12px;">
-                                <button class="action-btn share">
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <button class="action-btn scratchpad" onclick="openScratchpad()">
+                                    <i class="fas fa-pencil-alt"></i>
+                                    <span>草稿</span>
+                                </button>
+                                <button class="action-btn share" onclick="showPcToast('分享功能开发中')">
                                     <i class="fas fa-share-alt"></i>
                                     <span>分享</span>
                                 </button>
-                                <button class="action-btn report">
-                                    <i class="fas fa-flag"></i>
+                                <button class="action-btn report" onclick="showPcToast('纠错功能开发中')">
+                                    <i class="fas fa-exclamation-circle"></i>
                                     <span>纠错</span>
                                 </button>
-                                <button class="action-btn collect">
+                                <button class="action-btn notebook" onclick="openNotebookModal()">
+                                    <i class="fas fa-book"></i>
+                                    <span>笔记</span>
+                                </button>
+                                <button class="action-btn collect" onclick="toggleFavoriteQuestion()">
                                     <i class="fas fa-star"></i>
                                     <span>收藏</span>
                                 </button>
@@ -1726,8 +2418,24 @@
                 <div class="question-content-tab" id="judgment-content" style="display: none;">
                     <!-- 错题详情 -->
                     <div class="error-detail">
-                        <!-- 章节名称 -->
-                        <div class="chapter-name">【章节练习】郑伯克段于鄢《左传》</div>
+                        <!-- 章节名称与模式设置（直出按钮） -->
+                        <div class="answer-area-top">
+                            <div class="chapter-name">【章节练习】郑伯克段于鄢《左传》</div>
+                            <div class="pc-mode-group">
+                                <button class="pc-mode-btn active" data-mode="day" onclick="setDisplayMode('day')">
+                                    <i class="fas fa-sun"></i>
+                                    <span>默认模式</span>
+                                </button>
+                                <button class="pc-mode-btn" data-mode="eye" onclick="setDisplayMode('eye')">
+                                    <i class="fas fa-leaf"></i>
+                                    <span>护眼模式</span>
+                                </button>
+                                <button class="pc-mode-btn" data-mode="night" onclick="setDisplayMode('night')">
+                                    <i class="fas fa-moon"></i>
+                                    <span>夜间模式</span>
+                                </button>
+                            </div>
+                        </div>
                         
                         <!-- 试题题型 -->
                         <div class="question-type">判断题</div>
@@ -1751,8 +2459,8 @@
                         </div>
 
                         <!-- 题目操作 -->
-                        <div class="question-actions" style="margin-top: 36px; display: flex; justify-content: space-between; align-items: center;">
-                            <div style="display: flex; gap: 12px;">
+                        <div class="question-actions" style="margin-top: 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                                 <button class="action-btn ai-help">
                                     <i class="fas fa-robot"></i>
                                     <span>AI答疑</span>
@@ -1762,16 +2470,24 @@
                                     <span>人工答疑</span>
                                 </button>
                             </div>
-                            <div style="display: flex; gap: 12px;">
-                                <button class="action-btn share">
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <button class="action-btn scratchpad" onclick="openScratchpad()">
+                                    <i class="fas fa-pencil-alt"></i>
+                                    <span>草稿</span>
+                                </button>
+                                <button class="action-btn share" onclick="showPcToast('分享功能开发中')">
                                     <i class="fas fa-share-alt"></i>
                                     <span>分享</span>
                                 </button>
-                                <button class="action-btn report">
-                                    <i class="fas fa-flag"></i>
+                                <button class="action-btn report" onclick="showPcToast('纠错功能开发中')">
+                                    <i class="fas fa-exclamation-circle"></i>
                                     <span>纠错</span>
                                 </button>
-                                <button class="action-btn collect">
+                                <button class="action-btn notebook" onclick="openNotebookModal()">
+                                    <i class="fas fa-book"></i>
+                                    <span>笔记</span>
+                                </button>
+                                <button class="action-btn collect" onclick="toggleFavoriteQuestion()">
                                     <i class="fas fa-star"></i>
                                     <span>收藏</span>
                                 </button>
@@ -1852,8 +2568,24 @@
                 <div class="question-content-tab" id="short-answer-content" style="display: none;">
                     <!-- 错题详情 -->
                     <div class="error-detail">
-                        <!-- 章节名称 -->
-                        <div class="chapter-name">【章节练习】郑伯克段于鄢《左传》</div>
+                        <!-- 章节名称与模式设置（直出按钮） -->
+                        <div class="answer-area-top">
+                            <div class="chapter-name">【章节练习】郑伯克段于鄢《左传》</div>
+                            <div class="pc-mode-group">
+                                <button class="pc-mode-btn active" data-mode="day" onclick="setDisplayMode('day')">
+                                    <i class="fas fa-sun"></i>
+                                    <span>默认模式</span>
+                                </button>
+                                <button class="pc-mode-btn" data-mode="eye" onclick="setDisplayMode('eye')">
+                                    <i class="fas fa-leaf"></i>
+                                    <span>护眼模式</span>
+                                </button>
+                                <button class="pc-mode-btn" data-mode="night" onclick="setDisplayMode('night')">
+                                    <i class="fas fa-moon"></i>
+                                    <span>夜间模式</span>
+                                </button>
+                            </div>
+                        </div>
                         
                         <!-- 试题题型 -->
                         <div class="question-type">简答题</div>
@@ -1873,8 +2605,8 @@
                         </div>
 
                         <!-- 题目操作 -->
-                        <div class="question-actions" style="margin-top: 36px; display: flex; justify-content: space-between; align-items: center;">
-                            <div style="display: flex; gap: 12px;">
+                        <div class="question-actions" style="margin-top: 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                                 <button class="action-btn ai-help">
                                     <i class="fas fa-robot"></i>
                                     <span>AI答疑</span>
@@ -1884,16 +2616,24 @@
                                     <span>人工答疑</span>
                                 </button>
                             </div>
-                            <div style="display: flex; gap: 12px;">
-                                <button class="action-btn share">
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <button class="action-btn scratchpad" onclick="openScratchpad()">
+                                    <i class="fas fa-pencil-alt"></i>
+                                    <span>草稿</span>
+                                </button>
+                                <button class="action-btn share" onclick="showPcToast('分享功能开发中')">
                                     <i class="fas fa-share-alt"></i>
                                     <span>分享</span>
                                 </button>
-                                <button class="action-btn report">
-                                    <i class="fas fa-flag"></i>
+                                <button class="action-btn report" onclick="showPcToast('纠错功能开发中')">
+                                    <i class="fas fa-exclamation-circle"></i>
                                     <span>纠错</span>
                                 </button>
-                                <button class="action-btn collect">
+                                <button class="action-btn notebook" onclick="openNotebookModal()">
+                                    <i class="fas fa-book"></i>
+                                    <span>笔记</span>
+                                </button>
+                                <button class="action-btn collect" onclick="toggleFavoriteQuestion()">
                                     <i class="fas fa-star"></i>
                                     <span>收藏</span>
                                 </button>
@@ -1969,8 +2709,24 @@
                 <div class="question-content-tab" id="material-content" style="display: none;">
                     <!-- 错题详情 -->
                     <div class="error-detail">
-                        <!-- 章节名称 -->
-                        <div class="chapter-name">【章节练习】郑伯克段于鄢《左传》</div>
+                        <!-- 章节名称与模式设置（直出按钮） -->
+                        <div class="answer-area-top">
+                            <div class="chapter-name">【章节练习】郑伯克段于鄢《左传》</div>
+                            <div class="pc-mode-group">
+                                <button class="pc-mode-btn active" data-mode="day" onclick="setDisplayMode('day')">
+                                    <i class="fas fa-sun"></i>
+                                    <span>默认模式</span>
+                                </button>
+                                <button class="pc-mode-btn" data-mode="eye" onclick="setDisplayMode('eye')">
+                                    <i class="fas fa-leaf"></i>
+                                    <span>护眼模式</span>
+                                </button>
+                                <button class="pc-mode-btn" data-mode="night" onclick="setDisplayMode('night')">
+                                    <i class="fas fa-moon"></i>
+                                    <span>夜间模式</span>
+                                </button>
+                            </div>
+                        </div>
                         
                         <!-- 试题题型 -->
                         <div class="question-type">材料题</div>
@@ -1994,8 +2750,8 @@
                         </div>
 
                         <!-- 题目操作 -->
-                        <div class="question-actions" style="margin-top: 36px; display: flex; justify-content: space-between; align-items: center;">
-                            <div style="display: flex; gap: 12px;">
+                        <div class="question-actions" style="margin-top: 36px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                                 <button class="action-btn ai-help">
                                     <i class="fas fa-robot"></i>
                                     <span>AI答疑</span>
@@ -2005,16 +2761,24 @@
                                     <span>人工答疑</span>
                                 </button>
                             </div>
-                            <div style="display: flex; gap: 12px;">
-                                <button class="action-btn share">
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <button class="action-btn scratchpad" onclick="openScratchpad()">
+                                    <i class="fas fa-pencil-alt"></i>
+                                    <span>草稿</span>
+                                </button>
+                                <button class="action-btn share" onclick="showPcToast('分享功能开发中')">
                                     <i class="fas fa-share-alt"></i>
                                     <span>分享</span>
                                 </button>
-                                <button class="action-btn report">
-                                    <i class="fas fa-flag"></i>
+                                <button class="action-btn report" onclick="showPcToast('纠错功能开发中')">
+                                    <i class="fas fa-exclamation-circle"></i>
                                     <span>纠错</span>
                                 </button>
-                                <button class="action-btn collect">
+                                <button class="action-btn notebook" onclick="openNotebookModal()">
+                                    <i class="fas fa-book"></i>
+                                    <span>笔记</span>
+                                </button>
+                                <button class="action-btn collect" onclick="toggleFavoriteQuestion()">
                                     <i class="fas fa-star"></i>
                                     <span>收藏</span>
                                 </button>
@@ -2395,19 +3159,19 @@
                 
                 // 根据点击的题型显示对应内容
                 if (type === '单选题') {
-                    document.getElementById('single-choice-content').style.display = 'block';
+                    showQuestion(1);
                 } else if (type === '多选题') {
-                    document.getElementById('multiple-choice-content').style.display = 'block';
+                    showQuestion(2);
                 } else if (type === '不定项选择题') {
-                    document.getElementById('indefinite-choice-content').style.display = 'block';
+                    showQuestion(3);
                 } else if (type === '填空题') {
-                    document.getElementById('fill-blank-content').style.display = 'block';
+                    showQuestion(4);
                 } else if (type === '判断题') {
-                    document.getElementById('judgment-content').style.display = 'block';
+                    showQuestion(5);
                 } else if (type === '简答题') {
-                    document.getElementById('short-answer-content').style.display = 'block';
+                    showQuestion(6);
                 } else if (type === '材料题') {
-                    document.getElementById('material-content').style.display = 'block';
+                    showQuestion(7);
                 }
             });
         });
@@ -2488,15 +3252,27 @@
                     content.style.display = 'none';
                 }
             });
-            
+
+            const displayIndex = ((index - 1) % totalQuestions) + 1;
             // 显示当前题目
-            if (questionContents[index - 1]) {
-                questionContents[index - 1].style.display = 'block';
+            if (questionContents[displayIndex - 1]) {
+                questionContents[displayIndex - 1].style.display = 'block';
             }
             
-            // 更新当前题目索引
+            // 更新当前题目索引与工具状态
             currentQuestionIndex = index;
+            updateQuestionToolStates();
         }
+
+        // 答题卡题号点击跳转
+        document.querySelectorAll('.answer-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const questionNumber = parseInt(this.textContent, 10);
+                if (!isNaN(questionNumber)) {
+                    showQuestion(questionNumber);
+                }
+            });
+        });
         
         // 上下题导航按钮点击事件
         document.addEventListener('click', function(e) {
@@ -2841,6 +3617,412 @@
                 });
             }
         });
+
+        // Toast 提示
+        window.showPcToast = function(msg) {
+            const toast = document.getElementById('pc-toast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.style.display = 'block';
+            clearTimeout(window._pcToastTimer);
+            window._pcToastTimer = setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2000);
+        };
+
+        // 笔记本功能逻辑（最多100字限制）
+        const NOTEBOOK_MAX_LENGTH = 100;
+        const NOTEBOOK_STORAGE_KEY = 'dati_yemian_notes_v1';
+
+        function getAllNotes() {
+            try {
+                const raw = localStorage.getItem(NOTEBOOK_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveAllNotes(notes) {
+            try {
+                localStorage.setItem(NOTEBOOK_STORAGE_KEY, JSON.stringify(notes));
+            } catch (e) {
+                console.error('保存笔记失败', e);
+            }
+        }
+
+        function updateNotebookButtonState() {
+            const btns = document.querySelectorAll('.action-btn.notebook');
+            if (!btns.length) return;
+            const notes = getAllNotes();
+            const currentNote = notes[String(currentQuestionIndex)];
+            const hasNote = !!(currentNote && currentNote.content && currentNote.content.trim().length > 0);
+            btns.forEach(btn => {
+                btn.classList.toggle('has-note', hasNote);
+            });
+        }
+
+        function updateNotebookCounter() {
+            const textarea = document.getElementById('notebook-textarea');
+            const counter = document.getElementById('notebook-char-counter');
+            if (!textarea || !counter) return;
+
+            if (textarea.value.length > NOTEBOOK_MAX_LENGTH) {
+                textarea.value = textarea.value.slice(0, NOTEBOOK_MAX_LENGTH);
+            }
+            const len = textarea.value.length;
+            counter.textContent = `${len}/${NOTEBOOK_MAX_LENGTH}`;
+            counter.classList.remove('near-limit', 'at-limit');
+            if (len >= NOTEBOOK_MAX_LENGTH) {
+                counter.classList.add('at-limit');
+            } else if (len >= Math.floor(NOTEBOOK_MAX_LENGTH * 0.9)) {
+                counter.classList.add('near-limit');
+            }
+        }
+
+        window.openNotebookModal = function() {
+            const modal = document.getElementById('notebook-modal');
+            const textarea = document.getElementById('notebook-textarea');
+            if (!modal || !textarea) return;
+
+            const notes = getAllNotes();
+            const existing = notes[String(currentQuestionIndex)];
+            const initialVal = existing && existing.content ? existing.content.slice(0, NOTEBOOK_MAX_LENGTH) : '';
+            textarea.value = initialVal;
+            updateNotebookCounter();
+            modal.classList.add('active');
+        };
+
+        window.closeNotebookModal = function() {
+            const modal = document.getElementById('notebook-modal');
+            if (!modal) return;
+            modal.classList.remove('active');
+        };
+
+        window.saveCurrentNote = function() {
+            const textarea = document.getElementById('notebook-textarea');
+            if (!textarea) return;
+
+            let content = textarea.value;
+            if (content.length > NOTEBOOK_MAX_LENGTH) {
+                content = content.slice(0, NOTEBOOK_MAX_LENGTH);
+                textarea.value = content;
+            }
+
+            const notes = getAllNotes();
+            const key = String(currentQuestionIndex);
+            if (content.trim().length === 0) {
+                delete notes[key];
+                saveAllNotes(notes);
+                updateNotebookButtonState();
+                showPcToast('已保存');
+                closeNotebookModal();
+                return;
+            }
+
+            notes[key] = {
+                content: content
+            };
+            saveAllNotes(notes);
+            updateNotebookButtonState();
+            showPcToast('笔记已保存');
+            closeNotebookModal();
+        };
+
+        // 收藏本题功能
+        const FAVORITE_STORAGE_KEY = 'dati_yemian_favorites_v1';
+
+        function getFavoriteQuestions() {
+            try {
+                const raw = localStorage.getItem(FAVORITE_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function updateFavoriteButtonState() {
+            const favBtns = document.querySelectorAll('.action-btn.collect');
+            if (!favBtns.length) return;
+            const favs = getFavoriteQuestions();
+            const isFav = !!favs[String(currentQuestionIndex)];
+            favBtns.forEach(btn => {
+                btn.classList.toggle('is-favorite', isFav);
+            });
+        }
+
+        window.toggleFavoriteQuestion = function() {
+            const favs = getFavoriteQuestions();
+            const key = String(currentQuestionIndex);
+            if (favs[key]) {
+                delete favs[key];
+                showPcToast('已取消收藏');
+            } else {
+                favs[key] = true;
+                showPcToast('已收藏本题');
+            }
+            try {
+                localStorage.setItem(FAVORITE_STORAGE_KEY, JSON.stringify(favs));
+            } catch (e) {}
+            updateFavoriteButtonState();
+        };
+
+        function updateQuestionToolStates() {
+            updateNotebookButtonState();
+            updateFavoriteButtonState();
+        }
+        updateQuestionToolStates();
+
+        // 显示模式（默认/护眼/夜间）
+        const DISPLAY_MODE_STORAGE_KEY = 'dati_yemian_display_mode_v1';
+
+        window.setDisplayMode = function(mode) {
+            document.body.classList.remove('theme-eye', 'theme-night');
+            if (mode === 'eye') {
+                document.body.classList.add('theme-eye');
+            } else if (mode === 'night') {
+                document.body.classList.add('theme-night');
+            }
+
+            document.querySelectorAll('.pc-mode-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-mode') === mode);
+            });
+
+            try {
+                localStorage.setItem(DISPLAY_MODE_STORAGE_KEY, mode);
+            } catch (e) {}
+
+            const modeLabel = mode === 'eye' ? '护眼模式' : (mode === 'night' ? '夜间模式' : '默认模式');
+            showPcToast('已切换为' + modeLabel);
+        };
+
+        (function initDisplayMode() {
+            try {
+                const savedMode = localStorage.getItem(DISPLAY_MODE_STORAGE_KEY) || 'day';
+                if (savedMode === 'eye' || savedMode === 'night') {
+                    document.body.classList.add('theme-' + savedMode);
+                }
+                document.querySelectorAll('.pc-mode-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-mode') === savedMode);
+                });
+            } catch (e) {}
+        })();
+
+        // 草稿纸画板逻辑
+        let scratchCtx = null;
+        let scratchDrawing = false;
+        let scratchColor = '#ff3b30';
+        let scratchTool = 'pen';
+        let scratchHistory = [];
+        let scratchRedoHistory = [];
+
+        function initScratchpadCanvas() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            const wrap = document.getElementById('scratchpad-canvas-wrap');
+            if (!canvas || !wrap) return;
+
+            const rect = wrap.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
+                canvas.width = Math.floor(rect.width * dpr);
+                canvas.height = Math.floor(rect.height * dpr);
+                scratchCtx = canvas.getContext('2d');
+                scratchCtx.scale(dpr, dpr);
+                scratchCtx.lineCap = 'round';
+                scratchCtx.lineJoin = 'round';
+            } else {
+                scratchCtx = canvas.getContext('2d');
+            }
+        }
+
+        function saveScratchHistory() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            if (!canvas || !scratchCtx) return;
+            if (scratchHistory.length >= 20) scratchHistory.shift();
+            scratchHistory.push(scratchCtx.getImageData(0, 0, canvas.width, canvas.height));
+        }
+
+        function getCanvasPoint(e) {
+            const canvas = document.getElementById('scratchpad-canvas');
+            const rect = canvas.getBoundingClientRect();
+            const touch = e.touches && e.touches[0] ? e.touches[0] : (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0] : null);
+            const clientX = touch ? touch.clientX : e.clientX;
+            const clientY = touch ? touch.clientY : e.clientY;
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        function bindScratchpadEvents() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            if (!canvas || canvas.dataset.bound === 'true') return;
+            canvas.dataset.bound = 'true';
+
+            const startDraw = (e) => {
+                e.preventDefault();
+                initScratchpadCanvas();
+                saveScratchHistory();
+                scratchRedoHistory = [];
+                scratchDrawing = true;
+                const pt = getCanvasPoint(e);
+                scratchCtx.beginPath();
+                scratchCtx.moveTo(pt.x, pt.y);
+                if (scratchTool === 'eraser') {
+                    scratchCtx.globalCompositeOperation = 'destination-out';
+                    scratchCtx.lineWidth = 18;
+                } else {
+                    scratchCtx.globalCompositeOperation = 'source-over';
+                    scratchCtx.strokeStyle = scratchColor;
+                    scratchCtx.lineWidth = 2.5;
+                }
+            };
+
+            const moveDraw = (e) => {
+                if (!scratchDrawing) return;
+                e.preventDefault();
+                const pt = getCanvasPoint(e);
+                scratchCtx.lineTo(pt.x, pt.y);
+                scratchCtx.stroke();
+            };
+
+            const endDraw = () => {
+                if (!scratchDrawing) return;
+                scratchDrawing = false;
+                scratchCtx.closePath();
+            };
+
+            canvas.addEventListener('mousedown', startDraw);
+            canvas.addEventListener('mousemove', moveDraw);
+            window.addEventListener('mouseup', endDraw);
+
+            canvas.addEventListener('touchstart', startDraw, { passive: false });
+            canvas.addEventListener('touchmove', moveDraw, { passive: false });
+            canvas.addEventListener('touchend', endDraw);
+        }
+
+        function updateScratchToolButtons() {
+            const penBtn = document.getElementById('scratch-pen-btn');
+            const eraserBtn = document.getElementById('scratch-eraser-btn');
+            if (penBtn) penBtn.classList.toggle('active', scratchTool === 'pen');
+            if (eraserBtn) eraserBtn.classList.toggle('active', scratchTool === 'eraser');
+        }
+
+        window.openScratchpad = function() {
+            const overlay = document.getElementById('scratchpad-overlay');
+            if (!overlay) return;
+            overlay.classList.add('active');
+            initScratchpadCanvas();
+            bindScratchpadEvents();
+            updateScratchToolButtons();
+        };
+
+        window.closeScratchpad = function() {
+            const overlay = document.getElementById('scratchpad-overlay');
+            if (!overlay) return;
+            overlay.classList.remove('active');
+        };
+
+        window.selectScratchTool = function(tool) {
+            scratchTool = tool === 'eraser' ? 'eraser' : 'pen';
+            updateScratchToolButtons();
+        };
+
+        window.setScratchColor = function(color, btn) {
+            scratchColor = color;
+            scratchTool = 'pen';
+            document.querySelectorAll('.scratchpad-color-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            updateScratchToolButtons();
+        };
+
+        window.toggleScratchEraser = function() {
+            selectScratchTool(scratchTool === 'eraser' ? 'pen' : 'eraser');
+        };
+
+        window.undoScratchpad = function() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            if (!canvas || !scratchCtx || scratchHistory.length === 0) return;
+            if (scratchRedoHistory.length >= 20) scratchRedoHistory.shift();
+            scratchRedoHistory.push(scratchCtx.getImageData(0, 0, canvas.width, canvas.height));
+            const prev = scratchHistory.pop();
+            scratchCtx.putImageData(prev, 0, 0);
+        };
+
+        window.redoScratchpad = function() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            if (!canvas || !scratchCtx || scratchRedoHistory.length === 0) return;
+            if (scratchHistory.length >= 20) scratchHistory.shift();
+            scratchHistory.push(scratchCtx.getImageData(0, 0, canvas.width, canvas.height));
+            const next = scratchRedoHistory.pop();
+            scratchCtx.putImageData(next, 0, 0);
+        };
+
+        window.clearScratchpad = function() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            if (!canvas || !scratchCtx) return;
+            saveScratchHistory();
+            scratchRedoHistory = [];
+            scratchCtx.clearRect(0, 0, canvas.width, canvas.height);
+        };
     </script>
+
+    <!-- 笔记本弹窗 -->
+    <div id="notebook-modal" class="pc-modal-mask" onclick="closeNotebookModal()">
+        <div class="pc-notebook-card" onclick="event.stopPropagation()">
+            <div class="notebook-header">
+                <div class="notebook-title-wrap">
+                    <div class="notebook-icon-badge"><i class="fas fa-book"></i></div>
+                    <span class="notebook-title">笔记</span>
+                </div>
+                <button class="notebook-close-btn" onclick="closeNotebookModal()" title="关闭">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="notebook-body">
+                <div class="notebook-textarea-wrap">
+                    <textarea id="notebook-textarea" class="notebook-textarea" maxlength="100" placeholder="请输入本题学习笔记" oninput="updateNotebookCounter()"></textarea>
+                    <div id="notebook-char-counter" class="notebook-char-counter">0/100</div>
+                </div>
+            </div>
+            <div class="notebook-footer">
+                <button class="notebook-save-btn" onclick="saveCurrentNote()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 草稿纸浮层 -->
+    <div id="scratchpad-overlay" class="scratchpad-overlay">
+        <div class="scratchpad-toolbar">
+            <div class="scratchpad-tools-left">
+                <button class="scratchpad-tool-btn active" id="scratch-pen-btn" onclick="selectScratchTool('pen')">
+                    <i class="fas fa-pen"></i>
+                    <span>画笔</span>
+                </button>
+                <button class="scratchpad-tool-btn" id="scratch-eraser-btn" onclick="selectScratchTool('eraser')">
+                    <i class="fas fa-eraser"></i>
+                    <span>橡皮</span>
+                </button>
+                <button class="scratchpad-tool-btn" onclick="undoScratchpad()">
+                    <i class="fas fa-undo"></i>
+                    <span>撤销</span>
+                </button>
+                <button class="scratchpad-tool-btn" onclick="redoScratchpad()">
+                    <i class="fas fa-redo"></i>
+                    <span>恢复</span>
+                </button>
+                <button class="scratchpad-tool-btn" onclick="clearScratchpad()">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>清空</span>
+                </button>
+            </div>
+            <button class="scratchpad-close-btn" onclick="closeScratchpad()" title="关闭" aria-label="关闭"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="scratchpad-canvas-wrap" id="scratchpad-canvas-wrap">
+            <canvas id="scratchpad-canvas"></canvas>
+        </div>
+    </div>
+
+    <div id="pc-toast" class="pc-toast"></div>
 </body>
 </html>

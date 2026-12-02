@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>试题榜单 - 库课网校</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            padding-top: 60px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 顶部导航栏 */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 60px;
+            background-color: #fff;
+            border-bottom: 1px solid #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            height: 32px;
+            margin-right: 12px;
+            border-radius: 4px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-item {
+            font-size: 14px;
+            color: #333;
+            text-decoration: none;
+            padding: 4px 0;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: #ff4d4f;
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #ff4d4f;
+        }
+
+        .search-user {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-shrink: 0;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+            padding: 4px 8px;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            padding: 4px 8px;
+            font-size: 14px;
+            width: 160px;
+        }
+
+        .search-btn {
+            background-color: #ff4d4f;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .user-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-link {
+            color: #333;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        .user-link:hover {
+            color: #ff4d4f;
+        }
+
+        .notification {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -4px;
+            right: -6px;
+            background-color: #ff4d4f;
+            color: #fff;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 主容器 */
+        .main-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 24px auto 40px;
+            padding: 0 24px;
+            flex: 1;
+        }
+
+        /* 页面头部标题行 */
+        .page-header-bar {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 36px;
+            margin-bottom: 20px;
+        }
+
+        .back-link {
+            position: absolute;
+            left: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 6px 8px;
+            border-radius: 6px;
+            transition: color 0.2s, background-color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #ff4d4f;
+            background-color: rgba(255, 77, 79, 0.06);
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        /* 榜单面板 */
+        .board-panel {
+            background-color: #fff;
+            border-radius: 10px;
+            border: 1px solid #eceef2;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        /* 主切换栏 */
+        .board-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            border-bottom: 1px solid #f0f0f0;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .main-tabs {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .main-tab {
+            position: relative;
+            padding: 16px 4px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #666;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            transition: color 0.2s;
+        }
+
+        .main-tab:hover {
+            color: #f5222d;
+        }
+
+        .main-tab.active {
+            color: #f5222d;
+            font-weight: 600;
+        }
+
+        .main-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #f5222d;
+            border-radius: 2px 2px 0 0;
+        }
+
+        /* 周期子选项卡 */
+        .sub-tabs {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px;
+            background-color: #f5f6f8;
+            border-radius: 8px;
+        }
+
+        .sub-tab {
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #666;
+            background: transparent;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .sub-tab:hover {
+            color: #333;
+        }
+
+        .sub-tab.active {
+            background-color: #fff;
+            color: #f5222d;
+            font-weight: 600;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 列表表头与行 */
+        .board-table-header {
+            display: grid;
+            grid-template-columns: 76px minmax(0, 1fr) 140px 140px 120px;
+            align-items: center;
+            padding: 12px 24px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 12px;
+            font-weight: 600;
+            color: #8c8c8c;
+            background-color: #fff;
+        }
+
+        .board-table-header.fav-mode {
+            grid-template-columns: 76px minmax(0, 1fr) 160px 120px;
+        }
+
+        .question-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .question-row {
+            display: grid;
+            grid-template-columns: 76px minmax(0, 1fr) 140px 140px 120px;
+            align-items: center;
+            padding: 16px 24px;
+            border-bottom: 1px solid #f5f5f5;
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+
+        .question-row.fav-mode {
+            grid-template-columns: 76px minmax(0, 1fr) 160px 120px;
+        }
+
+        .question-row:last-child {
+            border-bottom: none;
+        }
+
+        .question-row:hover {
+            background-color: #fafafa;
+        }
+
+        .rank-col {
+            display: flex;
+            align-items: center;
+        }
+
+        .rank-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: #6b7280;
+            background-color: #f3f4f6;
+        }
+
+        .rank-badge.top-1 {
+            background: linear-gradient(135deg, #ffd666 0%, #faad14 100%);
+            color: #fff;
+            box-shadow: 0 2px 6px rgba(250, 173, 20, 0.35);
+        }
+
+        .rank-badge.top-2 {
+            background: linear-gradient(135deg, #69c0ff 0%, #1890ff 100%);
+            color: #fff;
+            box-shadow: 0 2px 6px rgba(24, 144, 255, 0.35);
+        }
+
+        .rank-badge.top-3 {
+            background: linear-gradient(135deg, #ffc069 0%, #fa8c16 100%);
+            color: #fff;
+            box-shadow: 0 2px 6px rgba(250, 140, 22, 0.35);
+        }
+
+        .stem-col {
+            min-width: 0;
+            padding-right: 20px;
+        }
+
+        .question-stem {
+            font-size: 15px;
+            font-weight: 500;
+            color: #1f2937;
+            line-height: 1.55;
+        }
+
+        .count-col {
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .count-col.wrong-count {
+            color: #cf1322;
+        }
+
+        .count-col.fav-count {
+            color: #d46b08;
+        }
+
+        .acc-col {
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .acc-badge-text {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .acc-low {
+            color: #cf1322;
+        }
+
+        .acc-mid {
+            color: #d48806;
+        }
+
+        .action-col {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .practice-btn {
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: 1px solid #ffa39e;
+            background-color: #fff;
+            color: #f5222d;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+
+        .question-row:hover .practice-btn,
+        .practice-btn:hover {
+            background-color: #f5222d;
+            border-color: #f5222d;
+            color: #fff;
+        }
+
+        /* 空状态 */
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 64px 20px;
+            color: #9ca3af;
+        }
+
+        .empty-state i {
+            font-size: 36px;
+            margin-bottom: 12px;
+            display: block;
+            color: #d1d5db;
+        }
+
+        /* 回到顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            right: 28px;
+            bottom: 84px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid #e5e7eb;
+            background-color: #fff;
+            color: #666;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 900;
+            transition: all 0.2s;
+        }
+
+        .back-to-top.show {
+            display: flex;
+        }
+
+        .back-to-top:hover {
+            color: #ff4d4f;
+            border-color: #ffa39e;
+        }
+
+        /* Toast */
+        .pc-toast {
+            position: fixed;
+            bottom: 36px;
+            left: 50%;
+            transform: translate(-50%, 10px);
+            background-color: rgba(17, 24, 39, 0.88);
+            color: #fff;
+            padding: 9px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .pc-toast.show {
+            transform: translate(-50%, 0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* 页脚 */
+        .footer {
+            height: 60px;
+            background-color: #fff;
+            border-top: 1px solid #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #999;
+        }
+
+        @media (max-width: 900px) {
+            .board-table-header {
+                display: none;
+            }
+            .question-row,
+            .question-row.fav-mode {
+                grid-template-columns: 48px minmax(0, 1fr);
+                gap: 10px;
+            }
+            .count-col,
+            .acc-col,
+            .action-col {
+                grid-column: 2;
+                text-align: left;
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="top-nav">
+        <div class="logo" onclick="window.location.href='../index.html'">
+            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=red%20background%20with%20white%20chinese%20characters%20%E5%BA%93%E8%AF%BE%20with%20registered%20trademark%20symbol%20simple%20clean%20logo&image_size=square" alt="库课网校" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+            <span style="font-weight: bold; color: #333;">库课网校</span>
+        </div>
+        <div class="nav-menu">
+            <a href="tiku_pc.html" class="nav-item">首页</a>
+            <a href="#" class="nav-item">课程中心</a>
+            <a href="tiku_pc.html" class="nav-item active">题库</a>
+            <a href="#" class="nav-item">资讯</a>
+            <a href="#" class="nav-item">直播日历</a>
+            <a href="#" class="nav-item">各地专升本</a>
+        </div>
+        <div class="search-user">
+            <div class="search-box">
+                <input type="text" placeholder="请输入搜索内容">
+                <button class="search-btn">搜索</button>
+            </div>
+            <div class="user-links">
+                <a href="xuexi_zhongxin_pc.html" class="user-link">学习中心</a>
+                <div class="notification" onclick="window.location.href='xiaoxi_pc.html'">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="user-avatar">
+                    <i class="fas fa-user" style="font-size: 18px; color: #666;"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="main-container">
+        <div class="page-header-bar">
+            <button class="back-link" onclick="window.location.href='tiku_pc.html'">
+                <i class="fas fa-chevron-left" style="font-size: 12px;"></i>
+                <span>返回</span>
+            </button>
+            <h1 class="page-title">试题榜单</h1>
+        </div>
+
+        <section class="board-panel">
+            <!-- 主 Tab + 周期切换 -->
+            <div class="board-top-bar">
+                <div class="main-tabs">
+                    <button class="main-tab active" id="tab-wrong" onclick="switchMainTab('wrong')">
+                        <i class="fas fa-times-circle"></i>
+                        <span>错题榜</span>
+                    </button>
+                    <button class="main-tab" id="tab-favorite" onclick="switchMainTab('favorite')">
+                        <i class="fas fa-bookmark"></i>
+                        <span>收藏榜</span>
+                    </button>
+                </div>
+
+                <div class="sub-tabs" id="sub-tabs"></div>
+            </div>
+
+            <!-- 列表表头 -->
+            <div class="board-table-header" id="board-table-header">
+                <div>排名</div>
+                <div>题目内容</div>
+                <div style="text-align: center;" id="count-col-header">答错次数</div>
+                <div style="text-align: center;" id="acc-col-header">正确率</div>
+                <div style="text-align: right;">操作</div>
+            </div>
+
+            <!-- 列表内容 -->
+            <div class="question-list" id="question-list"></div>
+
+            <!-- 空状态 -->
+            <div class="empty-state" id="empty-state">
+                <i class="fas fa-inbox"></i>
+                <div>暂无榜单题目</div>
+            </div>
+        </section>
+    </main>
+
+    <button class="back-to-top" id="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="回到顶部">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div class="pc-toast" id="pc-toast"></div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div>© 2026 库课网校 版权所有</div>
+    </footer>
+
+    <script>
+        const subjectStems = [
+            {
+                subject: '大学语文',
+                type: '单选题',
+                stems: [
+                    '《张中丞传后叙》中，贯穿全篇并体现张巡、许远英雄气概的细节描写是？',
+                    '下列各组句中，加点字含义相同的一组是？',
+                    '“落霞与孤鹜齐飞，秋水共长天一色”出自哪篇名篇作品？',
+                    '李清照《声声慢》（寻寻觅觅）中，借景抒情的典型意象包括？',
+                    '杜甫《蜀相》中“丞相祠堂何处寻，锦官城外柏森森”抒发的思想感情是？',
+                    '《季氏将伐颛臾》中孔子引用的“危而不持，颠而不扶，则将焉用彼相”运用了什么论证方法？',
+                    '下列文学常识表述有误的一项是？',
+                    '《前赤壁赋》中“主客问答”的哲学内涵及主旨是？',
+                    '白居易《长恨歌》中描写杨贵妃死后唐玄宗思念之情的名句是？',
+                    '《选择批判》中关于文风与思想的关系阐述正确的是？'
+                ]
+            },
+            {
+                subject: '高等数学',
+                type: '计算题',
+                stems: [
+                    '求极限 lim(x->0) (sin 3x / tan 2x) 的结果是？',
+                    '若函数 f(x) 在 x=0 处连续，则常数 k 的取值为？',
+                    '定积分 ∫(0 to π/2) sin^2(x) dx 的准确计算结果是？',
+                    '曲线 y = x^3 - 3x 在点 (1, -2) 处的切线方程为？',
+                    '设矩阵 A 为 3阶可逆方阵，其行列式 |A|=2，则 |2A^-1| 的值为？',
+                    '微分方程 y\'\' - 4y\' + 4y = 0 的通解形式为？',
+                    '级数 ∑(n=1 to ∞) (1/n^2) 的收敛性判断为？',
+                    '二元函数 z = x^2 + y^2 - 2x + 4y 的极小值点坐标为？',
+                    '已知向量 a=(1, 2, -1) 与 b=(2, k, 2) 垂直，则 k 的值为？',
+                    '设 f(x) 的原函数为 ln(x)，则 ∫ f\'(x) dx 等于？'
+                ]
+            },
+            {
+                subject: '公共英语',
+                type: '单选题',
+                stems: [
+                    'Which of the following words best completes the sentence: "The meeting was _____ due to bad weather"?',
+                    'Identify the sentence that uses correct subjunctive mood grammar.',
+                    'What is the main idea of paragraph 3 in the passage regarding AI development?',
+                    'Choose the correct vocabulary pair to fill in the blanks: "Neither the manager nor the employees _____ present."',
+                    'Which idiom best expresses "to achieve two goals with one single effort"?',
+                    'Select the word closest in meaning to "reluctant":',
+                    'The phrase "take something for granted" most nearly means:',
+                    'Complete the sentence: "No sooner had he entered the room _____ the phone rang."',
+                    'Identify the error in the sentence: "Despite of the heavy rain, they arrived on time."',
+                    'Which preposition correctly fits in "be capable _____ doing something"?'
+                ]
+            },
+            {
+                subject: '政治理论',
+                type: '单选题',
+                stems: [
+                    '习近平新时代中国特色社会主义思想的核心要义和指导地位是？',
+                    '中国共产党人的初心和使命是？',
+                    '决定社会主义本质和根本任务的关键在于？',
+                    '新发展理念中，作为引领发展第一动力的是？',
+                    '党的二十大报告中指出，全面建成社会主义现代化强国的总的战略安排是？',
+                    '辩证唯物主义认为，物质的唯一特性是？',
+                    '实事求是思想路线的核心和实质是？',
+                    '我国社会主义初级阶段的基本经济制度包括？',
+                    '人类社会发展的根本动力是？',
+                    '中华民族伟大复兴的基石和根本保证是？'
+                ]
+            },
+            {
+                subject: '计算机基础',
+                type: '单选题',
+                stems: [
+                    '在计算机体系结构中，CPU 内部用于暂时存放指令和数据的部件是？',
+                    '操作系统中，解决死锁问题的主要策略和 Banker 算法原理是？',
+                    '在 TCP/IP 协议栈中，负责端到端可靠传输的协议是？',
+                    '数据结构中，在单链表中查找第 i 个节点的时间复杂度为？',
+                    '关系型数据库中，第三范式（3NF）要求消除了哪种依赖关系？',
+                    '在二进制补码运算中，8位有符号整数可表示的数值范围是？',
+                    'HTTP 与 HTTPS 协议的核心区别在于增加了哪一层加密保障？',
+                    '二叉树的前序遍历序列为 ABC，则其中序遍历序列不可能为？',
+                    '计算机网络中，子网掩码 255.255.255.192 对应的 CIDR 表示法为？',
+                    '进程与线程的主要区别及资源分配方式在于？'
+                ]
+            }
+        ];
+
+        function generateQuestions(boardType, count) {
+            const flatItems = [];
+            subjectStems.forEach(group => {
+                group.stems.forEach(stem => {
+                    flatItems.push({
+                        subject: group.subject,
+                        type: group.type,
+                        stem: stem
+                    });
+                });
+            });
+
+            const list = [];
+            for (let i = 1; i <= count; i++) {
+                const baseItem = flatItems[(i - 1) % flatItems.length];
+                let countVal = 0;
+                let accuracyVal = null;
+
+                if (boardType === 'lastWeekWrong' || boardType === 'historyWrong') {
+                    countVal = boardType === 'lastWeekWrong'
+                        ? Math.floor(3500 - i * 30 + (i % 7) * 5)
+                        : Math.floor(18000 - i * 120 + (i % 9) * 11);
+
+                    const baseAcc = 8 + (i / count) * 38;
+                    const offset = ((i * 13) % 7 - 3) * 0.8;
+                    const rawAcc = Math.max(5.2, Math.min(49.2, baseAcc + offset));
+                    accuracyVal = (Math.round(rawAcc * 10) / 10).toFixed(1);
+                } else if (boardType === 'lastWeekFavorite') {
+                    countVal = Math.floor(2800 - i * 25 + (i % 5) * 4);
+                } else {
+                    countVal = Math.floor(12000 - i * 85 + (i % 7) * 9);
+                }
+
+                list.push({
+                    rank: i,
+                    stem: baseItem.stem,
+                    subject: baseItem.subject,
+                    type: baseItem.type,
+                    count: countVal,
+                    accuracyRate: accuracyVal
+                });
+            }
+            return list;
+        }
+
+        const boardDataMap = {
+            lastWeekWrong: {
+                title: '上周错题榜',
+                type: 'wrong',
+                items: generateQuestions('lastWeekWrong', 50)
+            },
+            historyWrong: {
+                title: '历史错题榜',
+                type: 'wrong',
+                items: generateQuestions('historyWrong', 100)
+            },
+            lastWeekFavorite: {
+                title: '上周收藏榜',
+                type: 'favorite',
+                items: generateQuestions('lastWeekFavorite', 50)
+            },
+            historyFavorite: {
+                title: '历史收藏榜',
+                type: 'favorite',
+                items: generateQuestions('historyFavorite', 100)
+            }
+        };
+
+        let currentBoardKey = 'lastWeekWrong';
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderBoard();
+        });
+
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('back-to-top');
+            if (!btn) return;
+            btn.classList.toggle('show', window.scrollY > 360);
+        });
+
+        function renderSubTabs(type) {
+            const container = document.getElementById('sub-tabs');
+            if (type === 'wrong') {
+                container.innerHTML = `
+                    <button class="sub-tab ${currentBoardKey === 'lastWeekWrong' ? 'active' : ''}" onclick="selectBoard('lastWeekWrong')">
+                        <i class="fas fa-fire" style="color: #f5222d;"></i>
+                        <span>上周错题榜</span>
+                    </button>
+                    <button class="sub-tab ${currentBoardKey === 'historyWrong' ? 'active' : ''}" onclick="selectBoard('historyWrong')">
+                        <i class="fas fa-history" style="color: #f5222d;"></i>
+                        <span>历史错题榜</span>
+                    </button>
+                `;
+            } else {
+                container.innerHTML = `
+                    <button class="sub-tab ${currentBoardKey === 'lastWeekFavorite' ? 'active' : ''}" onclick="selectBoard('lastWeekFavorite')">
+                        <i class="fas fa-star" style="color: #fa8c16;"></i>
+                        <span>上周收藏榜</span>
+                    </button>
+                    <button class="sub-tab ${currentBoardKey === 'historyFavorite' ? 'active' : ''}" onclick="selectBoard('historyFavorite')">
+                        <i class="fas fa-award" style="color: #fa8c16;"></i>
+                        <span>历史收藏榜</span>
+                    </button>
+                `;
+            }
+        }
+
+        function renderBoard() {
+            const boardInfo = boardDataMap[currentBoardKey];
+            if (!boardInfo) return;
+
+            renderSubTabs(boardInfo.type);
+
+            const isFav = boardInfo.type === 'favorite';
+            const headerEl = document.getElementById('board-table-header');
+            const countColHeader = document.getElementById('count-col-header');
+            const accColHeader = document.getElementById('acc-col-header');
+
+            headerEl.classList.toggle('fav-mode', isFav);
+            countColHeader.textContent = isFav ? '收藏人数' : '答错次数';
+            accColHeader.style.display = isFav ? 'none' : 'block';
+
+            const questions = boardInfo.items;
+            const listEl = document.getElementById('question-list');
+            const emptyEl = document.getElementById('empty-state');
+
+            if (questions.length === 0) {
+                listEl.innerHTML = '';
+                emptyEl.style.display = 'block';
+                return;
+            }
+
+            emptyEl.style.display = 'none';
+
+            let html = '';
+            questions.forEach(q => {
+                let badgeClass = 'rank-badge';
+                if (q.rank === 1) badgeClass += ' top-1';
+                else if (q.rank === 2) badgeClass += ' top-2';
+                else if (q.rank === 3) badgeClass += ' top-3';
+
+                const rankHtml = q.rank <= 3
+                    ? `<i class="fas fa-crown" style="font-size: 11px; margin-right: 2px;"></i>${q.rank}`
+                    : `${q.rank}`;
+
+                const countStr = isFav ? `${q.count.toLocaleString()} 人` : `${q.count.toLocaleString()} 次`;
+
+                let accHtml = '';
+                if (!isFav && q.accuracyRate !== null) {
+                    const rateNum = parseFloat(q.accuracyRate);
+                    const accClass = rateNum < 33 ? 'acc-low' : 'acc-mid';
+                    const accIcon = rateNum < 33 ? 'fa-exclamation-triangle' : 'fa-chart-pie';
+                    accHtml = `
+                        <div class="acc-col ${accClass}">
+                            <span class="acc-badge-text"><i class="fas ${accIcon}"></i> ${q.accuracyRate}%</span>
+                        </div>
+                    `;
+                }
+
+                html += `
+                    <div class="question-row ${isFav ? 'fav-mode' : ''}" onclick="onQuestionClick(${q.rank})">
+                        <div class="rank-col">
+                            <span class="${badgeClass}">${rankHtml}</span>
+                        </div>
+                        <div class="stem-col">
+                            <div class="question-stem">${q.stem}</div>
+                        </div>
+                        <div class="count-col ${isFav ? 'fav-count' : 'wrong-count'}">${countStr}</div>
+                        ${accHtml}
+                        <div class="action-col">
+                            <button class="practice-btn" onclick="event.stopPropagation(); onQuestionClick(${q.rank})">去练习</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            listEl.innerHTML = html;
+        }
+
+        function switchMainTab(type) {
+            document.getElementById('tab-wrong').classList.toggle('active', type === 'wrong');
+            document.getElementById('tab-favorite').classList.toggle('active', type === 'favorite');
+            currentBoardKey = type === 'wrong' ? 'lastWeekWrong' : 'lastWeekFavorite';
+            renderBoard();
+        }
+
+        function selectBoard(key) {
+            currentBoardKey = key;
+            renderBoard();
+            showToast('已切换至：' + boardDataMap[key].title);
+        }
+
+        function onQuestionClick(rank) {
+            window.location.href = `dati_yemian_pc.html?id=${rank}&from=bangdan`;
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('pc-toast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 1800);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>题库搜索 - 库课网校</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333;
+            background-color: #f5f6f8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 红色搜索横幅区域 */
+        .search-hero {
+            position: relative;
+            background: linear-gradient(115deg, #f32626 0%, #f5222d 48%, #ff3b30 100%);
+            padding: 20px 24px 32px;
+            overflow: hidden;
+        }
+
+        .hero-bg-glow {
+            position: absolute;
+            right: 4%;
+            top: -18px;
+            width: 340px;
+            height: 260px;
+            pointer-events: none;
+            opacity: 0.45;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .hero-back-row {
+            margin-bottom: 24px;
+        }
+
+        .hero-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 400;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 4px 8px 4px 0;
+            border-radius: 6px;
+            transition: opacity 0.2s;
+        }
+
+        .hero-back-btn:hover {
+            opacity: 0.85;
+        }
+
+        .hero-search-layout {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding-left: 72px;
+            padding-right: 48px;
+        }
+
+        .hero-brand-col {
+            flex-shrink: 0;
+            padding-top: 4px;
+            position: relative;
+        }
+
+        .hero-brand-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 1px;
+            line-height: 1.15;
+            text-shadow: 0 3px 0 #b91c1c, 0 6px 14px rgba(127, 29, 29, 0.35);
+            position: relative;
+            z-index: 2;
+            user-select: none;
+        }
+
+        .hero-brand-underline {
+            display: block;
+            width: 146px;
+            height: 14px;
+            margin-top: -6px;
+            margin-left: -4px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-input-col {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hero-search-bar {
+            background-color: #fff;
+            border-radius: 12px;
+            height: 54px;
+            padding: 6px 6px 6px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 24px rgba(153, 27, 27, 0.22);
+        }
+
+        .hero-search-bar input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            color: #222;
+            background: transparent;
+        }
+
+        .hero-search-bar input::placeholder {
+            color: #bfbfbf;
+        }
+
+        .hero-submit-btn {
+            width: 48px;
+            height: 42px;
+            border-radius: 9px;
+            border: none;
+            background: linear-gradient(135deg, #e02424 0%, #dc2626 100%);
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s, opacity 0.2s;
+            flex-shrink: 0;
+        }
+
+        .hero-submit-btn:hover {
+            opacity: 0.92;
+        }
+
+        .hero-submit-btn:active {
+            transform: scale(0.97);
+        }
+
+        .hero-helper-text {
+            margin-top: 10px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.92);
+            letter-spacing: 0.2px;
+        }
+
+        /* 主体内容区域 */
+        .main-content {
+            width: 100%;
+            max-width: 1120px;
+            margin: 24px auto 48px;
+            padding: 0 24px;
+            flex: 1;
+        }
+
+        .results-card {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        /* 搜索结果选项卡 */
+        .result-tabs {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            padding: 18px 28px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .result-tab {
+            position: relative;
+            font-size: 15px;
+            color: #333;
+            font-weight: 500;
+            cursor: pointer;
+            padding-bottom: 14px;
+            transition: color 0.2s;
+            background: none;
+            border: none;
+        }
+
+        .result-tab:hover {
+            color: #ff4d4f;
+        }
+
+        .result-tab.active {
+            color: #ff4d4f;
+            font-weight: 600;
+        }
+
+        .result-tab.active::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 6px;
+            width: 16px;
+            height: 3px;
+            background-color: #ff4d4f;
+            border-radius: 2px;
+        }
+
+        /* 结果列表 */
+        .result-list {
+            padding: 10px 0 18px;
+        }
+
+        /* 试题条目（最多显示2行，超出省略号） */
+        .question-row {
+            padding: 14px 28px;
+            font-size: 14px;
+            color: #222;
+            line-height: 1.65;
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+
+        .question-text {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            word-break: break-word;
+        }
+
+        .question-row:hover {
+            background-color: #fafafa;
+        }
+
+        /* 试卷条目（标题 + 来源类型副标题） */
+        .paper-row {
+            padding: 14px 28px;
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+
+        .paper-row:hover {
+            background-color: #fafafa;
+        }
+
+        .paper-title {
+            font-size: 14px;
+            color: #222;
+            font-weight: 400;
+            line-height: 1.5;
+            margin-bottom: 4px;
+        }
+
+        .paper-sub {
+            font-size: 12px;
+            color: #999;
+            line-height: 1.4;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 64px 20px;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .empty-state i {
+            font-size: 38px;
+            color: #d9d9d9;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .hero-search-layout {
+                flex-direction: column;
+                padding-left: 0;
+                padding-right: 0;
+                gap: 14px;
+            }
+
+            .result-tabs {
+                padding: 16px 20px 0;
+            }
+
+            .question-row,
+            .paper-row {
+                padding: 14px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 红色题库搜索横幅 -->
+    <section class="search-hero">
+        <svg class="hero-bg-glow" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+                <radialGradient id="glassGrad" cx="50%" cy="45%" r="55%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+                    <stop offset="65%" stop-color="#ff9a9e" stop-opacity="0.18"/>
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0.32"/>
+                </radialGradient>
+            </defs>
+            <circle cx="150" cy="145" r="84" fill="url(#glassGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="14"/>
+            <circle cx="150" cy="145" r="64" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+            <path d="M108 112C116 96 135 88 154 90" stroke="rgba(255,255,255,0.6)" stroke-width="6" stroke-linecap="round"/>
+            <rect x="206" y="192" width="26" height="82" rx="13" transform="rotate(-40 206 192)" fill="rgba(255,255,255,0.35)"/>
+            <rect x="211" y="196" width="10" height="72" rx="5" transform="rotate(-40 211 196)" fill="rgba(255,255,255,0.28)"/>
+        </svg>
+
+        <div class="hero-inner">
+            <div class="hero-back-row">
+                <button class="hero-back-btn" onclick="goBack()">
+                    <i class="fas fa-chevron-left" style="font-size: 13px;"></i>
+                    <span>返回</span>
+                </button>
+            </div>
+
+            <div class="hero-search-layout">
+                <div class="hero-brand-col">
+                    <div class="hero-brand-title">题库搜索</div>
+                    <svg class="hero-brand-underline" viewBox="0 0 146 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="brushGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#fa8c16"/>
+                                <stop offset="55%" stop-color="#ff7a45"/>
+                                <stop offset="100%" stop-color="#ff85c0"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M4 10C44 4 98 4 142 8" stroke="url(#brushGrad)" stroke-width="6" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div class="hero-input-col">
+                    <div class="hero-search-bar">
+                        <input type="text" id="sousuo-input" placeholder="搜索试题、试卷" autofocus autocomplete="off">
+                        <button type="button" class="hero-submit-btn" id="search-submit-btn" title="搜索">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="hero-helper-text">仅搜索所选目标下的数据</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 搜索结果区域（仅在输入后显示） -->
+    <main class="main-content">
+        <div class="results-card" id="results-panel" style="display: none;">
+            <div class="result-tabs">
+                <button type="button" class="result-tab active" data-kind="question">试题</button>
+                <button type="button" class="result-tab" data-kind="paper">试卷</button>
+            </div>
+            <div class="result-list" id="result-list"></div>
+        </div>
+    </main>
+
+    <script>
+        const QUESTION_DATA = [
+            { id: 'q1', text: '阅读下面的文字，回答问题。（16分） 吴召儿 孙犁 我们的机关搬到三将台，是个秋天，枣儿正红，芦苇正吐花。我组织民校妇女识字班，有一天，我翻着点名册，随便叫了一个名字：“...' },
+            { id: 'q2', text: '王蒙的《组织部来了个年轻人》描写了工厂改革中的矛盾冲突，是改革文学的代表作。（ ）' },
+            { id: 'q3', text: '阅读下面的文字，完成单项选择题。 泉州洛阳桥是我国现存最早的跨海梁式石桥，石桥横卧江海，______________滩头，礁石错落，烟波浩渺，是______________的古代桥梁建筑瑰宝。...' },
+            { id: 'q4', text: '（二）阅读下面的文字，完成6—10题。 讲故事的人（节选） 莫言 我是一个讲故事的人，我还是要给你们讲故事。上世纪六十年代，我上小学三年级的时候，学校里组织我们去看一个...' },
+            { id: 'q5', text: '（二）阅读《五代史伶官传序》中的文字，完成6—10题。 方其系燕父子以组，函梁君臣之首，入于太庙，还矢先王，而告以成功，其意气之盛，可谓壮哉！及仇雠已灭，天下已定，一...' },
+            { id: 'q6', text: '请根据以下材料所给的情景，选择合适的文种进行写作。 XX市教育局将于XXXX年11月举办第XX届全市大学生运动会，拟发文通知全市各中学组织好运动队，并通过选拔运动员，带动...' },
+            { id: 'q7', text: '请根据以下材料写一则通知（请注意格式的规范性）。 山东xx大学拟举办2024年元旦联欢晚会，请各院系、处室积极组织全体师生观看。本次晚会由校团委、学生处联合举办，主题是“...' },
+            { id: 'q8', text: '《郑伯克段于鄢》选自《左传》，文中“多行不义必自毙”一句的说话对象是（ ）' },
+            { id: 'q9', text: '在《冯谖客孟尝君》中，冯谖为孟尝君焚券市义体现了他怎样的政治远见？（ ）' },
+            { id: 'q10', text: '2024年河南省普通专升本大学语文文言文实词“克”在下列句子中解释为“战胜”的是（ ）' },
+            { id: 'q11', text: '当 x → 0 时，下列无穷小量中与 sin x 等价的函数表达式为（ ）' },
+            { id: 'q12', text: '利用定积分计算由曲线 y = x² 与直线 y = 2x 所围成的平面图形面积为（ ）' }
+        ];
+
+        const PAPER_DATA = [
+            { id: 'p1', title: '2026年河南专升本入学测试-大学语文', source: '大联考' },
+            { id: 'p2', title: '2026年河南专升本第一次全真模拟联考-大学语文', source: '大联考' },
+            { id: 'p3', title: '2026年河南专升本第二次全真模拟联考-大学语文', source: '大联考' },
+            { id: 'p4', title: '2027年河南专升本入学测试-大学语文', source: '大联考' },
+            { id: 'p5', title: '2027年河南专升本期中联考-大学语文', source: '大联考' },
+            { id: 'p6', title: '2024年河南省普通专升本考试《大学语文》历年真题卷', source: '历年真题' },
+            { id: 'p7', title: '2025年专升本《大学语文》考前冲刺估分试卷', source: '估分试卷' },
+            { id: 'p8', title: '2025年专升本《高等数学》全真模拟统考试卷（一）', source: '统考试卷' }
+        ];
+
+        const inputEl = document.getElementById('sousuo-input');
+        const submitBtn = document.getElementById('search-submit-btn');
+        const resultsPanel = document.getElementById('results-panel');
+        const resultListEl = document.getElementById('result-list');
+        const resultTabs = document.querySelectorAll('.result-tab');
+
+        let currentQuery = '';
+        let currentKind = 'question';
+
+        function goBack() {
+            if (window.history.length > 1 && document.referrer) {
+                window.history.back();
+            } else {
+                window.location.href = 'tiku_pc.html';
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderResults() {
+            const kw = currentQuery.trim().toLowerCase();
+            if (!kw) {
+                resultsPanel.style.display = 'none';
+                return;
+            }
+
+            resultsPanel.style.display = 'block';
+
+            if (currentKind === 'question') {
+                const matched = QUESTION_DATA.filter(item => item.text.toLowerCase().includes(kw));
+                if (matched.length === 0) {
+                    resultListEl.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-search"></i>
+                            暂无与“${escapeHtml(currentQuery)}”相关的试题
+                        </div>
+                    `;
+                    return;
+                }
+                resultListEl.innerHTML = matched.map(item => `
+                    <div class="question-row" onclick="window.location.href='dati_yemian_pc.html'"><div class="question-text">${escapeHtml(item.text)}</div></div>
+                `).join('');
+            } else {
+                const matched = PAPER_DATA.filter(item =>
+                    item.title.toLowerCase().includes(kw) || item.source.toLowerCase().includes(kw)
+                );
+                if (matched.length === 0) {
+                    resultListEl.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-file-alt"></i>
+                            暂无与“${escapeHtml(currentQuery)}”相关的试卷
+                        </div>
+                    `;
+                    return;
+                }
+                resultListEl.innerHTML = matched.map(item => `
+                    <div class="paper-row" onclick="window.location.href='shijuan_xiangqing_pc.html'">
+                        <div class="paper-title">${escapeHtml(item.title)}</div>
+                        <div class="paper-sub">${escapeHtml(item.source)}</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function runSearch(value) {
+            currentQuery = (value !== undefined ? value : inputEl.value).trim();
+            renderResults();
+        }
+
+        inputEl.addEventListener('input', () => {
+            runSearch(inputEl.value);
+        });
+
+        inputEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                runSearch(inputEl.value);
+            }
+        });
+
+        submitBtn.addEventListener('click', () => {
+            runSearch(inputEl.value);
+        });
+
+        resultTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                resultTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                currentKind = tab.getAttribute('data-kind') || 'question';
+                renderResults();
+            });
+        });
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const initQ = urlParams.get('q');
+        if (initQ && initQ.trim()) {
+            inputEl.value = initQ.trim();
+            runSearch(initQ.trim());
+        }
+    </script>
+</body>
+</html>

@@ -75,6 +75,50 @@
             opacity: 0.7;
         }
 
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: calc(100% - 80px);
+            margin: 0 auto;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .nav-tab {
+            padding: 0 10px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #666;
+            cursor: pointer;
+            position: relative;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .nav-tab:active {
+            background-color: #f5f5f5;
+        }
+
+        .nav-tab.active {
+            color: #ff4d4f;
+        }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            right: 10px;
+            height: 2px;
+            background-color: #ff4d4f;
+        }
+
         /* 来源切换Tab */
         .source-tabs {
             display: flex;
@@ -101,7 +145,7 @@
         }
 
         .source-tab.active {
-            color: #722ed1;
+            color: #ff4d4f;
         }
 
         .source-tab.active::after {
@@ -111,7 +155,7 @@
             left: 24%;
             right: 24%;
             height: 2px;
-            background-color: #722ed1;
+            background-color: #ff4d4f;
         }
 
         /* 提示信息 */
@@ -172,9 +216,9 @@
         .view-btn {
             align-self: flex-start;
             padding: 4px 12px;
-            background-color: #f9f0ff;
-            color: #722ed1;
-            border: 1px solid #d3ade6;
+            background-color: #fff1f0;
+            color: #ff4d4f;
+            border: 1px solid #ffa39e;
             border-radius: 14px;
             font-size: 12px;
             font-weight: 500;
@@ -183,7 +227,7 @@
         }
 
         .view-btn:active {
-            background-color: #efdbff;
+            background-color: #ffccc7;
         }
 
         .book-icon {
@@ -191,15 +235,15 @@
             right: 12px;
             bottom: 12px;
             font-size: 28px;
-            color: #f9f0ff;
+            color: #fff1f0;
             z-index: 1;
         }
 
         .action-btn-small {
             padding: 4px 12px;
-            background-color: #f9f0ff;
-            color: #722ed1;
-            border: 1px solid #d3ade6;
+            background-color: #fff1f0;
+            color: #ff4d4f;
+            border: 1px solid #ffa39e;
             border-radius: 14px;
             font-size: 12px;
             font-weight: 500;
@@ -208,7 +252,7 @@
         }
 
         .action-btn-small:active {
-            background-color: #efdbff;
+            background-color: #ffccc7;
         }
 
         .system-option {
@@ -225,14 +269,14 @@
         }
 
         .system-option.active {
-            background: #f9f0ff;
-            color: #722ed1;
-            border: 1px solid #d3ade6;
+            background: #fff1f0;
+            color: #ff4d4f;
+            border: 1px solid #ffa39e;
         }
 
         .system-option-check {
             display: none;
-            color: #722ed1;
+            color: #ff4d4f;
         }
 
         .system-option.active .system-option-check {
@@ -244,7 +288,12 @@
     <!-- 顶部导航栏 -->
     <header class="header">
         <button class="back-btn"><i class="fas fa-arrow-left"></i></button>
-        <div class="page-title" style="font-size: 17px; font-weight: 600; color: #1a1a1a;">笔记本</div>
+        <div class="nav-tabs">
+            <div class="nav-tab">错题本</div>
+            <div class="nav-tab">收藏本</div>
+            <div class="nav-tab active">笔记本</div>
+            <div class="nav-tab">练习历史</div>
+        </div>
     </header>
 
     <!-- 来源切换Tab -->
@@ -326,7 +375,7 @@
             <!-- 折叠式知识点体系选择器 -->
             <div class="knowledge-selector-trigger" onclick="openSystemSelector()" style="display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #e8e8e8; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.02); -webkit-tap-highlight-color: transparent;">
                 <div style="display: flex; align-items: center; gap: 8px;">
-                    <i class="fas fa-layer-group" style="color: #722ed1;"></i>
+                    <i class="fas fa-layer-group" style="color: #ff4d4f;"></i>
                     <span id="current-system-name" style="font-size: 14px; font-weight: 600; color: #333;">高考人教A版</span>
                 </div>
                 <div style="color: #999; font-size: 12px;">
@@ -357,8 +406,31 @@
 
     <script>
         // DOM元素获取
+        const navTabs = document.querySelectorAll('.nav-tab');
         const backBtn = document.querySelector('.back-btn');
         const sourceTabs = document.querySelectorAll('.source-tab');
+
+        // 导航切换功能
+        navTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetText = tab.textContent.trim();
+                if (targetText === '错题本') {
+                    window.location.href = 'cuotiben.html';
+                } else if (targetText === '收藏本') {
+                    window.location.href = 'shoucangben.html';
+                } else if (targetText === '笔记本') {
+                    const typeTab = Array.from(sourceTabs).find(t => t.textContent.trim() === '题型分类');
+                    if (typeTab) typeTab.click();
+                } else if (targetText === '练习历史') {
+                    window.location.href = 'lianxi_lishi.html';
+                }
+            });
+
+            tab.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                tab.click();
+            }, { passive: false });
+        });
 
         // 切换Tab功能
         sourceTabs.forEach(tab => {
@@ -580,7 +652,7 @@
                 showToast('该知识点目前没有笔记哦！');
                 return;
             }
-            window.location.href = 'cuotiben_shiti_chakan.html?type=' + encodeURIComponent(title);
+            window.location.href = 'cuotiben_shiti_chakan.html?from=bijiben&type=' + encodeURIComponent(title);
         }
 
         // 查看卡片笔记按钮
@@ -589,7 +661,7 @@
             if (btn) {
                 const title = card.querySelector('.error-category-title').textContent.trim();
                 btn.addEventListener('click', () => {
-                    window.location.href = 'cuotiben_shiti_chakan.html?type=' + encodeURIComponent(title);
+                    window.location.href = 'cuotiben_shiti_chakan.html?from=bijiben&type=' + encodeURIComponent(title);
                 });
             }
         });
@@ -599,8 +671,10 @@
 
         window.addEventListener('load', () => {
             if (sourceTabs && sourceTabs.length > 0) {
-                let savedTab = localStorage.getItem('bijiben_active_tab') || '题型分类';
-                const matchedTab = Array.from(sourceTabs).find(t => t.textContent.trim() === savedTab);
+                const urlParams = new URLSearchParams(window.location.search);
+                const tabParam = urlParams.get('tab');
+                const targetLabel = tabParam === 'knowledge' ? '知识点分类' : '题型分类';
+                const matchedTab = Array.from(sourceTabs).find(t => t.textContent.trim() === targetLabel);
                 if (matchedTab) {
                     matchedTab.click();
                 }

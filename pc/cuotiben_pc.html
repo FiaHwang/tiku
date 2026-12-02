@@ -869,6 +869,46 @@
             color: #fff;
         }
 
+        body.redo-mode .question-options .option {
+            cursor: pointer;
+        }
+
+        .option.selected {
+            background-color: #e6f7ff;
+            border-left: 4px solid #1890ff;
+        }
+
+        .option.selected .option-label {
+            background-color: #1890ff;
+            color: #fff;
+        }
+
+        .toggle-analysis-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            background-color: #fff;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        body.redo-mode .toggle-analysis-btn {
+            display: inline-flex;
+        }
+
+        .toggle-analysis-btn:hover,
+        .toggle-analysis-btn.expanded {
+            border-color: #ff4d4f;
+            color: #ff4d4f;
+            background-color: #fff1f0;
+        }
+
         .option-content {
             font-size: 14px;
             color: #333;
@@ -911,6 +951,10 @@
         .action-btn:hover {
             border-color: #ff4d4f;
             color: #ff4d4f;
+        }
+
+        body.shoucang-mode .action-btn.move {
+            display: none !important;
         }
 
         .action-btn.collect.collected {
@@ -1091,38 +1135,71 @@
             border: 1px solid #d9d9d9;
         }
 
+        .answer-item.answered {
+            background-color: #1890ff;
+            color: #fff;
+        }
+
+        .answer-item.active {
+            border: 2px solid #ff4d4f;
+            font-weight: 600;
+        }
+
         /* 答题卡统计 */
         .answer-card-stats {
             display: flex;
-            gap: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
             margin-bottom: 20px;
         }
 
         .stat-item {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             font-size: 12px;
             color: #666;
+        }
+
+        .stat-item.shoucang-only-stat {
+            display: none;
+        }
+
+        body.shoucang-mode .stat-item.shoucang-only-stat {
+            display: flex;
         }
 
         .stat-dot {
             width: 12px;
             height: 12px;
             border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .stat-dot.correct {
+            background-color: #00bcd4;
         }
 
         .stat-dot.wrong {
             background-color: #ff4d4f;
         }
 
-        .stat-dot.correct {
-            background-color: #52c41a;
-        }
-
         .stat-dot.half-correct {
             background: linear-gradient(to right, #52c41a 50%, #fff 50%);
             border: 1px solid #d9d9d9;
+        }
+
+        body.shoucang-mode .stat-dot.half-correct {
+            background: linear-gradient(to right, #00bcd4 50%, #fff 50%);
+            border: 1px solid #00bcd4;
+        }
+
+        .stat-dot.answered {
+            background-color: #fa8c16;
+        }
+
+        .stat-dot.unanswered {
+            background-color: #d9d9d9;
         }
 
         /* 重做/重置按钮 */
@@ -1462,6 +1539,7 @@
         <div class="sub-nav-content">
             <div class="sub-nav-item active">错题本</div>
             <div class="sub-nav-item">收藏本</div>
+            <div class="sub-nav-item">笔记本</div>
             <div class="sub-nav-item">练习历史</div>
             <div class="sub-nav-item" style="margin-left: 20px; color: #999; font-size: 12px; pointer-events: none;">仅展示所选目标下近三年的数据</div>
             <div style="margin-left: auto; display: flex; align-items: center;" id="pc-settings-btn-container">
@@ -1594,9 +1672,6 @@
                 <div class="question-content-tab" id="new-level-type-content" style="display: block;">
                     <!-- 错题详情 -->
                     <div class="error-detail">
-                        <!-- 章节名称 -->
-                        <div class="chapter-name">【错题本】郑伯克段于鄢《左传》</div>
-                        
                         <!-- 试题题型 -->
                         <div class="question-type">新一级题型</div>
 
@@ -1733,9 +1808,6 @@
                 <div class="question-content-tab" id="single-choice-content" style="display: none;">
                     <!-- 错题详情 -->
                     <div class="error-detail">
-                        <!-- 章节名称 -->
-                        <div class="chapter-name">【错题本】郑伯克段于鄢《左传》</div>
-                        
                         <!-- 试题题型 -->
                         <div class="question-type">单选题</div>
 
@@ -1872,9 +1944,6 @@
                 <div class="question-content-tab" id="multiple-choice-content" style="display: none;">
                     <!-- 错题详情 -->
                     <div class="error-detail">
-                        <!-- 章节名称 -->
-                        <div class="chapter-name">【错题本】郑伯克段于鄢《左传》</div>
-                        
                         <!-- 试题题型 -->
                         <div class="question-type">多选题</div>
 
@@ -2011,9 +2080,6 @@
                 <div class="question-content-tab" id="indefinite-choice-content" style="display: none;">
                     <!-- 错题详情 -->
                     <div class="error-detail">
-                        <!-- 章节名称 -->
-                        <div class="chapter-name">【错题本】郑伯克段于鄢《左传》</div>
-                        
                         <!-- 试题题型 -->
                         <div class="question-type">不定项选择题</div>
 
@@ -2150,9 +2216,6 @@
                 <div class="question-content-tab" id="fill-blank-content" style="display: none;">
                     <!-- 错题详情 -->
                     <div class="error-detail">
-                        <!-- 章节名称 -->
-                        <div class="chapter-name">【错题本】郑伯克段于鄢《左传》</div>
-                        
                         <!-- 试题题型 -->
                         <div class="question-type">填空题</div>
 
@@ -2295,9 +2358,6 @@
                 <div class="question-content-tab" id="judgment-content" style="display: none;">
                     <!-- 错题详情 -->
                     <div class="error-detail">
-                        <!-- 章节名称 -->
-                        <div class="chapter-name">【错题本】郑伯克段于鄢《左传》</div>
-                        
                         <!-- 试题题型 -->
                         <div class="question-type">判断题</div>
 
@@ -2426,9 +2486,6 @@
                 <div class="question-content-tab" id="material-content" style="display: none;">
                     <!-- 错题详情 -->
                     <div class="error-detail">
-                        <!-- 章节名称 -->
-                        <div class="chapter-name">【错题本】郑伯克段于鄢《左传》</div>
-                        
                         <!-- 试题题型 -->
                         <div class="question-type">材料题</div>
 
@@ -2810,6 +2867,10 @@
                         <div class="answer-item half-correct">10</div>
                     </div>
                     <div class="answer-card-stats">
+                        <div class="stat-item shoucang-only-stat">
+                            <div class="stat-dot correct"></div>
+                            <span>正确</span>
+                        </div>
                         <div class="stat-item">
                             <div class="stat-dot wrong"></div>
                             <span>错误</span>
@@ -2817,6 +2878,14 @@
                         <div class="stat-item">
                             <div class="stat-dot half-correct"></div>
                             <span>半对</span>
+                        </div>
+                        <div class="stat-item shoucang-only-stat">
+                            <div class="stat-dot answered"></div>
+                            <span>已答</span>
+                        </div>
+                        <div class="stat-item shoucang-only-stat">
+                            <div class="stat-dot unanswered"></div>
+                            <span>未答</span>
                         </div>
                     </div>
                     <button class="retest-btn" id="retest-action-btn">
@@ -2889,6 +2958,13 @@
     </footer>
 
     <script>
+        (function() {
+            const sub = new URLSearchParams(window.location.search).get('sub');
+            if (sub === 'shoucang' || sub === 'shoucangben' || sub === '收藏本') {
+                document.body.classList.add('shoucang-mode');
+            }
+        })();
+
         function switchSubNav(name) {
             const subNavItems = document.querySelectorAll('.sub-nav-item');
             subNavItems.forEach(item => {
@@ -2905,12 +2981,8 @@
             }
             document.title = name === '收藏本' ? '收藏本PC端' : '错题本PC端';
 
-            // 同步试题中的章节名称前缀
-            document.querySelectorAll('.chapter-name').forEach(el => {
-                el.textContent = name === '收藏本' ? '【收藏本】郑伯克段于鄢《左传》' : '【错题本】郑伯克段于鄢《左传》';
-            });
-
             const isShoucang = (name === '收藏本');
+            document.body.classList.toggle('shoucang-mode', isShoucang);
 
             const photoTab = document.getElementById('photo-error-source-tab');
             if (photoTab) {
@@ -2935,12 +3007,6 @@
                 aiSuggestionCard.style.display = isShoucang ? 'none' : 'block';
             }
 
-            const isPaicuoti = document.querySelector('.error-source-item.active')?.textContent.trim() === '拍错题';
-            const rightSidebar = document.querySelector('.right-sidebar');
-            if (rightSidebar) {
-                rightSidebar.style.display = isPaicuoti ? 'none' : 'block';
-            }
-
             const url = new URL(window.location);
             if (name === '收藏本') {
                 url.searchParams.set('sub', 'shoucang');
@@ -2948,6 +3014,19 @@
                 url.searchParams.delete('sub');
             }
             window.history.replaceState({}, '', url);
+
+            // 切换错题本、收藏本时默认选中下方的题型分类
+            const typeSourceTab = Array.from(document.querySelectorAll('.error-source-item'))
+                .find(el => el.textContent.trim() === '题型分类');
+            if (typeSourceTab) {
+                typeSourceTab.click();
+            }
+
+            const isPaicuoti = document.querySelector('.error-source-item.active')?.textContent.trim() === '拍错题';
+            const rightSidebar = document.querySelector('.right-sidebar');
+            if (rightSidebar) {
+                rightSidebar.style.display = isPaicuoti ? 'none' : 'block';
+            }
         }
 
         // 二级导航点击事件
@@ -2961,6 +3040,8 @@
                     switchSubNav('错题本');
                 } else if (label === '收藏本') {
                     switchSubNav('收藏本');
+                } else if (label === '笔记本') {
+                    window.location.href = 'bijiben_pc.html';
                 } else if (label === '练习历史') {
                     window.location.href = 'lianxi_lishi_pc.html';
                 }
@@ -3489,17 +3570,17 @@
                 switchSubNav('错题本');
             }
             
-            // 恢复上次选择的 tab (优先使用 URL 参数 tab)
+            // 默认选中题型分类（仅当 URL 显式指定 tab 参数时才切换到指定 tab）
             const tabParam = urlParams.get('tab');
-            let savedTab = (tabParam === '知识点分类' || tabParam === '题型分类' || tabParam === '拍错题' || tabParam === '按题型' || tabParam === '按知识点')
+            let targetTab = (tabParam === '知识点分类' || tabParam === '题型分类' || tabParam === '拍错题' || tabParam === '按题型' || tabParam === '按知识点')
                 ? tabParam
-                : (localStorage.getItem('cuotiben_active_tab_pc') || '题型分类');
-            if (savedTab === '按题型') savedTab = '题型分类';
-            if (savedTab === '按知识点') savedTab = '知识点分类';
+                : '题型分类';
+            if (targetTab === '按题型') targetTab = '题型分类';
+            if (targetTab === '按知识点') targetTab = '知识点分类';
             const items = document.querySelectorAll('.error-source-item');
             let matchedTab = null;
             items.forEach(item => {
-                if (item.textContent.trim() === savedTab) {
+                if (item.textContent.trim() === targetTab) {
                     matchedTab = item;
                 }
             });
@@ -3771,17 +3852,179 @@
         // 重做/重置功能逻辑
         let isRedoState = false; // false: 显示"重做", true: 显示"重置"
         const retestBtn = document.getElementById('retest-action-btn') || document.querySelector('.retest-btn');
+
+        function initRedoSnapshotsAndToggles() {
+            document.querySelectorAll('.question-options .option').forEach(opt => {
+                if (opt.dataset.origInit === '1') return;
+                opt.dataset.origInit = '1';
+                opt.dataset.origCorrect = opt.classList.contains('correct') ? '1' : '0';
+                opt.dataset.origWrong = opt.classList.contains('wrong') ? '1' : '0';
+
+                opt.addEventListener('click', () => {
+                    if (!isRedoState) return;
+                    const group = opt.closest('.question-options');
+                    if (!group) return;
+                    const isMulti = opt.classList.contains('multi-option') || opt.classList.contains('indefinite-option');
+                    if (isMulti) {
+                        opt.classList.toggle('selected');
+                    } else {
+                        group.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+                        opt.classList.add('selected');
+                    }
+                    syncRedoAnswerCardItem(opt.closest('.error-detail'));
+                });
+            });
+
+            document.querySelectorAll('.question-answer input[type="text"], .material-question .answer-input textarea').forEach(input => {
+                if (input.dataset.origInit === '1') return;
+                input.dataset.origInit = '1';
+                input.dataset.origValue = input.value;
+                input.dataset.origDisabled = input.disabled ? '1' : '0';
+                input.dataset.origBg = input.style.backgroundColor || '';
+                input.dataset.origColor = input.style.color || '';
+
+                input.addEventListener('input', () => {
+                    if (!isRedoState) return;
+                    syncRedoAnswerCardItem(input.closest('.error-detail'));
+                });
+            });
+
+            document.querySelectorAll('.answer-image-upload').forEach(el => {
+                if (el.dataset.origInit === '1') return;
+                el.dataset.origInit = '1';
+                el.dataset.origDisplay = el.style.display || '';
+            });
+
+            document.querySelectorAll('.answer-grid .answer-item').forEach(item => {
+                if (item.dataset.origInit === '1') return;
+                item.dataset.origInit = '1';
+                item.dataset.origClass = item.className;
+            });
+
+            document.querySelectorAll('.error-detail').forEach(detail => {
+                const analysisEl = detail.querySelector('.answer-analysis');
+                const navEl = detail.querySelector('.question-navigation');
+                if (!analysisEl || !navEl || navEl.querySelector('.toggle-analysis-btn')) return;
+
+                const toggleBtn = document.createElement('button');
+                toggleBtn.type = 'button';
+                toggleBtn.className = 'toggle-analysis-btn';
+                toggleBtn.innerHTML = `
+                    <span>查看答案/解析</span>
+                    <i class="fas fa-chevron-down"></i>
+                `;
+                const nextBtn = navEl.querySelector('.nav-btn.next');
+                if (nextBtn) {
+                    navEl.insertBefore(toggleBtn, nextBtn);
+                } else {
+                    navEl.appendChild(toggleBtn);
+                }
+
+                toggleBtn.addEventListener('click', () => {
+                    const isHidden = analysisEl.style.display === 'none';
+                    const textSpan = toggleBtn.querySelector('span');
+                    const iconEl = toggleBtn.querySelector('i');
+                    if (isHidden) {
+                        analysisEl.style.display = 'block';
+                        toggleBtn.classList.add('expanded');
+                        if (textSpan) textSpan.textContent = '收起查看答案/解析';
+                        if (iconEl) iconEl.className = 'fas fa-chevron-up';
+                    } else {
+                        analysisEl.style.display = 'none';
+                        toggleBtn.classList.remove('expanded');
+                        if (textSpan) textSpan.textContent = '查看答案/解析';
+                        if (iconEl) iconEl.className = 'fas fa-chevron-down';
+                    }
+                });
+            });
+        }
+
+        function syncRedoAnswerCardItem(detailEl) {
+            if (!detailEl) return;
+            const numEl = detailEl.querySelector('.question-number, .material-question p strong');
+            const numMatch = numEl ? numEl.textContent.match(/\d+/) : null;
+            const qNum = numMatch ? numMatch[0] : '1';
+            const cardItem = Array.from(document.querySelectorAll('.answer-grid .answer-item')).find(
+                item => item.textContent.trim() === qNum
+            ) || document.querySelector('.answer-grid .answer-item');
+            if (!cardItem) return;
+
+            const hasSelected = detailEl.querySelectorAll('.question-options .option.selected').length > 0;
+            const hasTyped = Array.from(detailEl.querySelectorAll('.question-answer input[type="text"], .material-question .answer-input textarea'))
+                .some(el => el.value.trim() !== '');
+            if (hasSelected || hasTyped) {
+                cardItem.classList.add('answered');
+            } else {
+                cardItem.classList.remove('answered');
+            }
+        }
+
+        function resetToggleAnalysisButtons() {
+            document.querySelectorAll('.toggle-analysis-btn').forEach(btn => {
+                btn.classList.remove('expanded');
+                const textSpan = btn.querySelector('span');
+                const iconEl = btn.querySelector('i');
+                if (textSpan) textSpan.textContent = '查看答案/解析';
+                if (iconEl) iconEl.className = 'fas fa-chevron-down';
+            });
+        }
+
+        function enterRedoMode() {
+            initRedoSnapshotsAndToggles();
+            isRedoState = true;
+            document.body.classList.add('redo-mode');
+            if (retestBtn) {
+                retestBtn.classList.add('is-reset');
+                const icon = retestBtn.querySelector('i');
+                const text = retestBtn.querySelector('.btn-text') || retestBtn.querySelector('span');
+                if (icon) icon.className = 'fas fa-undo-alt';
+                if (text) text.textContent = '重置';
+            }
+
+            // 清除试题已选/对错答案状态
+            document.querySelectorAll('.question-options .option').forEach(opt => {
+                opt.classList.remove('correct', 'wrong', 'selected');
+            });
+            document.querySelectorAll('.question-answer input[type="text"]').forEach(input => {
+                input.value = '';
+                input.disabled = false;
+                input.placeholder = '请输入答案';
+                input.style.backgroundColor = '#fff';
+                input.style.color = '#333';
+            });
+            document.querySelectorAll('.material-question .answer-input textarea').forEach(textarea => {
+                textarea.value = '';
+                textarea.disabled = false;
+                textarea.placeholder = '请输入您的答案';
+                textarea.style.backgroundColor = '#fff';
+            });
+            document.querySelectorAll('.answer-image-upload').forEach(el => {
+                el.style.display = 'none';
+            });
+
+            // 清空答题卡作答标记
+            document.querySelectorAll('.answer-grid .answer-item').forEach(item => {
+                item.className = 'answer-item';
+            });
+            const firstItem = document.querySelector('.answer-grid .answer-item');
+            if (firstItem) {
+                firstItem.classList.add('active');
+            }
+
+            // 收起答案与解析，并将按钮重置为“查看答案/解析”
+            document.querySelectorAll('.error-detail .answer-analysis').forEach(el => {
+                el.style.display = 'none';
+            });
+            resetToggleAnalysisButtons();
+        }
+
+        initRedoSnapshotsAndToggles();
+
         if (retestBtn) {
             retestBtn.addEventListener('click', () => {
                 if (!isRedoState) {
-                    // 点击重做：按钮变为重置
-                    isRedoState = true;
-                    retestBtn.classList.add('is-reset');
-                    const icon = retestBtn.querySelector('i');
-                    const text = retestBtn.querySelector('.btn-text') || retestBtn.querySelector('span');
-                    if (icon) icon.className = 'fas fa-undo-alt';
-                    if (text) text.textContent = '重置';
-                    showPcToast('已切换至重做答题模式');
+                    // 点击重做：按钮变为重置，清除答案并收起解析
+                    enterRedoMode();
                 } else {
                     // 点击重置：弹出清空/重置确认弹窗
                     openResetConfirmModal();
@@ -3809,6 +4052,7 @@
         function confirmResetAction() {
             closeResetConfirmModal();
             isRedoState = false;
+            document.body.classList.remove('redo-mode');
             if (retestBtn) {
                 retestBtn.classList.remove('is-reset');
                 const icon = retestBtn.querySelector('i');
@@ -3816,15 +4060,35 @@
                 if (icon) icon.className = 'fas fa-redo-alt';
                 if (text) text.textContent = '重做';
             }
-            // 清理已答选项状态，恢复初始状态
+            // 恢复试题初始答案与解析显示状态
             document.querySelectorAll('.question-options .option').forEach(opt => {
-                opt.classList.remove('selected');
+                opt.classList.remove('selected', 'correct', 'wrong');
+                if (opt.dataset.origCorrect === '1') opt.classList.add('correct');
+                if (opt.dataset.origWrong === '1') opt.classList.add('wrong');
             });
-            // 重置答题卡状态
+            document.querySelectorAll('.question-answer input[type="text"], .material-question .answer-input textarea').forEach(input => {
+                if (input.dataset.origInit === '1') {
+                    input.value = input.dataset.origValue || '';
+                    input.disabled = input.dataset.origDisabled === '1';
+                    input.placeholder = '';
+                    input.style.backgroundColor = input.dataset.origBg || '';
+                    input.style.color = input.dataset.origColor || '';
+                }
+            });
+            document.querySelectorAll('.answer-image-upload').forEach(el => {
+                if (el.dataset.origInit === '1') {
+                    el.style.display = el.dataset.origDisplay || '';
+                }
+            });
+            document.querySelectorAll('.error-detail .answer-analysis').forEach(el => {
+                el.style.display = '';
+            });
+            resetToggleAnalysisButtons();
+
+            // 恢复答题卡初始状态并返回第一题
             document.querySelectorAll('.answer-grid .answer-item').forEach(item => {
-                item.className = 'answer-item';
+                item.className = item.dataset.origClass || 'answer-item';
             });
-            // 返回第一题
             const firstItem = document.querySelector('.answer-grid .answer-item');
             if (firstItem) {
                 firstItem.classList.add('active');
@@ -4330,9 +4594,13 @@
 
     <!-- 重置确认弹窗 (PC端) -->
     <div id="pc-reset-confirm-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.45); z-index: 2000; align-items: center; justify-content: center;" onclick="if(event.target === this) closeResetConfirmModal();">
-        <div style="width: 380px; max-width: 90vw; background: #fff; border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.18); overflow: hidden; animation: pcModalFadeIn 0.25s ease;">
-            <div style="padding: 36px 28px 26px 28px; text-align: center; color: #333333; font-size: 16px; line-height: 1.6; font-weight: 500;">
-                是否清空当前记录，并返回第一题重新<br>答题？
+        <div style="width: 380px; max-width: 90vw; background: #fff; border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.18); overflow: hidden; animation: pcModalFadeIn 0.25s ease;">
+            <div style="padding: 28px 28px 22px 28px; text-align: center;">
+                <div style="width: 48px; height: 48px; margin: 0 auto 14px; border-radius: 50%; background: #fff7e6; color: #fa8c16; display: flex; align-items: center; justify-content: center; font-size: 20px;">
+                    <i class="fas fa-undo-alt"></i>
+                </div>
+                <div style="font-size: 17px; font-weight: 600; color: #333333; margin-bottom: 8px;">重置作答记录</div>
+                <div style="color: #666666; font-size: 14px; line-height: 1.6;">确定要重置本次答题吗？重置后将清空所有答案并回到第 1 题。</div>
             </div>
 
             <div style="padding: 0 28px 24px 28px; display: flex; justify-content: center; gap: 16px;">

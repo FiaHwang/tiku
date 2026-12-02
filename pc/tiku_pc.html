@@ -443,6 +443,30 @@
             content: '▼';
         }
 
+        /* 子级章节容器与缩进 */
+        .practice-unit .unit-content {
+            background-color: #fafafa;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .practice-unit .unit-content .practice-item {
+            padding: 14px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .practice-unit .unit-content .practice-item:last-child {
+            border-bottom: none;
+        }
+
+        .practice-unit .unit-content .item-info {
+            padding-left: 28px;
+        }
+
+        .practice-unit .unit-content .item-title {
+            font-size: 14px;
+            color: #555;
+        }
+
         /* 练习项 */
         .practice-item {
             display: grid;
@@ -454,6 +478,10 @@
 
         .practice-item:hover {
             background-color: #fafafa;
+        }
+
+        .practice-unit .unit-content .practice-item:hover {
+            background-color: #f3f4f6;
         }
 
         .item-stats {
@@ -551,6 +579,7 @@
         .search-input-wrapper {
             position: relative;
             width: 100%;
+            cursor: pointer;
         }
 
         .search-input {
@@ -561,8 +590,12 @@
             font-size: 14px;
             outline: none;
             transition: all 0.3s ease;
+            cursor: pointer;
+            background-color: #fff;
+            user-select: none;
         }
 
+        .search-input-wrapper:hover .search-input,
         .search-input:focus {
             border-color: #ff4d4f;
             box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2);
@@ -688,13 +721,13 @@
         }
 
         .feature-tab:nth-child(3) .feature-icon {
-            background-color: #fff7e6;
-            color: #fa8c16;
+            background-color: #f9f0ff;
+            color: #722ed1;
         }
 
         .feature-tab:nth-child(4) .feature-icon {
-            background-color: #f9f0ff;
-            color: #722ed1;
+            background-color: #fff7e6;
+            color: #fa8c16;
         }
 
         .feature-tab:nth-child(5) .feature-icon {
@@ -703,8 +736,18 @@
         }
 
         .feature-tab:nth-child(6) .feature-icon {
+            background-color: #f0f5ff;
+            color: #2f54eb;
+        }
+
+        .feature-tab:nth-child(7) .feature-icon {
             background-color: #eff6ff;
             color: #2563eb;
+        }
+
+        .feature-tab:nth-child(8) .feature-icon {
+            background-color: #fff1f0;
+            color: #f5222d;
         }
 
         .feature-label {
@@ -743,7 +786,7 @@
             }
 
             .feature-grid {
-                grid-template-columns: repeat(6, 1fr);
+                grid-template-columns: repeat(8, 1fr);
             }
         }
 
@@ -767,18 +810,14 @@
             width: 500px;
             background-color: #fff;
             border-radius: 16px;
-            padding: 32px;
+            padding: 0;
             position: relative;
             transform: scale(0.9);
             transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
             max-height: 90vh;
-            overflow-y: auto;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
-
-        .settings-modal::-webkit-scrollbar {
-            display: none;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
 
         .modal-mask.active {
@@ -790,24 +829,29 @@
             transform: scale(1);
         }
 
-        .modal-header {
+        .settings-modal .modal-header {
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-bottom: 28px;
+            padding: 24px 32px 16px;
+            margin-bottom: 0;
             position: relative;
+            flex-shrink: 0;
+            border-bottom: 1px solid #f0f0f0;
+            background-color: #fff;
         }
 
-        .modal-title {
+        .settings-modal .modal-title {
             font-size: 22px;
             font-weight: 600;
             color: #333;
         }
 
-        .modal-close {
+        .settings-modal .modal-close {
             position: absolute;
-            right: -10px;
-            top: -10px;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
             width: 32px;
             height: 32px;
             display: flex;
@@ -819,8 +863,27 @@
             transition: color 0.2s;
         }
 
-        .modal-close:hover {
+        .settings-modal .modal-close:hover {
             color: #333;
+        }
+
+        .settings-modal-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 32px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .settings-modal-body::-webkit-scrollbar {
+            display: none;
+        }
+
+        .settings-modal-footer {
+            flex-shrink: 0;
+            padding: 16px 32px 24px;
+            border-top: 1px solid #f0f0f0;
+            background-color: #fff;
         }
 
         .settings-section-title {
@@ -881,35 +944,45 @@
 
         .settings-count-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-bottom: 28px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 24px;
         }
 
-        .settings-count-btn {
-            height: 44px;
+        .settings-count-btn,
+        .settings-filter-btn {
+            height: 42px;
             display: flex;
             align-items: center;
             justify-content: center;
             background-color: #fff;
             border: 1px solid #d9d9d9;
             border-radius: 8px;
-            font-size: 15px;
+            font-size: 14px;
             color: #555;
             cursor: pointer;
             transition: all 0.2s;
+            user-select: none;
         }
 
-        .settings-count-btn:hover {
+        .settings-count-btn:hover,
+        .settings-filter-btn:hover {
             border-color: #f5222d;
             color: #f5222d;
         }
 
-        .settings-count-btn.active {
+        .settings-count-btn.active,
+        .settings-filter-btn.active {
             border-color: #f5222d;
             background-color: #fff1f0;
             color: #f5222d;
             font-weight: 500;
+        }
+
+        .settings-filter-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
         }
 
         .settings-animation-toggle {
@@ -919,7 +992,7 @@
             padding: 16px 20px;
             background-color: #fafafa;
             border-radius: 12px;
-            margin-bottom: 32px;
+            margin-bottom: 24px;
         }
 
         .settings-toggle-label {
@@ -985,6 +1058,140 @@
             cursor: pointer;
             box-shadow: 0 4px 12px rgba(245, 34, 45, 0.3);
             transition: all 0.3s;
+        }
+
+        /* 切换教材 / 切换知识点体系弹窗 */
+        .pc-select-modal {
+            width: 460px;
+            max-width: 92vw;
+            background-color: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-height: 80vh;
+            transform: scale(0.92);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+        }
+
+        .modal-mask.active .pc-select-modal {
+            transform: scale(1);
+        }
+
+        .pc-select-modal .modal-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 28px 16px;
+            position: relative;
+            flex-shrink: 0;
+            border-bottom: 1px solid #f0f0f0;
+            background-color: #fff;
+        }
+
+        .pc-select-modal .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .pc-select-modal .modal-close {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .pc-select-modal .modal-close:hover {
+            color: #333;
+        }
+
+        .pc-select-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px 24px 16px;
+        }
+
+        .pc-select-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 12px;
+            border-bottom: 1px solid #f5f5f5;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .pc-select-item:last-child {
+            border-bottom: none;
+        }
+
+        .pc-select-item:hover {
+            background-color: #fafafa;
+        }
+
+        .pc-select-item-main {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 0;
+            padding-right: 16px;
+        }
+
+        .pc-select-item-name {
+            font-size: 15px;
+            color: #555;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .pc-select-item.selected .pc-select-item-name {
+            color: #ff4d4f;
+            font-weight: 600;
+        }
+
+        .pc-select-item-check {
+            font-size: 15px;
+            color: #ff4d4f;
+            display: none;
+            flex-shrink: 0;
+        }
+
+        .pc-select-item.selected .pc-select-item-check {
+            display: inline-flex;
+        }
+
+        .pc-toast {
+            position: fixed;
+            top: 84px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            background-color: rgba(0, 0, 0, 0.78);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            z-index: 3000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s, transform 0.25s;
+        }
+
+        .pc-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
 
         @media (max-width: 768px) {
@@ -1144,11 +1351,13 @@
                     </div>
 
                     <!-- 教材/知识点体系切换按钮 -->
-                    <div style="padding: 16px 20px; border-bottom: 1px solid #e8e8e8; display: flex; justify-content: center; align-items: center;">
-                        <button id="textbook-switch" class="action-btn secondary" style="padding: 6px 16px; font-size: 14px;">
-                            <i class="fas fa-book"></i> 某某教材 <i class="fas fa-chevron-down" style="margin-left: 4px;"></i>
+                    <div id="textbook-switch-bar" style="padding: 16px 20px; border-bottom: 1px solid #e8e8e8; display: flex; justify-content: center; align-items: center;">
+                        <button id="textbook-switch" class="action-btn secondary" data-switch-type="textbook" style="padding: 6px 16px; font-size: 14px; cursor: pointer;">
+                            <i class="fas fa-book" style="margin-right: 6px;"></i> 某某教材 <i class="fas fa-chevron-down" style="margin-left: 4px;"></i>
                         </button>
-                        <i class="fas fa-lock" style="color: #d9d9d9; margin-left: 12px; align-self: center;"></i>
+                        <span id="textbook-lock-container" style="margin-left: 12px; display: inline-flex; align-items: center;">
+                            <i class="fas fa-lock" style="color: #d9d9d9;"></i>
+                        </span>
                     </div>
 
                     <!-- 练习列表 -->
@@ -1170,7 +1379,27 @@
                                 </div>
                                 <div class="item-stats" style="grid-column: 2;">50.4%</div>
                                 <div class="item-progress" style="grid-column: 3;">2/4</div>
-                                <div class="item-actions" style="grid-column: 4;"></div>
+                                <div class="item-actions" style="grid-column: 4;">
+                                    <button class="action-btn secondary" onclick="event.stopPropagation(); window.location.href='shiti_jiexi_pc.html'">查看解析</button>
+                                    <button class="action-btn primary" onclick="event.stopPropagation(); window.location.href='dati_yemian_pc.html'">开始答题</button>
+                                </div>
+                            </div>
+
+                            <div class="unit-content">
+                                <div class="practice-item">
+                                    <div class="item-info">
+                                        <div class="item-title" style="display: flex; align-items: center;">
+                                            <span style="padding: 2px 8px; background-color: #52c41a; color: #fff; border-radius: 10px; font-size: 10px; margin-right: 8px; white-space: nowrap; display: inline-block;">免费</span>
+                                            文学常识基础
+                                        </div>
+                                    </div>
+                                    <div class="item-stats">50.4%</div>
+                                    <div class="item-progress">2/4</div>
+                                    <div class="item-actions">
+                                        <button class="action-btn secondary" onclick="window.location.href='shiti_jiexi_pc.html'">查看解析</button>
+                                        <button class="action-btn primary">继续答题</button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -1180,54 +1409,57 @@
                                 <div class="unit-title expanded" style="grid-column: 1;">记叙文单元</div>
                                 <div class="item-stats" style="grid-column: 2;">68.2%</div>
                                 <div class="item-progress" style="grid-column: 3;">45/242</div>
-                                <div class="item-actions" style="grid-column: 4;"></div>
-                            </div>
-
-                            <!-- 练习项 -->
-                            <div class="practice-item">
-                                <div class="item-info">
-                                    <div class="item-title">郑伯克段于鄢</div>
-                                </div>
-                                <div class="item-stats">0%</div>
-                                <div class="item-progress">1/5</div>
-                                <div class="item-actions">
-                                    <button class="action-btn secondary" onclick="window.location.href='shiti_jiexi_pc.html'">查看解析</button>
-                                    <button class="action-btn primary">继续答题</button>
+                                <div class="item-actions" style="grid-column: 4;">
+                                    <button class="action-btn secondary" onclick="event.stopPropagation(); window.location.href='shiti_jiexi_pc.html'">查看解析</button>
+                                    <button class="action-btn primary" onclick="event.stopPropagation(); window.location.href='dati_yemian_pc.html'">开始答题</button>
                                 </div>
                             </div>
 
-                            <div class="practice-item">
-                                <div class="item-info">
-                                    <div class="item-title">冯谖客孟尝君</div>
+                            <div class="unit-content">
+                                <!-- 练习项 -->
+                                <div class="practice-item">
+                                    <div class="item-info">
+                                        <div class="item-title">郑伯克段于鄢</div>
+                                    </div>
+                                    <div class="item-stats">0%</div>
+                                    <div class="item-progress">1/5</div>
+                                    <div class="item-actions">
+                                        <button class="action-btn secondary" onclick="window.location.href='shiti_jiexi_pc.html'">查看解析</button>
+                                        <button class="action-btn primary">继续答题</button>
+                                    </div>
                                 </div>
-                                <div class="item-stats">95.4%</div>
-                                <div class="item-progress">19/19</div>
-                                <div class="item-actions">
-                                    <button class="action-btn primary">开始答题</button>
-                                </div>
-                            </div>
 
-                            <div class="practice-item">
-                                <div class="item-info">
-                                    <div class="item-title">垓下之围</div>
-
+                                <div class="practice-item">
+                                    <div class="item-info">
+                                        <div class="item-title">冯谖客孟尝君</div>
+                                    </div>
+                                    <div class="item-stats">95.4%</div>
+                                    <div class="item-progress">19/19</div>
+                                    <div class="item-actions">
+                                        <button class="action-btn primary">开始答题</button>
+                                    </div>
                                 </div>
-                                <div class="item-stats">0%</div>
-                                <div class="item-progress">2/12</div>
-                                <div class="item-actions">
-                                    <button class="action-btn primary">开始答题</button>
-                                </div>
-                            </div>
 
-                            <div class="practice-item">
-                                <div class="item-info">
-                                    <div class="item-title">张中丞传后叙</div>
-
+                                <div class="practice-item">
+                                    <div class="item-info">
+                                        <div class="item-title">垓下之围</div>
+                                    </div>
+                                    <div class="item-stats">0%</div>
+                                    <div class="item-progress">2/12</div>
+                                    <div class="item-actions">
+                                        <button class="action-btn primary">开始答题</button>
+                                    </div>
                                 </div>
-                                <div class="item-stats">0%</div>
-                                <div class="item-progress">23/23</div>
-                                <div class="item-actions">
-                                    <button class="action-btn primary">开始答题</button>
+
+                                <div class="practice-item">
+                                    <div class="item-info">
+                                        <div class="item-title">张中丞传后叙</div>
+                                    </div>
+                                    <div class="item-stats">0%</div>
+                                    <div class="item-progress">23/23</div>
+                                    <div class="item-actions">
+                                        <button class="action-btn primary">开始答题</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1317,9 +1549,9 @@
         <div class="right-sidebar">
             <!-- 搜索功能 -->
             <div class="search-container">
-                <div class="search-input-wrapper">
-                    <input type="text" placeholder="搜索试题、试卷" class="search-input">
-                    <button class="search-icon-btn">
+                <div class="search-input-wrapper" onclick="window.location.href='sousuo_pc.html'">
+                    <input type="text" placeholder="搜索试题、试卷" class="search-input" readonly tabindex="0" onmousedown="event.preventDefault()">
+                    <button type="button" class="search-icon-btn" aria-label="前往搜索页">
                         <i class="fas fa-search"></i>
                     </button>
                 </div>
@@ -1360,6 +1592,10 @@
                         <div class="feature-label">收藏本</div>
                     </div>
                     <div class="feature-tab">
+                        <div class="feature-icon"><i class="fas fa-sticky-note"></i></div>
+                        <div class="feature-label">笔记本</div>
+                    </div>
+                    <div class="feature-tab">
                         <div class="feature-icon"><i class="fas fa-history"></i></div>
                         <div class="feature-label">练习历史</div>
                     </div>
@@ -1374,6 +1610,10 @@
                     <div class="feature-tab" onclick="window.location.href='ai_ceping_pc.html'" title="进入AI测评" style="cursor: pointer;">
                         <div class="feature-icon"><i class="fas fa-brain"></i></div>
                         <div class="feature-label">AI测评</div>
+                    </div>
+                    <div class="feature-tab" onclick="window.location.href='shiti_bangdan_pc.html'" title="查看试题榜单" style="cursor: pointer;">
+                        <div class="feature-icon"><i class="fas fa-fire-alt"></i></div>
+                        <div class="feature-label">试题榜单</div>
                     </div>
                 </div>
             </div>
@@ -1513,8 +1753,12 @@
                 } else {
                     window.location.href = 'baogao_guda_pc.html';
                 }
-            } else if (text === '继续答题' || text === '开始答题' || text === '再次答题' || text === '练习' || text === '补考练习') {
+            } else if (text === '继续答题' || text === '开始答题' || text === '再次答题' || text === '练习' || text === '补考练习' || text === '智能练习') {
                 window.location.href = 'dati_yemian_pc.html';
+            } else if (text === '整体报告') {
+                window.location.href = 'zhangjie_zhengti_baogao_pc.html';
+            } else if (text === '练习历史') {
+                window.location.href = 'lianxi_lishi_pc.html';
             } else if (text === '开始考试' || text === '继续考试') {
                 window.location.href = 'shijuan_xiangqing_pc.html';
             } else if (text === '查看解析') {
@@ -1542,12 +1786,16 @@
                     window.location.href = 'cuotiben_pc.html';
                 } else if (label === '收藏本') {
                     window.location.href = 'cuotiben_pc.html?sub=shoucang';
+                } else if (label === '笔记本') {
+                    window.location.href = 'bijiben_pc.html';
                 } else if (label === '练习历史') {
                     window.location.href = 'lianxi_lishi_pc.html';
                 } else if (label === '答题报告') {
                     window.location.href = 'dati_baogao_pc.html';
                 } else if (label === 'AI测评') {
                     window.location.href = 'ai_ceping_pc.html';
+                } else if (label === '试题榜单') {
+                    window.location.href = 'shiti_bangdan_pc.html';
                 }
             });
         });
@@ -1563,47 +1811,79 @@
                 </div>
             </div>
 
-            <div class="settings-section-title">答题模式</div>
-            <div class="settings-mode-grid">
-                <div class="settings-mode-card active">
-                    <div class="settings-mode-title">练习模式</div>
-                    <div class="settings-mode-desc">答题后直接显示答案</div>
+            <div class="settings-modal-body">
+                <div class="settings-section-title">答题模式</div>
+                <div class="settings-mode-grid">
+                    <div class="settings-mode-card active">
+                        <div class="settings-mode-title">练习模式</div>
+                        <div class="settings-mode-desc">答题后直接显示答案</div>
+                    </div>
+                    <div class="settings-mode-card">
+                        <div class="settings-mode-title">考试计时模式</div>
+                        <div class="settings-mode-desc">不限时间，交卷后显示答案</div>
+                    </div>
+                    <div class="settings-mode-card">
+                        <div class="settings-mode-title">快答模式</div>
+                        <div class="settings-mode-desc">答题错误后显示答案</div>
+                    </div>
+                    <div class="settings-mode-card">
+                        <div class="settings-mode-title">背题模式</div>
+                        <div class="settings-mode-desc">直接显示答案</div>
+                    </div>
                 </div>
-                <div class="settings-mode-card">
-                    <div class="settings-mode-title">考试计时模式</div>
-                    <div class="settings-mode-desc">不限时间，交卷后显示答案</div>
+
+                <div id="settings-question-count-section">
+                    <div class="settings-section-title">每次答题数量</div>
+                    <div class="settings-count-grid">
+                        <div class="settings-count-btn active">全部</div>
+                        <div class="settings-count-btn">10道</div>
+                        <div class="settings-count-btn">15道</div>
+                        <div class="settings-count-btn">20道</div>
+                        <div class="settings-count-btn">25道</div>
+                        <div class="settings-count-btn">30道</div>
+                        <div class="settings-count-btn">35道</div>
+                        <div class="settings-count-btn">40道</div>
+                    </div>
                 </div>
-                <div class="settings-mode-card">
-                    <div class="settings-mode-title">快答模式</div>
-                    <div class="settings-mode-desc">答题错误后显示答案</div>
+
+                <!-- 难度筛选（支持多选） -->
+                <div id="settings-question-difficulty-section" style="margin-bottom: 24px;">
+                    <div class="settings-section-title">难度<span style="font-size: 13px; font-weight: normal; color: #8c8c8c; margin-left: 4px;">（支持多选）</span></div>
+                    <div class="settings-filter-grid difficulty-grid">
+                        <div class="settings-filter-btn active" data-diff="all">全部</div>
+                        <div class="settings-filter-btn" data-diff="easy">易</div>
+                        <div class="settings-filter-btn" data-diff="easier">较易</div>
+                        <div class="settings-filter-btn" data-diff="medium">中</div>
+                        <div class="settings-filter-btn" data-diff="harder">较难</div>
+                        <div class="settings-filter-btn" data-diff="hard">难</div>
+                    </div>
                 </div>
-                <div class="settings-mode-card">
-                    <div class="settings-mode-title">背题模式</div>
-                    <div class="settings-mode-desc">直接显示答案</div>
+
+                <div class="settings-animation-toggle">
+                    <div class="settings-toggle-label">动画开关</div>
+                    <label class="settings-toggle-switch">
+                        <input type="checkbox" id="pc-animation-toggle-input">
+                        <span class="settings-slider"></span>
+                    </label>
+                </div>
+
+                <!-- 题型筛选（支持多选） -->
+                <div id="settings-question-type-section" style="margin-bottom: 4px;">
+                    <div class="settings-section-title">题型<span style="font-size: 13px; font-weight: normal; color: #8c8c8c; margin-left: 4px;">（支持多选）</span></div>
+                    <div class="settings-filter-grid type-grid">
+                        <div class="settings-filter-btn active" data-type="all">全部</div>
+                        <div class="settings-filter-btn" data-type="new-level-1">新一级题型</div>
+                        <div class="settings-filter-btn" data-type="single">单选题</div>
+                        <div class="settings-filter-btn" data-type="multiple">多选题</div>
+                        <div class="settings-filter-btn" data-type="judge">判断题</div>
+                        <div class="settings-filter-btn" data-type="essay">简答题</div>
+                    </div>
                 </div>
             </div>
 
-            <div id="settings-question-count-section">
-                <div class="settings-section-title">每次答题数量</div>
-                <div class="settings-count-grid">
-                    <div class="settings-count-btn active">全部</div>
-                    <div class="settings-count-btn">10道</div>
-                    <div class="settings-count-btn">20道</div>
-                    <div class="settings-count-btn">30道</div>
-                    <div class="settings-count-btn">40道</div>
-                    <div class="settings-count-btn">50道</div>
-                </div>
+            <div class="settings-modal-footer">
+                <button class="settings-confirm-btn" id="settings-confirm-btn">确定</button>
             </div>
-
-            <div class="settings-animation-toggle">
-                <div class="settings-toggle-label">动画开关</div>
-                <label class="settings-toggle-switch">
-                    <input type="checkbox" id="pc-animation-toggle-input">
-                    <span class="settings-slider"></span>
-                </label>
-            </div>
-
-            <button class="settings-confirm-btn" id="settings-confirm-btn">确定</button>
         </div>
     </div>
 
@@ -1672,6 +1952,53 @@
                 btn.classList.add('active');
             });
         });
+
+        // 难度与题型筛选（选中“全部”为单选；选择其他则取消“全部”，支持多选）
+        document.querySelectorAll('.settings-filter-grid').forEach(grid => {
+            const btns = Array.from(grid.querySelectorAll('.settings-filter-btn'));
+            const allBtn = btns.find(b => b.textContent.trim() === '全部');
+            const otherBtns = btns.filter(b => b !== allBtn);
+
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn === allBtn) {
+                        allBtn.classList.add('active');
+                        otherBtns.forEach(b => b.classList.remove('active'));
+                    } else {
+                        btn.classList.toggle('active');
+                        if (allBtn) allBtn.classList.remove('active');
+                        const hasActiveOther = otherBtns.some(b => b.classList.contains('active'));
+                        if (!hasActiveOther && allBtn) {
+                            allBtn.classList.add('active');
+                        }
+                    }
+                });
+            });
+        });
+        // 章节练习 / 知识点练习 父级章节展开与折叠（事件委托，兼容动态切换）
+        const specialPracticeEl = document.getElementById('special-practice');
+        if (specialPracticeEl) {
+            specialPracticeEl.addEventListener('click', function(e) {
+                if (e.target.closest('.item-actions, .action-btn, button')) {
+                    return;
+                }
+                const header = e.target.closest('.practice-unit .unit-header');
+                if (!header) return;
+                const unit = header.closest('.practice-unit');
+                const title = header.querySelector('.unit-title');
+                if (!unit || !title) return;
+
+                const isExpanded = title.classList.toggle('expanded');
+                const content = unit.querySelector('.unit-content');
+                if (content) {
+                    content.style.display = isExpanded ? 'block' : 'none';
+                } else {
+                    unit.querySelectorAll('.practice-item').forEach(item => {
+                        item.style.display = isExpanded ? '' : 'none';
+                    });
+                }
+            });
+        }
     </script>
 
     <script>
@@ -1794,26 +2121,30 @@
                     }
                     
                     // 更新切换按钮文本和显示
-                    const textbookSwitchBtn = document.getElementById('textbook-switch');
-                    if (textbookSwitchBtn) {
+                    const textbookSwitchBar = document.getElementById('textbook-switch-bar');
+                    if (textbookSwitchBar) {
                         if (modeName === '知识点练习') {
-                            textbookSwitchBtn.innerHTML = '<i class="fas fa-book"></i> 某某知识点体系 <i class="fas fa-chevron-down" style="margin-left: 4px;"></i>';
-                            textbookSwitchBtn.parentElement.style.display = 'flex';
-                            textbookSwitchBtn.parentElement.innerHTML = `
-                                <button id="textbook-switch" style="padding: 8px 16px; border: 1px solid #d9d9d9; border-radius: 4px; background-color: #fff; font-size: 14px; color: #666; display: flex; align-items: center; -webkit-tap-highlight-color: transparent;">
-                                    <i class="fas fa-book" style="margin-right: 8px;"></i> 某某知识点体系 <i class="fas fa-chevron-down" style="margin-left: 4px;"></i>
+                            const knowledgeName = window.currentKnowledgeSystem || '某某知识点体系';
+                            textbookSwitchBar.style.display = 'flex';
+                            textbookSwitchBar.innerHTML = `
+                                <button id="textbook-switch" data-switch-type="knowledge" style="padding: 8px 16px; border: 1px solid #d9d9d9; border-radius: 4px; background-color: #fff; font-size: 14px; color: #666; display: flex; align-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent;">
+                                    <i class="fas fa-book" style="margin-right: 8px;"></i> ${knowledgeName} <i class="fas fa-chevron-down" style="margin-left: 4px;"></i>
                                 </button>
                             `;
                         } else if (modeName === '章节练习') {
-                            textbookSwitchBtn.parentElement.style.display = 'flex';
-                            textbookSwitchBtn.parentElement.innerHTML = `
-                                <button id="textbook-switch" style="padding: 8px 16px; border: 1px solid #d9d9d9; border-radius: 4px; background-color: #fff; font-size: 14px; color: #666; display: flex; align-items: center; -webkit-tap-highlight-color: transparent;">
-                                    <i class="fas fa-book" style="margin-right: 8px;"></i> 某某教材 <i class="fas fa-chevron-down" style="margin-left: 4px;"></i>
+                            const textbookName = window.currentTextbook || '某某教材';
+                            const lockHtml = textbookName === '全国版'
+                                ? '<span style="padding: 2px 8px; background-color: #52c41a; color: #fff; border-radius: 10px; font-size: 10px; white-space: nowrap; display: inline-block;">免费</span>'
+                                : '<i class="fas fa-lock" style="color: #d9d9d9;"></i>';
+                            textbookSwitchBar.style.display = 'flex';
+                            textbookSwitchBar.innerHTML = `
+                                <button id="textbook-switch" data-switch-type="textbook" style="padding: 8px 16px; border: 1px solid #d9d9d9; border-radius: 4px; background-color: #fff; font-size: 14px; color: #666; display: flex; align-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent;">
+                                    <i class="fas fa-book" style="margin-right: 8px;"></i> ${textbookName} <i class="fas fa-chevron-down" style="margin-left: 4px;"></i>
                                 </button>
-                                <i class="fas fa-lock" style="color: #d9d9d9; margin-left: 12px; align-self: center;"></i>
+                                <span id="textbook-lock-container" style="margin-left: 12px; display: inline-flex; align-items: center;">${lockHtml}</span>
                             `;
                         } else {
-                            textbookSwitchBtn.parentElement.style.display = 'none';
+                            textbookSwitchBar.style.display = 'none';
                         }
                     }
                     
@@ -1842,26 +2173,28 @@
                                         </div>
                                     </div>
 
-                                    <!-- 子知识点 -->
-                                    <div class="practice-item">
-                                        <div class="item-info">
-                                            <div class="item-title">成语出处</div>
+                                    <div class="unit-content">
+                                        <!-- 子知识点 -->
+                                        <div class="practice-item">
+                                            <div class="item-info">
+                                                <div class="item-title">成语出处</div>
+                                            </div>
+                                            <div class="item-stats">75%</div>
+                                            <div class="item-progress">4/4</div>
+                                            <div class="item-actions">
+                                                <button class="action-btn primary">练习</button>
+                                            </div>
                                         </div>
-                                        <div class="item-stats">75%</div>
-                                        <div class="item-progress">4/4</div>
-                                        <div class="item-actions">
-                                            <button class="action-btn primary">练习</button>
-                                        </div>
-                                    </div>
 
-                                    <div class="practice-item">
-                                        <div class="item-info">
-                                            <div class="item-title">文学流派</div>
-                                        </div>
-                                        <div class="item-stats">45%</div>
-                                        <div class="item-progress">2/5</div>
-                                        <div class="item-actions">
-                                            <button class="action-btn primary">练习</button>
+                                        <div class="practice-item">
+                                            <div class="item-info">
+                                                <div class="item-title">文学流派</div>
+                                            </div>
+                                            <div class="item-stats">45%</div>
+                                            <div class="item-progress">2/5</div>
+                                            <div class="item-actions">
+                                                <button class="action-btn primary">练习</button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -1877,32 +2210,34 @@
                                         </div>
                                     </div>
 
-                                    <!-- 子知识点 -->
-                                    <div class="practice-item">
-                                        <div class="item-info">
-                                            <div class="item-title">人物描写</div>
+                                    <div class="unit-content">
+                                        <!-- 子知识点 -->
+                                        <div class="practice-item">
+                                            <div class="item-info">
+                                                <div class="item-title">人物描写</div>
+                                            </div>
+                                            <div class="item-stats">65%</div>
+                                            <div class="item-progress">3/3</div>
+                                            <div class="item-actions">
+                                                <button class="action-btn primary">练习</button>
+                                            </div>
                                         </div>
-                                        <div class="item-stats">65%</div>
-                                        <div class="item-progress">3/3</div>
-                                        <div class="item-actions">
-                                            <button class="action-btn primary">练习</button>
-                                        </div>
-                                    </div>
 
-                                    <div class="practice-item">
-                                        <div class="item-info">
-                                            <div class="item-title">情节结构</div>
-                                        </div>
-                                        <div class="item-stats">40%</div>
-                                        <div class="item-progress">1/4</div>
-                                        <div class="item-actions">
-                                            <button class="action-btn primary">练习</button>
+                                        <div class="practice-item">
+                                            <div class="item-info">
+                                                <div class="item-title">情节结构</div>
+                                            </div>
+                                            <div class="item-stats">40%</div>
+                                            <div class="item-progress">1/4</div>
+                                            <div class="item-actions">
+                                                <button class="action-btn primary">练习</button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             `;
                         } else if (modeName === '章节练习') {
-                            // 章节练习的内容（修改为显示正确率和进度，但不显示按钮）
+                            // 章节练习的内容
                             practiceList.innerHTML = `
                                 <!-- 列表头部 -->
                                 <div class="list-header">
@@ -1921,7 +2256,27 @@
                                         </div>
                                         <div class="item-stats" style="grid-column: 2;">50.4%</div>
                                         <div class="item-progress" style="grid-column: 3;">2/4</div>
-                                        <div class="item-actions" style="grid-column: 4;"></div>
+                                        <div class="item-actions" style="grid-column: 4;">
+                                            <button class="action-btn secondary" onclick="event.stopPropagation(); window.location.href='shiti_jiexi_pc.html'">查看解析</button>
+                                            <button class="action-btn primary" onclick="event.stopPropagation(); window.location.href='dati_yemian_pc.html'">开始答题</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="unit-content">
+                                        <div class="practice-item">
+                                            <div class="item-info">
+                                                <div class="item-title" style="display: flex; align-items: center;">
+                                                    <span style="padding: 2px 8px; background-color: #52c41a; color: #fff; border-radius: 10px; font-size: 10px; margin-right: 8px; white-space: nowrap; display: inline-block;">免费</span>
+                                                    文学常识基础
+                                                </div>
+                                            </div>
+                                            <div class="item-stats">50.4%</div>
+                                            <div class="item-progress">2/4</div>
+                                            <div class="item-actions">
+                                                <button class="action-btn secondary" onclick="window.location.href='shiti_jiexi_pc.html'">查看解析</button>
+                                                <button class="action-btn primary">继续答题</button>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -1931,52 +2286,57 @@
                                         <div class="unit-title expanded" style="grid-column: 1;">记叙文单元</div>
                                         <div class="item-stats" style="grid-column: 2;">68.2%</div>
                                         <div class="item-progress" style="grid-column: 3;">45/242</div>
-                                        <div class="item-actions" style="grid-column: 4;"></div>
-                                    </div>
-
-                                    <!-- 练习项 -->
-                                    <div class="practice-item">
-                                        <div class="item-info">
-                                            <div class="item-title">郑伯克段于鄢</div>
-                                        </div>
-                                        <div class="item-stats">0%</div>
-                                        <div class="item-progress">1/5</div>
-                                        <div class="item-actions">
-                                            <button class="action-btn secondary" onclick="window.location.href='shiti_jiexi_pc.html'">查看解析</button>
-                                            <button class="action-btn primary">继续答题</button>
+                                        <div class="item-actions" style="grid-column: 4;">
+                                            <button class="action-btn secondary" onclick="event.stopPropagation(); window.location.href='shiti_jiexi_pc.html'">查看解析</button>
+                                            <button class="action-btn primary" onclick="event.stopPropagation(); window.location.href='dati_yemian_pc.html'">开始答题</button>
                                         </div>
                                     </div>
 
-                                    <div class="practice-item">
-                                        <div class="item-info">
-                                            <div class="item-title">冯谖客孟尝君</div>
+                                    <div class="unit-content">
+                                        <!-- 练习项 -->
+                                        <div class="practice-item">
+                                            <div class="item-info">
+                                                <div class="item-title">郑伯克段于鄢</div>
+                                            </div>
+                                            <div class="item-stats">0%</div>
+                                            <div class="item-progress">1/5</div>
+                                            <div class="item-actions">
+                                                <button class="action-btn secondary" onclick="window.location.href='shiti_jiexi_pc.html'">查看解析</button>
+                                                <button class="action-btn primary">继续答题</button>
+                                            </div>
                                         </div>
-                                        <div class="item-stats">95.4%</div>
-                                        <div class="item-progress">19/19</div>
-                                        <div class="item-actions">
-                                            <button class="action-btn primary">开始答题</button>
-                                        </div>
-                                    </div>
 
-                                    <div class="practice-item">
-                                        <div class="item-info">
-                                            <div class="item-title">垓下之围</div>
+                                        <div class="practice-item">
+                                            <div class="item-info">
+                                                <div class="item-title">冯谖客孟尝君</div>
+                                            </div>
+                                            <div class="item-stats">95.4%</div>
+                                            <div class="item-progress">19/19</div>
+                                            <div class="item-actions">
+                                                <button class="action-btn primary">开始答题</button>
+                                            </div>
                                         </div>
-                                        <div class="item-stats">0%</div>
-                                        <div class="item-progress">2/12</div>
-                                        <div class="item-actions">
-                                            <button class="action-btn primary">开始答题</button>
-                                        </div>
-                                    </div>
 
-                                    <div class="practice-item">
-                                        <div class="item-info">
-                                            <div class="item-title">张中丞传后叙</div>
+                                        <div class="practice-item">
+                                            <div class="item-info">
+                                                <div class="item-title">垓下之围</div>
+                                            </div>
+                                            <div class="item-stats">0%</div>
+                                            <div class="item-progress">2/12</div>
+                                            <div class="item-actions">
+                                                <button class="action-btn primary">开始答题</button>
+                                            </div>
                                         </div>
-                                        <div class="item-stats">52.2%</div>
-                                        <div class="item-progress">23/23</div>
-                                        <div class="item-actions">
-                                            <button class="action-btn primary">开始答题</button>
+
+                                        <div class="practice-item">
+                                            <div class="item-info">
+                                                <div class="item-title">张中丞传后叙</div>
+                                            </div>
+                                            <div class="item-stats">52.2%</div>
+                                            <div class="item-progress">23/23</div>
+                                            <div class="item-actions">
+                                                <button class="action-btn primary">开始答题</button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -2900,17 +3260,200 @@
         }
     </script>
 
+    <!-- 教材弹窗 -->
+    <div class="modal-mask" id="textbook-modal-mask">
+        <div class="pc-select-modal">
+            <div class="modal-header">
+                <div class="modal-title">教材</div>
+                <div class="modal-close" id="textbook-modal-close">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="pc-select-body">
+                <div class="pc-select-item selected" data-value="某某教材">
+                    <div class="pc-select-item-main">
+                        <span class="pc-select-item-name">某某教材</span>
+                    </div>
+                    <span class="pc-select-item-check"><i class="fas fa-check"></i></span>
+                </div>
+                <div class="pc-select-item" data-value="全国版">
+                    <div class="pc-select-item-main">
+                        <span class="pc-select-item-name">全国版</span>
+                    </div>
+                    <span class="pc-select-item-check"><i class="fas fa-check"></i></span>
+                </div>
+                <div class="pc-select-item" data-value="河南版">
+                    <div class="pc-select-item-main">
+                        <span class="pc-select-item-name">河南版</span>
+                    </div>
+                    <span class="pc-select-item-check"><i class="fas fa-check"></i></span>
+                </div>
+                <div class="pc-select-item" data-value="江苏版">
+                    <div class="pc-select-item-main">
+                        <span class="pc-select-item-name">江苏版</span>
+                    </div>
+                    <span class="pc-select-item-check"><i class="fas fa-check"></i></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 版本（知识点体系）弹窗 -->
+    <div class="modal-mask" id="knowledge-modal-mask">
+        <div class="pc-select-modal">
+            <div class="modal-header">
+                <div class="modal-title">版本</div>
+                <div class="modal-close" id="knowledge-modal-close">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="pc-select-body">
+                <div class="pc-select-item selected" data-value="某某知识点体系">
+                    <div class="pc-select-item-main">
+                        <span class="pc-select-item-name">某某知识点体系</span>
+                    </div>
+                    <span class="pc-select-item-check"><i class="fas fa-check"></i></span>
+                </div>
+                <div class="pc-select-item" data-value="2025新版通用知识点体系">
+                    <div class="pc-select-item-main">
+                        <span class="pc-select-item-name">2025新版通用知识点体系</span>
+                    </div>
+                    <span class="pc-select-item-check"><i class="fas fa-check"></i></span>
+                </div>
+                <div class="pc-select-item" data-value="考纲高频核心知识点体系">
+                    <div class="pc-select-item-main">
+                        <span class="pc-select-item-name">考纲高频核心知识点体系</span>
+                    </div>
+                    <span class="pc-select-item-check"><i class="fas fa-check"></i></span>
+                </div>
+                <div class="pc-select-item" data-value="基础精讲专项知识点体系">
+                    <div class="pc-select-item-main">
+                        <span class="pc-select-item-name">基础精讲专项知识点体系</span>
+                    </div>
+                    <span class="pc-select-item-check"><i class="fas fa-check"></i></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="pc-toast" class="pc-toast"></div>
+
     <script>
-        // 教材/知识点体系切换按钮功能
-        document.getElementById('textbook-switch').addEventListener('click', function() {
-            // 根据按钮文本显示不同的提示信息
-            if (this.innerHTML.includes('知识点体系')) {
-                alert('切换到某某知识点体系');
+        // 教材/知识点体系切换弹窗逻辑（事件委托，切换练习模式后依然生效）
+        window.currentTextbook = '某某教材';
+        window.currentKnowledgeSystem = '某某知识点体系';
+
+        const textbookModalMask = document.getElementById('textbook-modal-mask');
+        const textbookModalClose = document.getElementById('textbook-modal-close');
+        const knowledgeModalMask = document.getElementById('knowledge-modal-mask');
+        const knowledgeModalClose = document.getElementById('knowledge-modal-close');
+        const pcToastEl = document.getElementById('pc-toast');
+        let pcToastTimer = null;
+
+        function showPcToast(message) {
+            if (!pcToastEl) return;
+            pcToastEl.textContent = message;
+            pcToastEl.classList.add('show');
+            if (pcToastTimer) clearTimeout(pcToastTimer);
+            pcToastTimer = setTimeout(() => {
+                pcToastEl.classList.remove('show');
+            }, 2000);
+        }
+
+        function openTextbookModal() {
+            if (textbookModalMask) textbookModalMask.classList.add('active');
+        }
+
+        function closeTextbookModal() {
+            if (textbookModalMask) textbookModalMask.classList.remove('active');
+        }
+
+        function openKnowledgeModal() {
+            if (knowledgeModalMask) knowledgeModalMask.classList.add('active');
+        }
+
+        function closeKnowledgeModal() {
+            if (knowledgeModalMask) knowledgeModalMask.classList.remove('active');
+        }
+
+        document.addEventListener('click', function(e) {
+            const switchBtn = e.target.closest('#textbook-switch');
+            if (!switchBtn) return;
+
+            const switchType = switchBtn.getAttribute('data-switch-type');
+            if (switchType === 'knowledge') {
+                openKnowledgeModal();
+            } else if (switchType === 'textbook') {
+                openTextbookModal();
             } else {
-                alert('切换到某某教材');
+                const activeMode = document.querySelector('.practice-mode.active .practice-label');
+                if (activeMode && activeMode.textContent.trim() === '知识点练习') {
+                    openKnowledgeModal();
+                } else {
+                    openTextbookModal();
+                }
             }
-            // 实际项目中，这里可以打开对应选择弹窗或直接切换内容
         });
+
+        if (textbookModalClose) textbookModalClose.addEventListener('click', closeTextbookModal);
+        if (textbookModalMask) {
+            textbookModalMask.addEventListener('click', function(e) {
+                if (e.target === textbookModalMask) closeTextbookModal();
+            });
+        }
+
+        if (knowledgeModalClose) knowledgeModalClose.addEventListener('click', closeKnowledgeModal);
+        if (knowledgeModalMask) {
+            knowledgeModalMask.addEventListener('click', function(e) {
+                if (e.target === knowledgeModalMask) closeKnowledgeModal();
+            });
+        }
+
+        if (textbookModalMask) {
+            const items = textbookModalMask.querySelectorAll('.pc-select-item');
+            items.forEach(item => {
+                item.addEventListener('click', () => {
+                    items.forEach(i => i.classList.remove('selected'));
+                    item.classList.add('selected');
+                    const selectedName = item.getAttribute('data-value') || item.querySelector('.pc-select-item-name').textContent.trim();
+                    window.currentTextbook = selectedName;
+
+                    const btn = document.getElementById('textbook-switch');
+                    if (btn) {
+                        btn.innerHTML = `<i class="fas fa-book" style="margin-right: 8px;"></i> ${selectedName} <i class="fas fa-chevron-down" style="margin-left: 4px;"></i>`;
+                    }
+                    const lockContainer = document.getElementById('textbook-lock-container');
+                    if (lockContainer) {
+                        lockContainer.innerHTML = selectedName === '全国版'
+                            ? '<span style="padding: 2px 8px; background-color: #52c41a; color: #fff; border-radius: 10px; font-size: 10px; white-space: nowrap; display: inline-block;">免费</span>'
+                            : '<i class="fas fa-lock" style="color: #d9d9d9;"></i>';
+                    }
+
+                    closeTextbookModal();
+                    showPcToast('已成功切换教材为：' + selectedName);
+                });
+            });
+        }
+
+        if (knowledgeModalMask) {
+            const items = knowledgeModalMask.querySelectorAll('.pc-select-item');
+            items.forEach(item => {
+                item.addEventListener('click', () => {
+                    items.forEach(i => i.classList.remove('selected'));
+                    item.classList.add('selected');
+                    const selectedName = item.getAttribute('data-value') || item.querySelector('.pc-select-item-name').textContent.trim();
+                    window.currentKnowledgeSystem = selectedName;
+
+                    const btn = document.getElementById('textbook-switch');
+                    if (btn) {
+                        btn.innerHTML = `<i class="fas fa-book" style="margin-right: 8px;"></i> ${selectedName} <i class="fas fa-chevron-down" style="margin-left: 4px;"></i>`;
+                    }
+
+                    closeKnowledgeModal();
+                    showPcToast('已成功切换知识点体系为：' + selectedName);
+                });
+            });
+        }
     </script>
 
     <script>

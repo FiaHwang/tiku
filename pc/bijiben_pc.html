@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>笔记本PC端</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            padding-top: 60px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333;
+            background-color: #f5f5f5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 顶部导航栏 */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 60px;
+            background-color: #fff;
+            border-bottom: 1px solid #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 32px;
+            margin-right: 16px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-item {
+            font-size: 14px;
+            color: #333;
+            text-decoration: none;
+            padding: 4px 0;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            color: #ff4d4f;
+        }
+
+        .nav-item.active {
+            color: #ff4d4f;
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #ff4d4f;
+        }
+
+        .search-user {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+            padding: 4px 8px;
+            cursor: pointer;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            padding: 4px 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .search-btn {
+            background-color: #ff4d4f;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 12px;
+            cursor: pointer;
+        }
+
+        .user-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-link {
+            color: #333;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .notification {
+            position: relative;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background-color: #ff4d4f;
+            color: #fff;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 二级导航栏 */
+        .sub-nav {
+            height: 48px;
+            background-color: #fff;
+            border-bottom: 1px solid #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .sub-nav-content {
+            width: 100%;
+            max-width: 1200px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            gap: 16px;
+        }
+
+        .sub-nav-item {
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sub-nav-item:hover {
+            background-color: #f5f5f5;
+        }
+
+        .sub-nav-item.active {
+            background-color: #fff1f0;
+            color: #ff4d4f;
+            font-weight: 500;
+        }
+
+        /* 来源切换导航 */
+        .source-nav {
+            background-color: #fff;
+            border-bottom: 1px solid #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .source-nav-content {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            align-items: center;
+            padding: 12px 24px;
+            gap: 24px;
+        }
+
+        .source-item {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .source-item:hover {
+            background-color: #f5f5f5;
+        }
+
+        .source-item.active {
+            background-color: #fff1f0;
+            color: #ff4d4f;
+        }
+
+        /* 题型标签栏 */
+        .question-type-tabs {
+            background-color: #fff;
+            border-bottom: 1px solid #e8e8e8;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .question-type-tabs-container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px 12px;
+        }
+
+        .question-type-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            height: 32px;
+            color: #555;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .question-type-tab:hover {
+            background-color: #f1f5f9;
+            border-color: #cbd5e1;
+            color: #1e293b;
+        }
+
+        .question-type-tab.active {
+            background-color: #fff1f0;
+            color: #ff4d4f;
+            border-color: #ffccc7;
+            font-weight: 500;
+        }
+
+        .question-count {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .question-type-tab.active .question-count {
+            color: #ff4d4f;
+            font-weight: 600;
+        }
+
+        /* 主内容区域 */
+        .main-container {
+            display: flex;
+            padding: 24px;
+            gap: 24px;
+            min-height: calc(100vh - 220px);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .left-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .right-sidebar {
+            width: 320px;
+            min-width: 320px;
+        }
+
+        /* 笔记详情卡片 */
+        .note-detail-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .chapter-name {
+            font-size: 15px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .question-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .question-type-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            background-color: #fff1f0;
+            color: #ff4d4f;
+            border: 1px solid #ffccc7;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .note-time {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .question-header {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .question-number {
+            font-weight: 600;
+        }
+
+        .question-options {
+            margin-bottom: 20px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background-color: #f0f0f0;
+        }
+
+        .option.selected {
+            background-color: #e6f7ff;
+            border-left: 4px solid #1890ff;
+        }
+
+        .option.selected .option-label {
+            background-color: #1890ff;
+            color: #fff;
+        }
+
+        .option.correct {
+            background-color: #f6ffed;
+            border-left: 4px solid #52c41a;
+        }
+
+        .option-label {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            color: #666;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .option.correct .option-label {
+            background-color: #52c41a;
+            color: #fff;
+        }
+
+        /* 笔记区块 */
+        .my-note-box {
+            background: linear-gradient(180deg, #fffafa 0%, #ffffff 100%);
+            border: 1px solid #ffd8d6;
+            border-left: 4px solid #ff4d4f;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+        }
+
+        .my-note-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .my-note-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #ff4d4f;
+        }
+
+        .my-note-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .note-action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            border: 1px solid #d9d9d9;
+            background: #fff;
+            color: #666;
+            transition: all 0.2s;
+        }
+
+        .note-action-btn:hover {
+            border-color: #ff4d4f;
+            color: #ff4d4f;
+        }
+
+        .note-action-btn.primary {
+            background: #ff4d4f;
+            border-color: #ff4d4f;
+            color: #fff;
+        }
+
+        .note-action-btn.primary:hover {
+            background: #f5222d;
+            color: #fff;
+        }
+
+        .note-action-btn.danger:hover {
+            border-color: #ff4d4f;
+            color: #ff4d4f;
+        }
+
+        .my-note-text {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #333;
+            white-space: pre-wrap;
+        }
+
+        .my-note-editor {
+            width: 100%;
+            min-height: 96px;
+            padding: 10px 12px;
+            border: 1px solid #ffccc7;
+            border-radius: 6px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+            outline: none;
+            resize: vertical;
+            background: #fff;
+        }
+
+        .my-note-editor:focus {
+            border-color: #ff4d4f;
+            box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.12);
+        }
+
+        /* 参考答案与解析 */
+        .answer-analysis {
+            padding: 16px;
+            background-color: #fafafa;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .answer-analysis p {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .answer-analysis p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 上下题导航 */
+        .question-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid #e8e8e8;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            background-color: #fff;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            border-color: #ff4d4f;
+            color: #ff4d4f;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .toggle-analysis-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            background-color: #fff;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-analysis-btn:hover,
+        .toggle-analysis-btn.expanded {
+            border-color: #ff4d4f;
+            color: #ff4d4f;
+            background-color: #fff1f0;
+        }
+
+        /* 右侧笔记索引卡 */
+        .sidebar-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .sidebar-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background-color: #fafafa;
+            border-bottom: 1px solid #e8e8e8;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .collapse-btn {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: transparent;
+            border: none;
+            font-size: 12px;
+            color: #999;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .collapse-btn:hover {
+            color: #666;
+        }
+
+        .sidebar-card-body {
+            padding: 20px;
+        }
+
+        .note-index-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .note-index-item {
+            height: 40px;
+            border-radius: 4px;
+            background-color: #fff1f0;
+            border: 1px solid #ffccc7;
+            color: #ff4d4f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .note-index-item:hover {
+            background-color: #ffe8e6;
+        }
+
+        .note-index-item.active {
+            background-color: #ff4d4f;
+            border-color: #ff4d4f;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .note-index-item.answered {
+            background-color: #1890ff;
+            border-color: #1890ff;
+            color: #fff;
+        }
+
+        .note-index-item.answered:hover {
+            background-color: #40a9ff;
+        }
+
+        .note-index-item.answered.active {
+            box-shadow: 0 0 0 2px #ff4d4f;
+        }
+
+        @keyframes pcModalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .toggle-analysis-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            background-color: #fff;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-analysis-btn:hover,
+        .toggle-analysis-btn.expanded {
+            border-color: #ff4d4f;
+            color: #ff4d4f;
+            background-color: #fff1f0;
+        }
+
+        /* 重做/重置按钮 */
+        .retest-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #ff4d4f;
+            color: #fff;
+            border: 1px solid #ff4d4f;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .retest-btn:hover {
+            background-color: #ff7875;
+            border-color: #ff7875;
+        }
+
+        .retest-btn.is-reset {
+            background-color: #fff;
+            color: #ff4d4f;
+            border: 1px solid #ff4d4f;
+        }
+
+        .retest-btn.is-reset:hover {
+            background-color: #fff1f0;
+            border-color: #ff4d4f;
+            color: #ff4d4f;
+        }
+
+        .return-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #fff;
+            color: #666;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .return-btn:hover {
+            border-color: #ff4d4f;
+            color: #ff4d4f;
+        }
+
+        /* 知识点分类下拉 */
+        .pc-dropdown-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #555;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .pc-dropdown-option:hover {
+            background-color: #f5f5f5;
+            color: #ff4d4f;
+        }
+
+        .pc-dropdown-option.active {
+            background-color: #fff1f0;
+            color: #ff4d4f;
+            font-weight: 600;
+        }
+
+        .pc-dropdown-option-check {
+            color: #ff4d4f;
+            font-size: 12px;
+            display: none;
+        }
+
+        .pc-dropdown-option.active .pc-dropdown-option-check {
+            display: block;
+        }
+
+        /* 页脚 */
+        .footer {
+            height: 60px;
+            background-color: #fff;
+            border-top: 1px solid #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #999;
+        }
+
+        @media (max-width: 1000px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .right-sidebar {
+                width: 100%;
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="top-nav">
+        <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
+            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=red%20background%20with%20white%20chinese%20characters%20%E5%BA%93%E8%AF%BE%20with%20registered%20trademark%20symbol%20simple%20clean%20logo&image_size=square" alt="库课网校">
+            <span style="font-weight: bold; color: #333;">库课网校</span>
+        </div>
+        <div class="nav-menu">
+            <a href="tiku_pc.html" class="nav-item">首页</a>
+            <a href="#" class="nav-item">课程中心</a>
+            <a href="tiku_pc.html" class="nav-item active">题库</a>
+            <a href="#" class="nav-item">资讯</a>
+            <a href="#" class="nav-item">直播日历</a>
+            <a href="#" class="nav-item">各地专升本</a>
+        </div>
+        <div class="search-user">
+            <div class="search-box" onclick="window.location.href='sousuo_pc.html'">
+                <input type="text" placeholder="搜索试题、试卷" readonly>
+                <button type="button" class="search-btn">搜索</button>
+            </div>
+            <div class="user-links">
+                <a href="xuexi_zhongxin_pc.html" class="user-link">学习中心</a>
+                <div class="notification" style="cursor: pointer;" onclick="window.location.href='xiaoxi_pc.html'">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="user-avatar">
+                    <i class="fas fa-user" style="font-size: 18px; color: #666;"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 二级导航栏 -->
+    <div class="sub-nav">
+        <div class="sub-nav-content">
+            <div class="sub-nav-item" onclick="window.location.href='cuotiben_pc.html'">错题本</div>
+            <div class="sub-nav-item" onclick="window.location.href='cuotiben_pc.html?sub=shoucang'">收藏本</div>
+            <div class="sub-nav-item active" onclick="document.querySelector('.source-item[data-source=type]')?.click()">笔记本</div>
+            <div class="sub-nav-item" onclick="window.location.href='lianxi_lishi_pc.html'">练习历史</div>
+            <div class="sub-nav-item" style="margin-left: 20px; color: #999; font-size: 12px; pointer-events: none;">仅展示所选目标下近三年的数据</div>
+        </div>
+    </div>
+
+    <!-- 来源切换导航 -->
+    <div class="source-nav">
+        <div class="source-nav-content">
+            <div class="source-item active" data-source="type">题型分类</div>
+            <div class="source-item" data-source="knowledge">知识点分类</div>
+        </div>
+    </div>
+
+    <!-- 题型标签栏 -->
+    <div class="question-type-tabs" id="question-type-tabs">
+        <div class="question-type-tabs-container" id="question-type-list">
+            <!-- 动态渲染 -->
+        </div>
+    </div>
+
+    <!-- 主内容区域 -->
+    <div class="main-container">
+        <!-- 左侧内容 -->
+        <div class="left-content">
+            <!-- 题型分类内容 -->
+            <div id="type-notes-section">
+                <div class="note-detail-card" id="note-detail-card">
+                    <!-- 动态渲染笔记详情 -->
+                </div>
+            </div>
+
+            <!-- 知识点分类内容 -->
+            <div id="knowledge-notes-section" style="display: none;">
+                <div class="pc-knowledge-selector-wrapper" style="position: relative; margin-bottom: 20px;">
+                    <button class="pc-selector-trigger" onclick="togglePcSystemDropdown(event)" style="display: flex; justify-content: space-between; align-items: center; width: 280px; padding: 10px 16px; background: #fff; border: 1px solid #d9d9d9; border-radius: 6px; font-size: 14px; color: #333; font-weight: 500; cursor: pointer; outline: none; box-shadow: 0 1px 4px rgba(0,0,0,0.02); text-align: left;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-layer-group" style="color: #ff4d4f; font-size: 15px;"></i>
+                            <span id="pc-current-system-name">高考人教A版</span>
+                        </div>
+                        <i class="fas fa-chevron-down pc-dropdown-arrow" style="color: #bfbfbf; font-size: 12px; transition: transform 0.3s;"></i>
+                    </button>
+                    <div id="pc-system-dropdown" style="display: none; position: absolute; top: calc(100% + 6px); left: 0; width: 280px; background: #fff; border: 1px solid #e8e8e8; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 100; overflow: hidden;">
+                    </div>
+                </div>
+
+                <div id="pc-knowledge-units-list">
+                    <!-- 动态渲染知识点单元 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧边栏 -->
+        <div class="right-sidebar" id="right-sidebar">
+            <div class="sidebar-card" id="note-index-card">
+                <div class="sidebar-card-header">
+                    <span>答题卡</span>
+                    <button class="collapse-btn" onclick="toggleNoteCardCollapse(this)">
+                        <span>收起</span>
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+                </div>
+                <div class="sidebar-card-body" id="note-index-card-body">
+                    <div class="note-index-grid" id="note-index-grid">
+                        <!-- 动态渲染序号 -->
+                    </div>
+                    <div class="answer-card-stats" style="display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
+                        <div class="stat-item" style="display: flex; align-items: center; gap: 4px; font-size: 12px; color: #666;">
+                            <div class="stat-dot correct" style="width: 10px; height: 10px; border-radius: 50%; background-color: #00bcd4;"></div>
+                            <span>正确</span>
+                        </div>
+                        <div class="stat-item" style="display: flex; align-items: center; gap: 4px; font-size: 12px; color: #666;">
+                            <div class="stat-dot wrong" style="width: 10px; height: 10px; border-radius: 50%; background-color: #ff4d4f;"></div>
+                            <span>错误</span>
+                        </div>
+                        <div class="stat-item" style="display: flex; align-items: center; gap: 4px; font-size: 12px; color: #666;">
+                            <div class="stat-dot half-correct" style="width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(to right, #00bcd4 50%, #fff 50%); border: 1px solid #00bcd4;"></div>
+                            <span>半对</span>
+                        </div>
+                        <div class="stat-item" style="display: flex; align-items: center; gap: 4px; font-size: 12px; color: #666;">
+                            <div class="stat-dot answered" style="width: 10px; height: 10px; border-radius: 50%; background-color: #fa8c16;"></div>
+                            <span>已答</span>
+                        </div>
+                        <div class="stat-item" style="display: flex; align-items: center; gap: 4px; font-size: 12px; color: #666;">
+                            <div class="stat-dot unanswered" style="width: 10px; height: 10px; border-radius: 50%; background-color: #d9d9d9;"></div>
+                            <span>未答</span>
+                        </div>
+                    </div>
+                    <button class="retest-btn" id="retest-action-btn" onclick="toggleRedoMode()">
+                        <i class="fas fa-redo-alt"></i>
+                        <span class="btn-text">重做</span>
+                    </button>
+                    <button class="return-btn" onclick="window.history.length > 1 ? window.history.back() : window.location.href='tiku_pc.html'">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>返回</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div>© 2026 库课网校 版权所有</div>
+    </footer>
+
+    <script>
+        const NOTE_TYPES = [
+            {
+                type: '新一级题型',
+                count: 8,
+                items: [
+                    {
+                        chapter: '【笔记本】郑伯克段于鄢《左传》',
+                        stem: '【新一级题型】下列关于《左传》叙事特点与“春秋笔法”的表述，最准确的一项是（ ）',
+                        options: [
+                            { label: 'A', text: '寓褒贬于微言大义之中，叙事简练而人物形象鲜明', correct: true },
+                            { label: 'B', text: '采用纪传体体例，侧重铺陈辞藻与议论说理', correct: false },
+                            { label: 'C', text: '仅记录鲁国一国史事，不涉及其他诸侯国', correct: false },
+                            { label: 'D', text: '成书于西汉末年，属于汉代新儒家经典著作', correct: false }
+                        ],
+                        answer: 'A',
+                        analysis: '《左传》是我国第一部叙事详尽的编年体史书，善用“春秋笔法”，在客观叙事中暗含作者的褒贬态度。',
+                        note: '重点记忆：《左传》= 编年体 + 春秋笔法 + 外交辞令；与《国语》（国别体）、《史记》（纪传体）注意区分。',
+                        updatedAt: '2026-06-15 20:18'
+                    },
+                    {
+                        chapter: '【笔记本】先秦诸子散文专题',
+                        stem: '【新一级题型】以下哪部著作最能体现“善用寓言、汪洋恣肆”的艺术风格（ ）',
+                        options: [
+                            { label: 'A', text: '《论语》', correct: false },
+                            { label: 'B', text: '《庄子》', correct: true },
+                            { label: 'C', text: '《墨子》', correct: false },
+                            { label: 'D', text: '《荀子》', correct: false }
+                        ],
+                        answer: 'B',
+                        analysis: '《庄子》散文想象奇特、汪洋恣肆，善用寓言故事阐述哲学思想。',
+                        note: '考试高频考点：《庄子》“寓言十九”，代表篇目《逍遥游》《秋水》。',
+                        updatedAt: '2026-06-14 16:40'
+                    }
+                ]
+            },
+            {
+                type: '单选题',
+                count: 18,
+                items: [
+                    {
+                        chapter: '【笔记本】古代诗歌鉴赏',
+                        stem: '杜甫《旅夜书怀》中“星垂平野阔，月涌大江流”主要运用了哪种表现手法（ ）',
+                        options: [
+                            { label: 'A', text: '以乐景写哀情，衬托诗人羁旅孤独之感', correct: true },
+                            { label: 'B', text: '借代与夸张，突出夜间江水泛滥', correct: false },
+                            { label: 'C', text: '欲扬先抑，表达对朝廷重用的期待', correct: false },
+                            { label: 'D', text: '直抒胸臆，抒发建功立业的豪情', correct: false }
+                        ],
+                        answer: 'A',
+                        analysis: '颔联描绘辽阔壮美之景，反衬下联“名岂文章著，官应老病休”的漂泊孤苦。',
+                        note: '答题模板：雄浑阔大之景 + 反衬个人飘零孤独（以壮景衬哀情）。',
+                        updatedAt: '2026-06-16 09:22'
+                    }
+                ]
+            },
+            {
+                type: '多选题',
+                count: 5,
+                items: [
+                    {
+                        chapter: '【笔记本】文学常识归纳',
+                        stem: '下列属于“唐宋八大家”的作家有（ ）',
+                        options: [
+                            { label: 'A', text: '韩愈', correct: true },
+                            { label: 'B', text: '柳宗元', correct: true },
+                            { label: 'C', text: '李白', correct: false },
+                            { label: 'D', text: '欧阳修', correct: true }
+                        ],
+                        answer: 'ABD',
+                        analysis: '唐宋八大家包括唐代韩愈、柳宗元和宋代欧阳修、苏洵、苏轼、苏辙、王安石、曾巩。',
+                        note: '口诀记忆：唐二（韩柳）+ 宋六（欧阳、三苏、王、曾），李白杜甫不在此列！',
+                        updatedAt: '2026-06-12 21:05'
+                    }
+                ]
+            },
+            {
+                type: '填空题',
+                count: 9,
+                items: [
+                    {
+                        chapter: '【笔记本】名篇名句默写',
+                        stem: '陆游《关山月》中表达将士空老边关、壮志难酬的名句是：“__________，将军不战空临边。”',
+                        options: [],
+                        answer: '和戎诏下十五年',
+                        analysis: '注意“戎”字写法与“诏”字偏旁，切勿误写为“戒”或“招”。',
+                        note: '易错字提醒：“和戎诏下十五年”——“戎”里面是十加撇，不是“戒”。',
+                        updatedAt: '2026-06-11 14:50'
+                    }
+                ]
+            },
+            {
+                type: '解答题',
+                count: 14,
+                items: [
+                    {
+                        chapter: '【笔记本】文言文阅读理解',
+                        stem: '请简析《左传·郑伯克段于鄢》中“多行不义必自毙”的含义及其在文中的作用。',
+                        options: [],
+                        answer: '含义：做多了不义之事，必然自取灭亡。作用：既点明了郑庄公纵容共叔段的策略意图，也揭示了全篇“以义制变”的核心主旨。',
+                        analysis: '结合上下文郑庄公与祭仲的对话，分析郑庄公“欲擒故纵”的政治谋略。',
+                        note: '主观题踩分点：①字面释义；②人物性格（老谋深算）；③结构照应下文共叔段兵败。',
+                        updatedAt: '2026-06-10 19:35'
+                    }
+                ]
+            },
+            {
+                type: '判断题',
+                count: 3,
+                items: [
+                    {
+                        chapter: '【笔记本】古文体裁辨析',
+                        stem: '《祭十二郎文》是韩愈写给侄子的一篇祭文，后人称其为“祭文中千年绝调”。（ ）',
+                        options: [
+                            { label: '对', text: '正确', correct: true },
+                            { label: '错', text: '错误', correct: false }
+                        ],
+                        answer: '正确',
+                        analysis: '苏轼评价《祭十二郎文》“读《祭十二郎文》而不坠泪者，其人必不友”，清人亦赞为“祭文中千年绝调”。',
+                        note: '三大抒情名篇常对比考查：《陈情表》《项脊轩志》《祭十二郎文》。',
+                        updatedAt: '2026-06-08 11:12'
+                    }
+                ]
+            }
+        ];
+
+        const KNOWLEDGE_SYSTEMS = [
+            {
+                name: '高考人教A版',
+                units: [
+                    {
+                        name: '第一板块：数与代数',
+                        count: 12,
+                        items: [
+                            {
+                                name: '集合与常用逻辑用语',
+                                count: 7,
+                                items: [
+                                    {
+                                        name: '集合的含义及其基本关系',
+                                        count: 4,
+                                        items: [
+                                            { name: '集合的基本概念与表示法', count: 2 },
+                                            { name: '集合之间的包含与相等关系', count: 2 }
+                                        ]
+                                    },
+                                    { name: '常用逻辑用语', count: 3 }
+                                ]
+                            },
+                            { name: '一元二次函数、方程和不等式', count: 5 }
+                        ]
+                    },
+                    {
+                        name: '第二板块：函数与导数',
+                        count: 15,
+                        items: [
+                            { name: '指数函数与对数函数', count: 8 },
+                            { name: '函数的基本性质', count: 7 }
+                        ]
+                    }
+                ]
+            },
+            {
+                name: '新高考通用版',
+                units: [
+                    {
+                        name: '核心专题一：函数与导数综合',
+                        count: 10,
+                        items: [
+                            { name: '导数的实际应用', count: 6 },
+                            { name: '函数的几何意义', count: 4 }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        let currentSource = 'type';
+        let currentTypeIndex = 0;
+        let currentItemIndex = 0;
+        let currentSystemIndex = 0;
+        let isEditingNote = false;
+        let activeKnowledgeFilter = null;
+        let isRedoState = false; // false: 显示"重做", true: 显示"重置"
+        let selectedOptionsPerItem = {};
+        let userInputAnswersPerItem = {};
+
+        function showPcToast(msg) {
+            let toast = document.getElementById('pc-toast-msg');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'pc-toast-msg';
+                toast.style.cssText = 'position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: rgba(0, 0, 0, 0.75); color: #fff; padding: 10px 24px; border-radius: 6px; font-size: 14px; z-index: 3000; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: opacity 0.3s;';
+                document.body.appendChild(toast);
+            }
+            toast.textContent = msg;
+            toast.style.display = 'block';
+            toast.style.opacity = '1';
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => { toast.style.display = 'none'; }, 300);
+            }, 2000);
+        }
+
+        function renderTypeTabs() {
+            const container = document.getElementById('question-type-list');
+            container.innerHTML = NOTE_TYPES.map((group, idx) => `
+                <div class="question-type-tab ${idx === currentTypeIndex ? 'active' : ''}" onclick="selectNoteType(${idx})">
+                    <span>${group.type}</span>
+                    <span class="question-count">(${group.items.length > 0 ? group.count : 0})</span>
+                </div>
+            `).join('');
+        }
+
+        // 打开重置确认弹窗
+        function openResetConfirmModal() {
+            const modal = document.getElementById('pc-reset-confirm-modal');
+            if (modal) {
+                modal.style.display = 'flex';
+            }
+        }
+
+        // 关闭重置确认弹窗
+        function closeResetConfirmModal() {
+            const modal = document.getElementById('pc-reset-confirm-modal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // 进入重做模式
+        function enterRedoMode() {
+            isRedoState = true;
+            document.body.classList.add('redo-mode');
+            const retestBtn = document.getElementById('retest-action-btn') || document.querySelector('.retest-btn');
+            if (retestBtn) {
+                retestBtn.classList.add('is-reset');
+                const icon = retestBtn.querySelector('i');
+                const text = retestBtn.querySelector('.btn-text') || retestBtn.querySelector('span');
+                if (icon) icon.className = 'fas fa-undo-alt';
+                if (text) text.textContent = '重置';
+            }
+            selectedOptionsPerItem = {};
+            userInputAnswersPerItem = {};
+            renderNoteDetail();
+        }
+
+        // 确认重置操作
+        function confirmResetAction() {
+            closeResetConfirmModal();
+            isRedoState = false;
+            document.body.classList.remove('redo-mode');
+            const retestBtn = document.getElementById('retest-action-btn') || document.querySelector('.retest-btn');
+            if (retestBtn) {
+                retestBtn.classList.remove('is-reset');
+                const icon = retestBtn.querySelector('i');
+                const text = retestBtn.querySelector('.btn-text') || retestBtn.querySelector('span');
+                if (icon) icon.className = 'fas fa-redo-alt';
+                if (text) text.textContent = '重做';
+            }
+            selectedOptionsPerItem = {};
+            userInputAnswersPerItem = {};
+            currentItemIndex = 0;
+            renderNoteDetail();
+            const firstQuestion = document.getElementById('note-detail-card') || document.querySelector('.main-content-card') || document.querySelector('.main-container');
+            if (firstQuestion) {
+                firstQuestion.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            showPcToast('作答记录已清空，已返回第一题');
+        }
+
+        // 重做/重置按钮点击统一处理
+        function handleRetestActionClick() {
+            if (!isRedoState) {
+                enterRedoMode();
+            } else {
+                openResetConfirmModal();
+            }
+        }
+
+        // 兼容原名调用
+        function toggleRedoMode() {
+            handleRetestActionClick();
+        }
+
+        function handleOptionClick(optEl, optIdx) {
+            if (!isRedoState) return;
+            const key = currentTypeIndex + '_' + currentItemIndex;
+            if (!selectedOptionsPerItem[key]) {
+                selectedOptionsPerItem[key] = [];
+            }
+            const group = NOTE_TYPES[currentTypeIndex];
+            const isMulti = group.type === '多选题';
+
+            const groupEl = optEl.closest('.question-options');
+            if (isMulti) {
+                optEl.classList.toggle('selected');
+            } else {
+                if (groupEl) {
+                    groupEl.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+                }
+                optEl.classList.add('selected');
+            }
+
+            if (groupEl) {
+                const allOpts = Array.from(groupEl.querySelectorAll('.option'));
+                selectedOptionsPerItem[key] = allOpts
+                    .map((o, i) => o.classList.contains('selected') ? i : -1)
+                    .filter(i => i !== -1);
+            }
+
+            syncRedoAnswerCardItem();
+        }
+
+        function handleInputAnswer(val) {
+            if (!isRedoState) return;
+            const key = currentTypeIndex + '_' + currentItemIndex;
+            userInputAnswersPerItem[key] = val;
+            syncRedoAnswerCardItem();
+        }
+
+        function syncRedoAnswerCardItem() {
+            const key = currentTypeIndex + '_' + currentItemIndex;
+            const hasOptions = selectedOptionsPerItem[key] && selectedOptionsPerItem[key].length > 0;
+            const hasInput = userInputAnswersPerItem[key] && userInputAnswersPerItem[key].trim() !== '';
+
+            const indexGridItems = document.querySelectorAll('.note-index-item');
+            if (indexGridItems[currentItemIndex]) {
+                if (hasOptions || hasInput) {
+                    indexGridItems[currentItemIndex].classList.add('answered');
+                } else {
+                    indexGridItems[currentItemIndex].classList.remove('answered');
+                }
+            }
+        }
+
+        function toggleAnalysisVisibility(btn) {
+            const analysisEl = document.querySelector('.answer-analysis');
+            if (!analysisEl) return;
+            const isHidden = analysisEl.style.display === 'none' || window.getComputedStyle(analysisEl).display === 'none';
+            const textSpan = btn.querySelector('span');
+            const iconEl = btn.querySelector('i');
+            if (isHidden) {
+                analysisEl.style.display = 'block';
+                btn.classList.add('expanded');
+                if (textSpan) textSpan.textContent = '收起查看答案/解析';
+                if (iconEl) iconEl.className = 'fas fa-chevron-up';
+            } else {
+                analysisEl.style.display = 'none';
+                btn.classList.remove('expanded');
+                if (textSpan) textSpan.textContent = '查看答案/解析';
+                if (iconEl) iconEl.className = 'fas fa-chevron-down';
+            }
+        }
+
+        function toggleNoteCardCollapse(btn) {
+            const bodyEl = document.getElementById('note-index-card-body');
+            if (!bodyEl) return;
+            const icon = btn.querySelector('i');
+            const text = btn.querySelector('span');
+            if (bodyEl.style.display === 'none') {
+                bodyEl.style.display = 'block';
+                if (icon) icon.className = 'fas fa-chevron-up';
+                if (text) text.textContent = '收起';
+            } else {
+                bodyEl.style.display = 'none';
+                if (icon) icon.className = 'fas fa-chevron-down';
+                if (text) text.textContent = '展开';
+            }
+        }
+
+        function renderNoteDetail() {
+            const group = NOTE_TYPES[currentTypeIndex];
+            const card = document.getElementById('note-detail-card');
+            const indexGrid = document.getElementById('note-index-grid');
+
+            const items = group.items;
+            if (!items || items.length === 0) {
+                indexGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#999;padding:12px 0;">暂无笔记</div>';
+                card.innerHTML = `
+                    <div style="text-align:center;padding:48px 20px;color:#999;">
+                        <i class="fas fa-sticky-note" style="font-size:36px;color:#ffccc7;margin-bottom:12px;"></i>
+                        <div style="font-size:15px;color:#666;margin-bottom:6px;">该分类下暂无笔记</div>
+                        <div style="font-size:13px;">在练习或查看解析时添加的笔记会展示在这里</div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (currentItemIndex >= items.length) currentItemIndex = items.length - 1;
+            const item = items[currentItemIndex];
+
+            indexGrid.innerHTML = items.map((_, idx) => {
+                let cls = 'note-index-item';
+                if (idx === currentItemIndex) cls += ' active';
+                if (isRedoState) {
+                    const itemKey = currentTypeIndex + '_' + idx;
+                    const hasSelected = selectedOptionsPerItem[itemKey] && selectedOptionsPerItem[itemKey].length > 0;
+                    const hasInput = userInputAnswersPerItem[itemKey] && userInputAnswersPerItem[itemKey].trim() !== '';
+                    if (hasSelected || hasInput) {
+                        cls += ' answered';
+                    }
+                }
+                return `<div class="${cls}" onclick="selectNoteItem(${idx})">${idx + 1}</div>`;
+            }).join('');
+
+            const key = currentTypeIndex + '_' + currentItemIndex;
+            const selectedList = selectedOptionsPerItem[key] || [];
+
+            let optionsHtml = '';
+            if (item.options && item.options.length > 0) {
+                optionsHtml = `
+                    <div class="question-options">
+                        ${item.options.map((opt, optIdx) => {
+                            let optClass = 'option';
+                            if (isRedoState) {
+                                if (selectedList.includes(optIdx)) optClass += ' selected';
+                            } else {
+                                if (opt.correct) optClass += ' correct';
+                            }
+                            return `
+                            <div class="${optClass}" data-index="${optIdx}" onclick="handleOptionClick(this, ${optIdx})">
+                                <span class="option-label">${opt.label}</span>
+                                <span class="option-content">${opt.text}</span>
+                            </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            } else if (group.type === '填空题') {
+                optionsHtml = `
+                    <div class="question-answer" style="margin-bottom: 20px;">
+                        ${isRedoState
+                            ? `<input type="text" class="pc-answer-input" placeholder="请输入答案" value="${userInputAnswersPerItem[key] || ''}" oninput="handleInputAnswer(this.value)" style="width: 100%; max-width: 420px; padding: 10px 14px; border: 1px solid #d9d9d9; border-radius: 4px; font-size: 14px; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='#ff4d4f'" onblur="this.style.borderColor='#d9d9d9'">`
+                            : ''
+                        }
+                    </div>
+                `;
+            } else if (group.type === '解答题' || group.type === '简答题' || group.type === '材料题') {
+                optionsHtml = `
+                    <div class="question-answer" style="margin-bottom: 20px;">
+                        ${isRedoState
+                            ? `<textarea class="pc-answer-textarea" placeholder="请输入您的答案" oninput="handleInputAnswer(this.value)" style="width: 100%; min-height: 90px; padding: 10px 14px; border: 1px solid #d9d9d9; border-radius: 4px; font-size: 14px; outline: none; resize: vertical; transition: border-color 0.2s;" onfocus="this.style.borderColor='#ff4d4f'" onblur="this.style.borderColor='#d9d9d9'">${userInputAnswersPerItem[key] || ''}</textarea>`
+                            : ''
+                        }
+                    </div>
+                `;
+            }
+
+            const noteContentHtml = isEditingNote
+                ? `<textarea id="note-editor-textarea" class="my-note-editor">${item.note}</textarea>`
+                : `<div class="my-note-text">${item.note}</div>`;
+
+            const noteBtnsHtml = isEditingNote
+                ? `<button class="note-action-btn" onclick="cancelEditNote()">取消</button>
+                   <button class="note-action-btn primary" onclick="saveEditNote()">保存</button>`
+                : `<button class="note-action-btn" onclick="startEditNote()"><i class="fas fa-pen"></i><span>编辑</span></button>
+                   <button class="note-action-btn danger" onclick="deleteCurrentNote()"><i class="fas fa-trash-alt"></i><span>删除</span></button>`;
+
+            card.innerHTML = `
+                <div class="question-meta-row">
+                    <span class="question-type-badge">${group.type}</span>
+                </div>
+                <div class="question-header">
+                    <span class="question-number">${currentItemIndex + 1}、</span>
+                    <span class="question-content">${item.stem}</span>
+                </div>
+                ${optionsHtml}
+                <div class="my-note-box">
+                    <div class="my-note-header">
+                        <div class="my-note-title">
+                            <i class="fas fa-sticky-note"></i>
+                            <span>笔记</span>
+                        </div>
+                        <div class="my-note-actions">
+                            ${noteBtnsHtml}
+                        </div>
+                    </div>
+                    ${noteContentHtml}
+                </div>
+                <div class="answer-analysis" style="${isRedoState ? 'display: none;' : ''}">
+                    <p><strong>参考答案：</strong><span style="color:#52c41a;font-weight:600;">${item.answer}</span></p>
+                    <p><strong>试题解析：</strong>${item.analysis}</p>
+                </div>
+                <div class="question-navigation">
+                    <button class="nav-btn" ${currentItemIndex === 0 ? 'disabled' : ''} onclick="prevNoteItem()">
+                        <i class="fas fa-chevron-left"></i>
+                        <span>上一题</span>
+                    </button>
+                    ${isRedoState
+                        ? `<button class="toggle-analysis-btn" onclick="toggleAnalysisVisibility(this)">
+                             <span>查看答案/解析</span>
+                             <i class="fas fa-chevron-down"></i>
+                           </button>`
+                        : `<span style="font-size:13px;color:#999;">第 ${currentItemIndex + 1} / ${items.length} 条笔记</span>`
+                    }
+                    <button class="nav-btn" ${currentItemIndex >= items.length - 1 ? 'disabled' : ''} onclick="nextNoteItem()">
+                        <span>下一题</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function selectNoteType(idx) {
+            currentTypeIndex = idx;
+            currentItemIndex = 0;
+            isEditingNote = false;
+            renderTypeTabs();
+            renderNoteDetail();
+        }
+
+        function selectNoteItem(idx) {
+            currentItemIndex = idx;
+            isEditingNote = false;
+            renderNoteDetail();
+        }
+
+        function prevNoteItem() {
+            if (currentItemIndex > 0) {
+                currentItemIndex--;
+                isEditingNote = false;
+                renderNoteDetail();
+            }
+        }
+
+        function nextNoteItem() {
+            const items = NOTE_TYPES[currentTypeIndex].items;
+            if (currentItemIndex < items.length - 1) {
+                currentItemIndex++;
+                isEditingNote = false;
+                renderNoteDetail();
+            }
+        }
+
+        function startEditNote() {
+            isEditingNote = true;
+            renderNoteDetail();
+            const textarea = document.getElementById('note-editor-textarea');
+            if (textarea) textarea.focus();
+        }
+
+        function cancelEditNote() {
+            isEditingNote = false;
+            renderNoteDetail();
+        }
+
+        function saveEditNote() {
+            const textarea = document.getElementById('note-editor-textarea');
+            if (!textarea) return;
+            const val = textarea.value.trim();
+            if (!val) {
+                showPcToast('笔记内容不能为空');
+                return;
+            }
+            const item = NOTE_TYPES[currentTypeIndex].items[currentItemIndex];
+            item.note = val;
+            isEditingNote = false;
+            renderNoteDetail();
+            showPcToast('已保存');
+        }
+
+        function deleteCurrentNote() {
+            const group = NOTE_TYPES[currentTypeIndex];
+            group.items.splice(currentItemIndex, 1);
+            group.count = Math.max(0, group.count - 1);
+            if (currentItemIndex >= group.items.length) {
+                currentItemIndex = Math.max(0, group.items.length - 1);
+            }
+            isEditingNote = false;
+            renderTypeTabs();
+            renderNoteDetail();
+            showPcToast('已删除该条笔记');
+        }
+
+        function renderPcNodeRecursive(node) {
+            const hasItems = node.items && node.items.length > 0;
+            if (hasItems) {
+                return `
+                    <div class="pc-practice-unit-node" style="border-bottom: 1px solid #f0f0f0;">
+                        <div class="pc-unit-header" style="padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none;" onclick="togglePcUnit(this)">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <i class="fas fa-chevron-right pc-chevron" style="color: #999; font-size: 13px; width: 13px; text-align: center; transition: transform 0.2s;"></i>
+                                <div style="display: flex; flex-direction: column; gap: 4px;">
+                                    <span style="font-size: 14px; font-weight: 600; color: #333;">${node.name}</span>
+                                    <span style="font-size: 12px; color: #999; font-weight: 500;">共 ${node.count} 条笔记</span>
+                                </div>
+                            </div>
+                            <div onclick="event.stopPropagation();">
+                                <button style="background: #fff; border: 1px solid #ff4d4f; color: #ff4d4f; border-radius: 4px; padding: 6px 16px; font-size: 13px; cursor: pointer; font-weight: 500;" onmouseover="this.style.backgroundColor='#fff1f0'" onmouseout="this.style.backgroundColor='#fff'" onclick="viewKnowledgeNotes('${node.name}', ${node.count})">查看</button>
+                            </div>
+                        </div>
+                        <div class="pc-unit-content" style="display: none; background: #fafafa; border-top: 1px solid #f9f9f9;">
+                            ${node.items.map(child => renderPcNodeRecursive(child)).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            return `
+                <div class="pc-practice-item" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; border-bottom: 1px solid #f5f5f5;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span style="width: 13px; display: inline-block;"></span>
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <div style="font-size: 14px; font-weight: 500; color: #555;">${node.name}</div>
+                            <span style="font-size: 12px; color: #999; font-weight: 500;">共 ${node.count} 条笔记</span>
+                        </div>
+                    </div>
+                    <button style="background: #fff; border: 1px solid #ff4d4f; color: #ff4d4f; border-radius: 4px; padding: 6px 16px; font-size: 13px; cursor: pointer; font-weight: 500;" onmouseover="this.style.backgroundColor='#fff1f0'" onmouseout="this.style.backgroundColor='#fff'" onclick="viewKnowledgeNotes('${node.name}', ${node.count})">查看</button>
+                </div>
+            `;
+        }
+
+        function renderPcKnowledgeSystem() {
+            const unitsListContainer = document.getElementById('pc-knowledge-units-list');
+            const systemNameSpan = document.getElementById('pc-current-system-name');
+            if (!unitsListContainer) return;
+
+            const activeSystem = KNOWLEDGE_SYSTEMS[currentSystemIndex];
+            if (systemNameSpan) systemNameSpan.textContent = activeSystem.name;
+
+            unitsListContainer.innerHTML = activeSystem.units.map(unit => `
+                <div class="pc-practice-unit" style="background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; margin-bottom: 16px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
+                    ${renderPcNodeRecursive(unit)}
+                </div>
+            `).join('');
+        }
+
+        function togglePcSystemDropdown(event) {
+            if (event) event.stopPropagation();
+            const dropdown = document.getElementById('pc-system-dropdown');
+            const arrow = document.querySelector('.pc-dropdown-arrow');
+            if (!dropdown) return;
+
+            if (dropdown.style.display === 'none' || dropdown.style.display === '') {
+                dropdown.style.display = 'block';
+                if (arrow) arrow.style.transform = 'rotate(180deg)';
+                dropdown.innerHTML = KNOWLEDGE_SYSTEMS.map((sys, idx) => `
+                    <div class="pc-dropdown-option ${idx === currentSystemIndex ? 'active' : ''}" onclick="selectPcSystem(${idx}, event)">
+                        <span>${sys.name}</span>
+                        <i class="fas fa-check pc-dropdown-option-check"></i>
+                    </div>
+                `).join('');
+            } else {
+                dropdown.style.display = 'none';
+                if (arrow) arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function selectPcSystem(index, event) {
+            if (event) event.stopPropagation();
+            currentSystemIndex = index;
+            renderPcKnowledgeSystem();
+            document.getElementById('pc-system-dropdown').style.display = 'none';
+            const arrow = document.querySelector('.pc-dropdown-arrow');
+            if (arrow) arrow.style.transform = 'rotate(0deg)';
+        }
+
+        function togglePcUnit(header) {
+            const icon = header.querySelector('.pc-chevron');
+            const content = header.parentElement.querySelector('.pc-unit-content');
+            if (!content) return;
+            const opening = content.style.display === 'none' || content.style.display === '';
+            content.style.display = opening ? 'block' : 'none';
+            if (icon) icon.style.transform = opening ? 'rotate(90deg)' : 'rotate(0deg)';
+        }
+
+        function viewKnowledgeNotes(name, count) {
+            if (count === 0) {
+                showPcToast('该知识点目前没有笔记哦！');
+                return;
+            }
+            activeKnowledgeFilter = name;
+            document.getElementById('question-type-tabs').style.display = 'flex';
+            document.getElementById('type-notes-section').style.display = 'block';
+            document.getElementById('knowledge-notes-section').style.display = 'none';
+            document.getElementById('note-index-card').style.display = 'block';
+            currentTypeIndex = 0;
+            currentItemIndex = 0;
+            renderNoteDetail();
+        }
+
+        function backToKnowledgeTree() {
+            activeKnowledgeFilter = null;
+            document.getElementById('type-notes-section').style.display = 'none';
+            document.getElementById('knowledge-notes-section').style.display = 'block';
+            document.getElementById('note-index-card').style.display = 'none';
+        }
+
+        document.querySelectorAll('.source-item').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.source-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                currentSource = item.dataset.source;
+                activeKnowledgeFilter = null;
+
+                if (currentSource === 'type') {
+                    document.getElementById('question-type-tabs').style.display = 'flex';
+                    document.getElementById('type-notes-section').style.display = 'block';
+                    document.getElementById('knowledge-notes-section').style.display = 'none';
+                    document.getElementById('note-index-card').style.display = 'block';
+                } else {
+                    document.getElementById('question-type-tabs').style.display = 'none';
+                    document.getElementById('type-notes-section').style.display = 'none';
+                    document.getElementById('knowledge-notes-section').style.display = 'block';
+                    document.getElementById('note-index-card').style.display = 'none';
+                }
+            });
+        });
+
+        document.addEventListener('click', () => {
+            const dropdown = document.getElementById('pc-system-dropdown');
+            const arrow = document.querySelector('.pc-dropdown-arrow');
+            if (dropdown && dropdown.style.display === 'block') {
+                dropdown.style.display = 'none';
+                if (arrow) arrow.style.transform = 'rotate(0deg)';
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeResetConfirmModal();
+        });
+
+        renderTypeTabs();
+        renderNoteDetail();
+        renderPcKnowledgeSystem();
+    </script>
+
+    <!-- 重置确认弹窗 (PC端) -->
+    <div id="pc-reset-confirm-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.45); z-index: 2000; align-items: center; justify-content: center;" onclick="if(event.target === this) closeResetConfirmModal();">
+        <div style="width: 380px; max-width: 90vw; background: #fff; border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.18); overflow: hidden; animation: pcModalFadeIn 0.25s ease;">
+            <div style="padding: 28px 28px 22px 28px; text-align: center;">
+                <div style="width: 48px; height: 48px; margin: 0 auto 14px; border-radius: 50%; background: #fff7e6; color: #fa8c16; display: flex; align-items: center; justify-content: center; font-size: 20px;">
+                    <i class="fas fa-undo-alt"></i>
+                </div>
+                <div style="font-size: 17px; font-weight: 600; color: #333333; margin-bottom: 8px;">重置作答记录</div>
+                <div style="color: #666666; font-size: 14px; line-height: 1.6;">确定要重置当前作答吗？重置后将清除本次重做作答记录并恢复原始解析状态。</div>
+            </div>
+
+            <div style="padding: 0 28px 24px 28px; display: flex; justify-content: center; gap: 16px;">
+                <button onclick="closeResetConfirmModal()" style="min-width: 96px; height: 38px; padding: 0 20px; background-color: #fff; color: #595959; border: 1px solid #d9d9d9; border-radius: 6px; font-size: 14px; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.borderColor='#ff4d4f'; this.style.color='#ff4d4f';" onmouseout="this.style.borderColor='#d9d9d9'; this.style.color='#595959';">取消</button>
+                <button onclick="confirmResetAction()" style="min-width: 96px; height: 38px; padding: 0 20px; background-color: #ff4d4f; color: #fff; border: 1px solid #ff4d4f; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 6px rgba(255, 77, 79, 0.25);" onmouseover="this.style.backgroundColor='#ff7875'" onmouseout="this.style.backgroundColor='#ff4d4f'">确定</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

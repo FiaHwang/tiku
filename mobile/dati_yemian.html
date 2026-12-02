@@ -67,7 +67,7 @@
         }
 
         .back-btn {
-            width: 40px;
+            width: 36px;
             height: 40px;
             border: none;
             background: transparent;
@@ -77,7 +77,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-right: 10px;
+            margin-right: 6px;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -91,25 +91,29 @@
             font-size: 14px;
             font-weight: 500;
             color: #333;
+            white-space: nowrap;
         }
 
         .pause-btn {
-            margin-left: 10px;
+            margin-left: 8px;
             color: #ff4d4f;
             font-weight: 600;
+            cursor: pointer;
         }
 
         .header-right {
             display: flex;
             align-items: center;
+            gap: 2px;
         }
 
         .header-btn {
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 40px;
-            height: 40px;
+            width: 34px;
+            height: 36px;
             border: none;
             background: transparent;
             font-size: 16px;
@@ -120,6 +124,26 @@
 
         .header-btn:active {
             opacity: 0.7;
+        }
+
+        .header-btn.has-note {
+            color: #722ed1;
+        }
+
+        .header-btn.has-note::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            right: 5px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #722ed1;
+            border: 1px solid #fff;
+        }
+
+        .header-btn.is-favorite {
+            color: #faad14;
         }
 
         /* 答题容器 */
@@ -726,12 +750,12 @@
         @media screen and (max-width: 375px) {
             .header {
                 height: 52px;
-                padding: 0 14px;
+                padding: 0 10px;
             }
 
             .header-btn {
-                width: 36px;
-                height: 36px;
+                width: 31px;
+                height: 34px;
                 font-size: 14px;
             }
 
@@ -754,13 +778,13 @@
         @media screen and (max-width: 320px) {
             .header {
                 height: 48px;
-                padding: 0 12px;
+                padding: 0 8px;
             }
 
             .header-btn {
-                width: 32px;
-                height: 32px;
-                font-size: 12px;
+                width: 28px;
+                height: 30px;
+                font-size: 13px;
             }
 
             .answer-container {
@@ -970,6 +994,770 @@
         .submit-paper-btn:active {
             background-color: #dc2626;
         }
+
+        /* 笔记本弹窗样式 */
+        .notebook-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            background-color: #fff;
+        }
+
+        .notebook-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .notebook-icon-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background-color: #f9f0ff;
+            color: #722ed1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .notebook-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .notebook-close-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: #f5f5f5;
+            border-radius: 50%;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .notebook-close-btn:active {
+            background: #e5e7eb;
+        }
+
+        .notebook-body {
+            padding: 16px 20px;
+            flex: 1;
+        }
+
+        .notebook-textarea-wrap {
+            position: relative;
+        }
+
+        .notebook-textarea {
+            width: 100%;
+            min-height: 140px;
+            padding: 12px 14px 32px 14px;
+            border: 1px solid #d9d9d9;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fafafa;
+            resize: none;
+            font-family: inherit;
+            transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+        }
+
+        .notebook-textarea:focus {
+            outline: none;
+            border-color: #722ed1;
+            background-color: #fff;
+            box-shadow: 0 0 0 2px rgba(114, 46, 209, 0.12);
+        }
+
+        .notebook-char-counter {
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            font-size: 12px;
+            color: #9ca3af;
+            pointer-events: none;
+        }
+
+        .notebook-char-counter.near-limit {
+            color: #fa8c16;
+            font-weight: 500;
+        }
+
+        .notebook-char-counter.at-limit {
+            color: #ff4d4f;
+            font-weight: 600;
+        }
+
+        .notebook-footer {
+            padding: 12px 20px 16px 20px;
+            border-top: 1px solid #f0f0f0;
+            background-color: #fff;
+        }
+
+        .notebook-save-btn {
+            width: 100%;
+            padding: 11px 0;
+            border: none;
+            background-color: #722ed1;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .notebook-save-btn:active {
+            background-color: #531dab;
+        }
+
+        .notebook-toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.78);
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            z-index: 3000;
+            display: none;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        /* 更多设置弹窗样式 */
+        .more-menu-section {
+            padding: 16px 20px;
+        }
+
+        .more-menu-section + .more-menu-section {
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .more-section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+
+        .mode-switch-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .display-mode-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 8px;
+            border-radius: 12px;
+            border: 1.5px solid #e5e7eb;
+            background-color: #f9fafb;
+            color: #374151;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .display-mode-card .mode-swatch {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .display-mode-card[data-mode="day"] .mode-swatch {
+            background-color: #ffffff;
+            color: #f59e0b;
+        }
+
+        .display-mode-card[data-mode="eye"] .mode-swatch {
+            background-color: #e6f3df;
+            color: #389e0d;
+        }
+
+        .display-mode-card[data-mode="night"] .mode-swatch {
+            background-color: #1f2430;
+            color: #93c5fd;
+        }
+
+        .display-mode-card.active {
+            border-color: #1890ff;
+            background-color: #e6f7ff;
+            color: #1890ff;
+            font-weight: 600;
+        }
+
+        .more-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .more-action-item {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 8px;
+            border-radius: 12px;
+            border: 1px solid #f0f0f0;
+            background-color: #fafafa;
+            color: #333;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.15s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .more-action-item:active {
+            transform: scale(0.97);
+            background-color: #f0f0f0;
+        }
+
+        .more-action-item i {
+            font-size: 18px;
+            color: #555;
+        }
+
+        .more-action-item.has-note {
+            border-color: #d3adf7;
+            background-color: #f9f0ff;
+            color: #722ed1;
+        }
+
+        .more-action-item.has-note i {
+            color: #722ed1;
+        }
+
+        .more-action-item.has-note::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #722ed1;
+        }
+
+        /* 草稿纸浮层样式 */
+        .scratchpad-overlay {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            height: 100vh;
+            z-index: 2500;
+            display: none;
+            flex-direction: column;
+            background: rgba(128, 128, 128, 0.16);
+        }
+
+        .scratchpad-overlay.active {
+            display: flex;
+        }
+
+        .scratchpad-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 56px;
+            padding: 0 12px;
+            background-color: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            z-index: 2;
+        }
+
+        .scratchpad-tools-left {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .scratchpad-color-btn {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform 0.15s;
+            flex-shrink: 0;
+        }
+
+        .scratchpad-color-btn.active {
+            border-color: #1890ff;
+            transform: scale(1.15);
+            box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+        }
+
+        .scratchpad-tool-btn {
+            padding: 4px 6px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            background: #fff;
+            color: #4b5563;
+            font-size: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            white-space: nowrap;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .scratchpad-tool-btn.active {
+            border-color: #1890ff;
+            background-color: #e6f7ff;
+            color: #1890ff;
+            font-weight: 500;
+        }
+
+        .scratchpad-close-btn {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.06);
+            color: #4b5563;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color 0.2s, color 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .scratchpad-close-btn:hover {
+            background-color: rgba(0, 0, 0, 0.12);
+            color: #1f2937;
+        }
+
+        body.theme-night .scratchpad-overlay {
+            background: rgba(55, 65, 81, 0.24);
+        }
+
+        body.theme-night .scratchpad-toolbar {
+            background-color: rgba(29, 34, 43, 0.96);
+            border-bottom: 1px solid #2d3442;
+        }
+
+        body.theme-night .scratchpad-tool-btn {
+            background-color: #232936;
+            border-color: #374151;
+            color: #e5e7eb;
+        }
+
+        body.theme-night .scratchpad-tool-btn.active {
+            border-color: #3b82f6;
+            background-color: rgba(24, 144, 255, 0.2);
+            color: #60a5fa;
+        }
+
+        body.theme-night .scratchpad-close-btn {
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #e5e7eb;
+        }
+
+        .scratchpad-canvas-wrap {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        #scratchpad-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            touch-action: none;
+        }
+
+        /* 护眼模式 */
+        body.theme-eye {
+            background-color: #dcebd5;
+            color: #2b3a29;
+        }
+
+        body.theme-eye .header,
+        body.theme-eye .footer,
+        body.theme-eye .modal-content,
+        body.theme-eye .answer-card-header,
+        body.theme-eye .answer-card-footer,
+        body.theme-eye .notebook-header,
+        body.theme-eye .notebook-footer {
+            background-color: #e4f0dd;
+            color: #2b3a29;
+            border-color: #cfe0c5;
+        }
+
+        body.theme-eye .answer-container {
+            background-color: #edf5e8;
+        }
+
+        body.theme-eye .question-type {
+            border-top-color: #cfe0c5;
+            color: #2b3a29;
+        }
+
+        body.theme-eye .chapter-name,
+        body.theme-eye .question-stem,
+        body.theme-eye .timer,
+        body.theme-eye .back-btn,
+        body.theme-eye .option-text,
+        body.theme-eye .judgment-text,
+        body.theme-eye .notebook-title,
+        body.theme-eye .answer-card-title {
+            color: #2b3a29;
+        }
+
+        body.theme-eye .progress-text,
+        body.theme-eye .header-btn,
+        body.theme-eye .more-section-title {
+            color: #556b52;
+        }
+
+        body.theme-eye .header-btn.has-note {
+            color: #722ed1;
+        }
+
+        body.theme-eye .header-btn.is-favorite {
+            color: #d48806;
+        }
+
+        body.theme-eye .option-item,
+        body.theme-eye .multi-option-item,
+        body.theme-eye .indefinite-option-item,
+        body.theme-eye .judgment-item,
+        body.theme-eye .material-content,
+        body.theme-eye .more-action-item,
+        body.theme-eye .display-mode-card {
+            background-color: #e2eedb;
+            border-color: #cfe0c5;
+            color: #2b3a29;
+        }
+
+        body.theme-eye .option-item.selected {
+            background-color: #fceaea;
+        }
+
+        body.theme-eye .answer-input,
+        body.theme-eye .essay-textarea,
+        body.theme-eye .material-answer-input,
+        body.theme-eye .notebook-textarea,
+        body.theme-eye .view-answer-btn,
+        body.theme-eye .prev-btn,
+        body.theme-eye .next-btn {
+            background-color: #f4faef;
+            border-color: #c3d9b8;
+            color: #2b3a29;
+        }
+
+        body.theme-eye .display-mode-card.active {
+            background-color: #d7ebd0;
+            border-color: #389e0d;
+            color: #237804;
+        }
+
+        /* 夜间模式 */
+        body.theme-night {
+            background-color: #11141a;
+            color: #e5e7eb;
+        }
+
+        body.theme-night .header,
+        body.theme-night .footer,
+        body.theme-night .modal-content,
+        body.theme-night .answer-card-header,
+        body.theme-night .answer-card-footer,
+        body.theme-night .notebook-header,
+        body.theme-night .notebook-footer {
+            background-color: #1d222b;
+            color: #e5e7eb;
+            border-color: #2d3442;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+        }
+
+        body.theme-night .answer-container {
+            background-color: #161a22;
+        }
+
+        body.theme-night .question-type {
+            border-top-color: #2d3442;
+            color: #f3f4f6;
+        }
+
+        body.theme-night .chapter-name,
+        body.theme-night .question-stem,
+        body.theme-night .timer,
+        body.theme-night .back-btn,
+        body.theme-night .option-text,
+        body.theme-night .judgment-text,
+        body.theme-night .material-question-title,
+        body.theme-night .notebook-title,
+        body.theme-night .answer-card-title {
+            color: #e5e7eb;
+        }
+
+        body.theme-night .blank {
+            border-bottom-color: #9ca3af;
+        }
+
+        body.theme-night .progress-text,
+        body.theme-night .header-btn,
+        body.theme-night .legend-item,
+        body.theme-night .more-section-title {
+            color: #9ca3af;
+        }
+
+        body.theme-night .header-btn.has-note {
+            color: #b37feb;
+        }
+
+        body.theme-night .header-btn.has-note::after {
+            border-color: #1d222b;
+        }
+
+        body.theme-night .header-btn.is-favorite {
+            color: #faad14;
+        }
+
+        body.theme-night .option-item,
+        body.theme-night .multi-option-item,
+        body.theme-night .indefinite-option-item,
+        body.theme-night .judgment-item,
+        body.theme-night .material-content,
+        body.theme-night .more-action-item,
+        body.theme-night .display-mode-card {
+            background-color: #232936;
+            border-color: #323a4a;
+            color: #e5e7eb;
+        }
+
+        body.theme-night .more-action-item i {
+            color: #cbd5e1;
+        }
+
+        body.theme-night .more-action-item.has-note {
+            background-color: rgba(114, 46, 209, 0.18);
+            border-color: rgba(179, 127, 235, 0.45);
+            color: #d3adf7;
+        }
+
+        body.theme-night .more-action-item.has-note i {
+            color: #b37feb;
+        }
+
+        body.theme-night .more-action-item.has-note::after {
+            background-color: #b37feb;
+        }
+
+        body.theme-night .option-item.selected {
+            background-color: rgba(255, 77, 79, 0.16);
+        }
+
+        body.theme-night .multi-option-item.selected {
+            background-color: rgba(24, 144, 255, 0.18);
+        }
+
+        body.theme-night .indefinite-option-item.selected {
+            background-color: rgba(82, 196, 26, 0.16);
+        }
+
+        body.theme-night .option-label,
+        body.theme-night .judgment-label,
+        body.theme-night .input-number,
+        body.theme-night .notebook-close-btn {
+            background-color: #323a4a;
+            color: #d1d5db;
+        }
+
+        body.theme-night .answer-input,
+        body.theme-night .essay-textarea,
+        body.theme-night .material-answer-input,
+        body.theme-night .notebook-textarea,
+        body.theme-night .view-answer-btn,
+        body.theme-night .prev-btn,
+        body.theme-night .next-btn,
+        body.theme-night .add-image-btn {
+            background-color: #232936;
+            border-color: #374151;
+            color: #e5e7eb;
+        }
+
+        body.theme-night .more-menu-section + .more-menu-section {
+            border-top-color: #2d3442;
+        }
+
+        body.theme-night .display-mode-card.active {
+            background-color: rgba(24, 144, 255, 0.2);
+            border-color: #3b82f6;
+            color: #60a5fa;
+        }
+
+        body.theme-night .card-node {
+            background-color: #262c38;
+            border-color: #374151;
+            color: #d1d5db;
+        }
+
+        body.theme-night .card-node.active {
+            border-color: #93c5fd;
+        }
+
+        /* 错题重做模式顶部按钮适配 */
+        .redo-only-btn {
+            display: none;
+        }
+
+        body.redo-mode .redo-only-btn {
+            display: flex;
+        }
+
+        body.redo-mode.redo-from-shoucang #redo-remove-header-btn {
+            display: none;
+        }
+
+        body.redo-mode .submit-only-btn,
+        body.redo-mode .answer-card-footer {
+            display: none;
+        }
+
+        body.redo-mode .header {
+            padding: 0 10px;
+        }
+
+        body.redo-mode .back-btn {
+            width: 32px;
+            margin-right: 2px;
+        }
+
+        body.redo-mode .timer {
+            font-size: 13px;
+        }
+
+        body.redo-mode .pause-btn {
+            margin-left: 4px;
+        }
+
+        body.redo-mode .header-btn {
+            width: 32px;
+            height: 34px;
+            font-size: 15px;
+        }
+
+        .redo-confirm-box {
+            width: 86%;
+            max-width: 340px;
+            background: #fff;
+            border-radius: 14px;
+            padding: 22px 20px 18px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+            text-align: center;
+        }
+
+        .redo-confirm-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .redo-confirm-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .redo-confirm-desc {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .redo-confirm-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .redo-confirm-btn {
+            flex: 1;
+            height: 38px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid #d1d5db;
+            background: #fff;
+            color: #4b5563;
+        }
+
+        .redo-confirm-btn.danger {
+            background: #ff4d4f;
+            border-color: #ff4d4f;
+            color: #fff;
+        }
+
+        body.theme-night .redo-confirm-box {
+            background: #1e2430;
+        }
+
+        body.theme-night .redo-confirm-title {
+            color: #f3f4f6;
+        }
+
+        body.theme-night .redo-confirm-desc {
+            color: #9ca3af;
+        }
+
+        body.theme-night .redo-confirm-btn {
+            background: #262c38;
+            border-color: #374151;
+            color: #d1d5db;
+        }
+
+        body.theme-night .redo-confirm-btn.danger {
+            background: #ef4444;
+            border-color: #ef4444;
+            color: #fff;
+        }
     </style>
 </head>
 <body>
@@ -983,11 +1771,13 @@
             </div>
         </div>
         <div class="header-right">
-            <button class="header-btn" title="分享"><i class="fas fa-share-alt"></i></button>
-            <button class="header-btn" title="纠错"><i class="fas fa-exclamation-circle"></i></button>
-            <button class="header-btn" title="收藏"><i class="fas fa-star"></i></button>
+            <button class="header-btn redo-only-btn" title="移除" id="redo-remove-header-btn"><i class="fas fa-trash"></i></button>
+            <button class="header-btn redo-only-btn" title="重置" id="redo-reset-header-btn"><i class="fas fa-redo"></i></button>
+            <button class="header-btn" title="草稿" id="scratchpad-header-btn"><i class="fas fa-pencil-alt"></i></button>
+            <button class="header-btn" title="收藏" id="favorite-header-btn"><i class="fas fa-star"></i></button>
             <button class="header-btn" title="答题卡"><i class="fas fa-list"></i></button>
-            <button class="header-btn" title="交卷"><i class="fas fa-paper-plane"></i></button>
+            <button class="header-btn submit-only-btn" title="交卷"><i class="fas fa-paper-plane"></i></button>
+            <button class="header-btn" title="更多" id="more-header-btn"><i class="fas fa-ellipsis-h"></i></button>
         </div>
     </header>
 
@@ -1266,18 +2056,27 @@
             backBtn.click();
         }, { passive: false });
 
-        // 顶部按钮功能
-        headerBtns.forEach((btn, index) => {
+        // 顶部按钮功能（常规5个：草稿、收藏、答题卡、交卷、更多；重做模式额外显示：移除、重置）
+        headerBtns.forEach((btn) => {
             btn.addEventListener('click', () => {
-                const actions = ['分享', '纠错', '收藏', '答题卡', '交卷'];
-                const action = actions[index];
+                const action = btn.getAttribute('title');
                 console.log(action);
-                if (action === '答题卡') {
+                if (action === '移除') {
+                    openRedoDeleteModal();
+                } else if (action === '重置') {
+                    openRedoResetModal();
+                } else if (action === '草稿') {
+                    openScratchpad();
+                } else if (action === '收藏') {
+                    toggleFavoriteQuestion();
+                } else if (action === '答题卡') {
                     showAnswerCard();
                 } else if (action === '交卷') {
                     submitPaper();
+                } else if (action === '更多') {
+                    openMoreMenuModal();
                 } else {
-                    alert(action);
+                    showNotebookToast(action + '功能开发中');
                 }
             });
 
@@ -1290,10 +2089,16 @@
 
 
 
-        // 题目类型和当前题目索引
+        // 题目类型、URL模式参数和当前题目索引
+        const pageParams = new URLSearchParams(window.location.search);
+        const isRedoMode = pageParams.get('mode') === 'redo';
+        const redoFrom = pageParams.get('from') || '';
+        const redoType = pageParams.get('type') || '';
+        let totalQuestions = isRedoMode ? 15 : 54;
         let currentQuestionType = 'single-choice'; // 当前题目类型：single-choice、multi-choice、indefinite-choice、fill-blank、judgment、essay 或 material
-        let currentQuestionIndex = 1; // 当前题目索引
-        window.userAnswers = Array(55).fill(false);
+        const initialQParam = parseInt(pageParams.get('q') || '1', 10);
+        let currentQuestionIndex = (!isNaN(initialQParam) && initialQParam >= 1 && initialQParam <= totalQuestions) ? initialQParam : 1; // 当前题目索引
+        window.userAnswers = Array(totalQuestions + 1).fill(false);
 
         // 获取 DOM 元素
         const questionTypeElement = document.querySelector('.question-type');
@@ -1306,6 +2111,25 @@
         const essayContent = document.getElementById('essay-content');
         const materialContent = document.getElementById('material-content');
         const progressTextElement = document.querySelector('.progress-text');
+        const chapterNameElement = document.querySelector('.chapter-name');
+
+        if (isRedoMode) {
+            const isFromShoucang = redoFrom === 'shoucangben' || redoFrom === '收藏本';
+            const isFromBijiben = redoFrom === 'bijiben' || redoFrom === '笔记本';
+            document.body.classList.add('redo-mode');
+            if (isFromShoucang) {
+                document.body.classList.add('redo-from-shoucang');
+            } else if (isFromBijiben) {
+                document.body.classList.add('redo-from-bijiben');
+            }
+            if (chapterNameElement) {
+                const baseLabel = isFromBijiben ? '笔记重做' : (isFromShoucang ? '收藏重做' : '错题重做');
+                chapterNameElement.textContent = redoType ? `${redoType} · ${baseLabel}` : baseLabel;
+            }
+        }
+        if (progressTextElement) {
+            progressTextElement.textContent = `${currentQuestionIndex}/${totalQuestions}`;
+        }
 
         // 单选题选项点击功能
         function setupOptionClickHandlers() {
@@ -1321,33 +2145,35 @@
                     item.classList.add('selected');
                     window.userAnswers[currentQuestionIndex] = true;
                     
-                    // 检查是否是选项A
-                    if (item.querySelector('.option-label').textContent === 'A') {
-                        optionAClickCount++;
-                        let message = '';
-                        switch(optionAClickCount) {
-                            case 1:
-                                message = '很棒！x1';
-                                break;
-                            case 2:
-                                message = '厉害！x2';
-                                break;
-                            case 3:
-                                message = '势不可挡！x3';
-                                break;
-                            case 4:
-                                message = '大师表现！x4';
-                                break;
-                            case 5:
-                                message = '题目克星！x5';
-                                break;
-                            default:
-                                message = '题目克星！x' + optionAClickCount;
-                                break;
+                    if (!isRedoMode) {
+                        // 检查是否是选项A
+                        if (item.querySelector('.option-label').textContent === 'A') {
+                            optionAClickCount++;
+                            let message = '';
+                            switch(optionAClickCount) {
+                                case 1:
+                                    message = '很棒！x1';
+                                    break;
+                                case 2:
+                                    message = '厉害！x2';
+                                    break;
+                                case 3:
+                                    message = '势不可挡！x3';
+                                    break;
+                                case 4:
+                                    message = '大师表现！x4';
+                                    break;
+                                case 5:
+                                    message = '题目克星！x5';
+                                    break;
+                                default:
+                                    message = '题目克星！x' + optionAClickCount;
+                                    break;
+                            }
+                            alert(message);
+                        } else if (item.querySelector('.option-label').textContent === 'B') {
+                            alert('别灰心，下次一定对！');
                         }
-                        alert(message);
-                    } else if (item.querySelector('.option-label').textContent === 'B') {
-                        alert('别灰心，下次一定对！');
                     }
                 });
 
@@ -1494,11 +2320,11 @@
             console.log('上一题');
             currentQuestionIndex--;
             if (currentQuestionIndex < 1) {
-                currentQuestionIndex = 7;
+                currentQuestionIndex = totalQuestions;
             }
             
             // 更新进度
-            progressTextElement.textContent = `${currentQuestionIndex}/54`;
+            progressTextElement.textContent = `${currentQuestionIndex}/${totalQuestions}`;
             
             // 切换题目类型
             if (currentQuestionIndex % 7 === 1) {
@@ -1516,6 +2342,7 @@
             } else {
                 switchQuestionType('material');
             }
+            updateNotebookButtonState();
         });
 
         // 触摸事件（移动端优化）
@@ -1528,12 +2355,12 @@
         nextBtn.addEventListener('click', () => {
             console.log('下一题');
             currentQuestionIndex++;
-            if (currentQuestionIndex > 54) {
+            if (currentQuestionIndex > totalQuestions) {
                 currentQuestionIndex = 1;
             }
             
             // 更新进度
-            progressTextElement.textContent = `${currentQuestionIndex}/54`;
+            progressTextElement.textContent = `${currentQuestionIndex}/${totalQuestions}`;
             
             // 切换题目类型
             if (currentQuestionIndex % 7 === 1) {
@@ -1551,6 +2378,7 @@
             } else {
                 switchQuestionType('material');
             }
+            updateNotebookButtonState();
         });
 
         // 触摸事件（移动端优化）
@@ -1670,7 +2498,6 @@
             if (!modal || !gridContainer) return;
 
             let html = '';
-            const totalQuestions = 54;
             for (let i = 1; i <= totalQuestions; i++) {
                 let statusClass = '';
                 if (i === currentQuestionIndex) {
@@ -1702,7 +2529,7 @@
             currentQuestionIndex = i;
             
             // 更新进度
-            progressTextElement.textContent = `${currentQuestionIndex}/54`;
+            progressTextElement.textContent = `${currentQuestionIndex}/${totalQuestions}`;
             
             // 切换题目类型
             if (currentQuestionIndex % 7 === 1) {
@@ -1722,12 +2549,496 @@
             }
             
             closeAnswerCard();
+            updateNotebookButtonState();
         };
 
         window.submitPaper = function() {
             if (confirm('确定要提交试卷吗？')) {
                 window.location.href = 'shiti_jiexi.html';
             }
+        };
+
+        // 笔记本功能逻辑（最多100字限制）
+        const NOTEBOOK_MAX_LENGTH = 100;
+        const NOTEBOOK_STORAGE_KEY = 'dati_yemian_notes_v1';
+
+        function getAllNotes() {
+            try {
+                const raw = localStorage.getItem(NOTEBOOK_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveAllNotes(notes) {
+            try {
+                localStorage.setItem(NOTEBOOK_STORAGE_KEY, JSON.stringify(notes));
+            } catch (e) {
+                console.error('保存笔记失败', e);
+            }
+        }
+
+        function updateNotebookButtonState() {
+            const btn = document.getElementById('more-notebook-action');
+            if (!btn) return;
+            const notes = getAllNotes();
+            const currentNote = notes[String(currentQuestionIndex)];
+            if (currentNote && currentNote.content && currentNote.content.trim().length > 0) {
+                btn.classList.add('has-note');
+            } else {
+                btn.classList.remove('has-note');
+            }
+        }
+
+        function updateNotebookCounter() {
+            const textarea = document.getElementById('notebook-textarea');
+            const counter = document.getElementById('notebook-char-counter');
+            if (!textarea || !counter) return;
+
+            if (textarea.value.length > NOTEBOOK_MAX_LENGTH) {
+                textarea.value = textarea.value.slice(0, NOTEBOOK_MAX_LENGTH);
+            }
+            const len = textarea.value.length;
+            counter.textContent = `${len}/${NOTEBOOK_MAX_LENGTH}`;
+            counter.classList.remove('near-limit', 'at-limit');
+            if (len >= NOTEBOOK_MAX_LENGTH) {
+                counter.classList.add('at-limit');
+            } else if (len >= Math.floor(NOTEBOOK_MAX_LENGTH * 0.9)) {
+                counter.classList.add('near-limit');
+            }
+        }
+
+        function showNotebookToast(msg) {
+            const toast = document.getElementById('notebook-toast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.style.display = 'block';
+            clearTimeout(window._notebookToastTimer);
+            window._notebookToastTimer = setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2000);
+        }
+
+        window.openNotebookModal = function() {
+            const modal = document.getElementById('notebook-modal');
+            const textarea = document.getElementById('notebook-textarea');
+            if (!modal || !textarea) return;
+
+            const notes = getAllNotes();
+            const existing = notes[String(currentQuestionIndex)];
+            const initialVal = existing && existing.content ? existing.content.slice(0, NOTEBOOK_MAX_LENGTH) : '';
+            textarea.value = initialVal;
+            updateNotebookCounter();
+
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.classList.add('active');
+            }, 10);
+        };
+
+        window.closeNotebookModal = function() {
+            const modal = document.getElementById('notebook-modal');
+            if (!modal) return;
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        };
+
+        window.saveCurrentNote = function() {
+            const textarea = document.getElementById('notebook-textarea');
+            if (!textarea) return;
+
+            let content = textarea.value;
+            if (content.length > NOTEBOOK_MAX_LENGTH) {
+                content = content.slice(0, NOTEBOOK_MAX_LENGTH);
+                textarea.value = content;
+            }
+
+            const notes = getAllNotes();
+            if (content.trim().length === 0) {
+                delete notes[String(currentQuestionIndex)];
+                saveAllNotes(notes);
+                updateNotebookButtonState();
+                showNotebookToast('已保存');
+                closeNotebookModal();
+                return;
+            }
+
+            notes[String(currentQuestionIndex)] = {
+                content: content
+            };
+            saveAllNotes(notes);
+            updateNotebookButtonState();
+            showNotebookToast('笔记已保存');
+            closeNotebookModal();
+        };
+
+        const notebookTextareaEl = document.getElementById('notebook-textarea');
+        if (notebookTextareaEl) {
+            notebookTextareaEl.addEventListener('input', updateNotebookCounter);
+        }
+
+        // 初始化笔记本按钮状态
+        updateNotebookButtonState();
+
+        // 收藏本题功能
+        const FAVORITE_STORAGE_KEY = 'dati_yemian_favorites_v1';
+
+        function getFavoriteQuestions() {
+            try {
+                const raw = localStorage.getItem(FAVORITE_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function updateFavoriteButtonState() {
+            const favBtn = document.getElementById('favorite-header-btn');
+            if (!favBtn) return;
+            const favs = getFavoriteQuestions();
+            if (favs[String(currentQuestionIndex)]) {
+                favBtn.classList.add('is-favorite');
+            } else {
+                favBtn.classList.remove('is-favorite');
+            }
+        }
+
+        window.toggleFavoriteQuestion = function() {
+            const favs = getFavoriteQuestions();
+            const key = String(currentQuestionIndex);
+            if (favs[key]) {
+                delete favs[key];
+                showNotebookToast('已取消收藏');
+            } else {
+                favs[key] = true;
+                showNotebookToast('已收藏本题');
+            }
+            try {
+                localStorage.setItem(FAVORITE_STORAGE_KEY, JSON.stringify(favs));
+            } catch (e) {}
+            updateFavoriteButtonState();
+        };
+
+        // 切题时同步收藏状态
+        const _origUpdateNotebookBtnState = updateNotebookButtonState;
+        updateNotebookButtonState = function() {
+            _origUpdateNotebookBtnState();
+            updateFavoriteButtonState();
+        };
+        updateFavoriteButtonState();
+
+        // 更多菜单与显示模式（默认/护眼/夜间）
+        const DISPLAY_MODE_STORAGE_KEY = 'dati_yemian_display_mode_v1';
+
+        window.openMoreMenuModal = function() {
+            const modal = document.getElementById('more-menu-modal');
+            if (!modal) return;
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.classList.add('active');
+            }, 10);
+        };
+
+        window.closeMoreMenuModal = function() {
+            const modal = document.getElementById('more-menu-modal');
+            if (!modal) return;
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        };
+
+        window.setDisplayMode = function(mode) {
+            document.body.classList.remove('theme-eye', 'theme-night');
+            if (mode === 'eye') {
+                document.body.classList.add('theme-eye');
+            } else if (mode === 'night') {
+                document.body.classList.add('theme-night');
+            }
+
+            document.querySelectorAll('.display-mode-card').forEach(card => {
+                if (card.getAttribute('data-mode') === mode) {
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                }
+            });
+
+            try {
+                localStorage.setItem(DISPLAY_MODE_STORAGE_KEY, mode);
+            } catch (e) {}
+
+            const modeLabel = mode === 'eye' ? '护眼模式' : (mode === 'night' ? '夜间模式' : '默认模式');
+            showNotebookToast('已切换为' + modeLabel);
+        };
+
+        window.handleMoreAction = function(actionName) {
+            closeMoreMenuModal();
+            setTimeout(() => {
+                if (actionName === '笔记') {
+                    openNotebookModal();
+                } else {
+                    showNotebookToast(actionName + '功能开发中');
+                }
+            }, 180);
+        };
+
+        // 恢复保存的显示模式
+        (function initDisplayMode() {
+            try {
+                const savedMode = localStorage.getItem(DISPLAY_MODE_STORAGE_KEY) || 'day';
+                if (savedMode === 'eye' || savedMode === 'night') {
+                    document.body.classList.add('theme-' + savedMode);
+                }
+                document.querySelectorAll('.display-mode-card').forEach(card => {
+                    card.classList.toggle('active', card.getAttribute('data-mode') === savedMode);
+                });
+            } catch (e) {}
+        })();
+
+        // 草稿纸画板逻辑
+        let scratchCtx = null;
+        let scratchDrawing = false;
+        let scratchColor = '#ff3b30';
+        let scratchTool = 'pen';
+        let scratchHistory = [];
+        let scratchRedoHistory = [];
+
+        function initScratchpadCanvas() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            const wrap = document.getElementById('scratchpad-canvas-wrap');
+            if (!canvas || !wrap) return;
+
+            const rect = wrap.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
+                canvas.width = Math.floor(rect.width * dpr);
+                canvas.height = Math.floor(rect.height * dpr);
+                scratchCtx = canvas.getContext('2d');
+                scratchCtx.scale(dpr, dpr);
+                scratchCtx.lineCap = 'round';
+                scratchCtx.lineJoin = 'round';
+            } else {
+                scratchCtx = canvas.getContext('2d');
+            }
+        }
+
+        function saveScratchHistory() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            if (!canvas || !scratchCtx) return;
+            if (scratchHistory.length >= 20) scratchHistory.shift();
+            scratchHistory.push(scratchCtx.getImageData(0, 0, canvas.width, canvas.height));
+        }
+
+        function getCanvasPoint(e) {
+            const canvas = document.getElementById('scratchpad-canvas');
+            const rect = canvas.getBoundingClientRect();
+            const touch = e.touches && e.touches[0] ? e.touches[0] : (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0] : null);
+            const clientX = touch ? touch.clientX : e.clientX;
+            const clientY = touch ? touch.clientY : e.clientY;
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        function bindScratchpadEvents() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            if (!canvas || canvas.dataset.bound === 'true') return;
+            canvas.dataset.bound = 'true';
+
+            const startDraw = (e) => {
+                e.preventDefault();
+                initScratchpadCanvas();
+                saveScratchHistory();
+                scratchRedoHistory = [];
+                scratchDrawing = true;
+                const pt = getCanvasPoint(e);
+                scratchCtx.beginPath();
+                scratchCtx.moveTo(pt.x, pt.y);
+                if (scratchTool === 'eraser') {
+                    scratchCtx.globalCompositeOperation = 'destination-out';
+                    scratchCtx.lineWidth = 18;
+                } else {
+                    scratchCtx.globalCompositeOperation = 'source-over';
+                    scratchCtx.strokeStyle = scratchColor;
+                    scratchCtx.lineWidth = 2.5;
+                }
+            };
+
+            const moveDraw = (e) => {
+                if (!scratchDrawing) return;
+                e.preventDefault();
+                const pt = getCanvasPoint(e);
+                scratchCtx.lineTo(pt.x, pt.y);
+                scratchCtx.stroke();
+            };
+
+            const endDraw = () => {
+                if (!scratchDrawing) return;
+                scratchDrawing = false;
+                scratchCtx.closePath();
+            };
+
+            canvas.addEventListener('mousedown', startDraw);
+            canvas.addEventListener('mousemove', moveDraw);
+            window.addEventListener('mouseup', endDraw);
+
+            canvas.addEventListener('touchstart', startDraw, { passive: false });
+            canvas.addEventListener('touchmove', moveDraw, { passive: false });
+            canvas.addEventListener('touchend', endDraw);
+        }
+
+        function updateScratchToolButtons() {
+            const penBtn = document.getElementById('scratch-pen-btn');
+            const eraserBtn = document.getElementById('scratch-eraser-btn');
+            if (penBtn) penBtn.classList.toggle('active', scratchTool === 'pen');
+            if (eraserBtn) eraserBtn.classList.toggle('active', scratchTool === 'eraser');
+        }
+
+        window.openScratchpad = function() {
+            const overlay = document.getElementById('scratchpad-overlay');
+            if (!overlay) return;
+            overlay.classList.add('active');
+            initScratchpadCanvas();
+            bindScratchpadEvents();
+            updateScratchToolButtons();
+        };
+
+        window.closeScratchpad = function() {
+            const overlay = document.getElementById('scratchpad-overlay');
+            if (!overlay) return;
+            overlay.classList.remove('active');
+        };
+
+        window.selectScratchTool = function(tool) {
+            scratchTool = tool === 'eraser' ? 'eraser' : 'pen';
+            updateScratchToolButtons();
+        };
+
+        window.setScratchColor = function(color, btn) {
+            scratchColor = color;
+            scratchTool = 'pen';
+            document.querySelectorAll('.scratchpad-color-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            updateScratchToolButtons();
+        };
+
+        window.toggleScratchEraser = function() {
+            selectScratchTool(scratchTool === 'eraser' ? 'pen' : 'eraser');
+        };
+
+        window.undoScratchpad = function() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            if (!canvas || !scratchCtx || scratchHistory.length === 0) return;
+            if (scratchRedoHistory.length >= 20) scratchRedoHistory.shift();
+            scratchRedoHistory.push(scratchCtx.getImageData(0, 0, canvas.width, canvas.height));
+            const prev = scratchHistory.pop();
+            scratchCtx.putImageData(prev, 0, 0);
+        };
+
+        window.redoScratchpad = function() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            if (!canvas || !scratchCtx || scratchRedoHistory.length === 0) return;
+            if (scratchHistory.length >= 20) scratchHistory.shift();
+            scratchHistory.push(scratchCtx.getImageData(0, 0, canvas.width, canvas.height));
+            const next = scratchRedoHistory.pop();
+            scratchCtx.putImageData(next, 0, 0);
+        };
+
+        window.clearScratchpad = function() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            if (!canvas || !scratchCtx) return;
+            saveScratchHistory();
+            scratchRedoHistory = [];
+            scratchCtx.clearRect(0, 0, canvas.width, canvas.height);
+        };
+
+        // 初始化当前题型展示
+        if (isRedoMode) {
+            jumpToQuestion(currentQuestionIndex);
+        }
+
+        function clearCurrentAnswerSelections() {
+            document.querySelectorAll('.option-item.selected, .multi-option-item.selected, .indefinite-option-item.selected, .judgment-item.selected').forEach(el => {
+                el.classList.remove('selected');
+            });
+            document.querySelectorAll('.answer-input, .essay-textarea, .material-answer-input').forEach(el => {
+                el.value = '';
+            });
+            document.querySelectorAll('.answer-input-counter, .essay-counter, .material-answer-counter').forEach(counter => {
+                counter.textContent = '0/1000';
+            });
+        }
+
+        window.openRedoDeleteModal = function() {
+            const modal = document.getElementById('redo-delete-modal');
+            if (!modal) return;
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('active'), 10);
+        };
+
+        window.closeRedoDeleteModal = function() {
+            const modal = document.getElementById('redo-delete-modal');
+            if (!modal) return;
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 250);
+        };
+
+        window.confirmRedoDelete = function() {
+            closeRedoDeleteModal();
+            if (totalQuestions <= 1) {
+                showNotebookToast('已移除最后一道错题，即将返回');
+                setTimeout(() => {
+                    window.location.href = redoFrom === 'shoucangben' ? 'shoucangben.html' : 'cuotiben.html';
+                }, 700);
+                return;
+            }
+            if (Array.isArray(window.userAnswers) && currentQuestionIndex < window.userAnswers.length) {
+                window.userAnswers.splice(currentQuestionIndex, 1);
+            }
+            totalQuestions--;
+            if (currentQuestionIndex > totalQuestions) {
+                currentQuestionIndex = totalQuestions;
+            }
+            clearCurrentAnswerSelections();
+            jumpToQuestion(currentQuestionIndex);
+            showNotebookToast('已从列表中移除');
+        };
+
+        window.openRedoResetModal = function() {
+            const modal = document.getElementById('redo-reset-modal');
+            if (!modal) return;
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('active'), 10);
+        };
+
+        window.closeRedoResetModal = function() {
+            const modal = document.getElementById('redo-reset-modal');
+            if (!modal) return;
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 250);
+        };
+
+        window.confirmRedoReset = function() {
+            closeRedoResetModal();
+            clearCurrentAnswerSelections();
+            window.userAnswers = Array(totalQuestions + 1).fill(false);
+            seconds = 0;
+            minutes = 0;
+            hours = 0;
+            if (timerValue) {
+                timerValue.textContent = '00:00:00';
+            }
+            jumpToQuestion(1);
+            showNotebookToast('作答记录已重置，已返回第 1 题');
         };
 
         // 禁止双击缩放
@@ -1779,5 +3090,146 @@
             </div>
         </div>
     </div>
+
+    <!-- 笔记本弹窗 -->
+    <div id="notebook-modal" class="modal" onclick="closeNotebookModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="notebook-header">
+                <div class="notebook-title-wrap">
+                    <div class="notebook-icon-badge"><i class="fas fa-book"></i></div>
+                    <span class="notebook-title">笔记</span>
+                </div>
+                <button class="notebook-close-btn" onclick="closeNotebookModal()" title="关闭">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="notebook-body">
+                <div class="notebook-textarea-wrap">
+                    <textarea id="notebook-textarea" class="notebook-textarea" maxlength="100" placeholder="请输入本题学习笔记"></textarea>
+                    <div id="notebook-char-counter" class="notebook-char-counter">0/100</div>
+                </div>
+            </div>
+
+            <div class="notebook-footer">
+                <button class="notebook-save-btn" onclick="saveCurrentNote()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 更多设置与功能弹窗 -->
+    <div id="more-menu-modal" class="modal" onclick="closeMoreMenuModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="notebook-header">
+                <div class="notebook-title-wrap">
+                    <div class="notebook-icon-badge" style="background-color: #e6f7ff; color: #1890ff;"><i class="fas fa-sliders-h"></i></div>
+                    <span class="notebook-title">更多设置</span>
+                </div>
+                <button class="notebook-close-btn" onclick="closeMoreMenuModal()" title="关闭">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="more-menu-section">
+                <div class="more-section-title">模式设置</div>
+                <div class="mode-switch-grid">
+                    <div class="display-mode-card active" data-mode="day" onclick="setDisplayMode('day')">
+                        <div class="mode-swatch"><i class="fas fa-sun"></i></div>
+                        <span>默认模式</span>
+                    </div>
+                    <div class="display-mode-card" data-mode="eye" onclick="setDisplayMode('eye')">
+                        <div class="mode-swatch"><i class="fas fa-leaf"></i></div>
+                        <span>护眼模式</span>
+                    </div>
+                    <div class="display-mode-card" data-mode="night" onclick="setDisplayMode('night')">
+                        <div class="mode-swatch"><i class="fas fa-moon"></i></div>
+                        <span>夜间模式</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="more-menu-section">
+                <div class="more-section-title">常用操作</div>
+                <div class="more-actions-grid">
+                    <div class="more-action-item" onclick="handleMoreAction('分享')">
+                        <i class="fas fa-share-alt"></i>
+                        <span>分享</span>
+                    </div>
+                    <div class="more-action-item" onclick="handleMoreAction('纠错')">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>纠错</span>
+                    </div>
+                    <div class="more-action-item" id="more-notebook-action" onclick="handleMoreAction('笔记')">
+                        <i class="fas fa-book"></i>
+                        <span>笔记</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 草稿纸浮层 -->
+    <div id="scratchpad-overlay" class="scratchpad-overlay">
+        <div class="scratchpad-toolbar">
+            <div class="scratchpad-tools-left">
+                <button class="scratchpad-tool-btn active" id="scratch-pen-btn" onclick="selectScratchTool('pen')">
+                    <i class="fas fa-pen"></i>
+                    <span>画笔</span>
+                </button>
+                <button class="scratchpad-tool-btn" id="scratch-eraser-btn" onclick="selectScratchTool('eraser')">
+                    <i class="fas fa-eraser"></i>
+                    <span>橡皮</span>
+                </button>
+                <button class="scratchpad-tool-btn" onclick="undoScratchpad()">
+                    <i class="fas fa-undo"></i>
+                    <span>撤销</span>
+                </button>
+                <button class="scratchpad-tool-btn" onclick="redoScratchpad()">
+                    <i class="fas fa-redo"></i>
+                    <span>恢复</span>
+                </button>
+                <button class="scratchpad-tool-btn" onclick="clearScratchpad()">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>清空</span>
+                </button>
+            </div>
+            <button class="scratchpad-close-btn" onclick="closeScratchpad()" title="关闭" aria-label="关闭"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="scratchpad-canvas-wrap" id="scratchpad-canvas-wrap">
+            <canvas id="scratchpad-canvas"></canvas>
+        </div>
+    </div>
+
+    <!-- 重做移除确认弹窗 -->
+    <div id="redo-delete-modal" class="modal" style="align-items: center;" onclick="closeRedoDeleteModal()">
+        <div class="redo-confirm-box" onclick="event.stopPropagation()">
+            <div class="redo-confirm-icon" style="background: #fff1f0; color: #ff4d4f;">
+                <i class="fas fa-trash"></i>
+            </div>
+            <div class="redo-confirm-title">移除错题</div>
+            <div class="redo-confirm-desc">确定要将本题从当前错题列表中移除吗？</div>
+            <div class="redo-confirm-actions">
+                <button type="button" class="redo-confirm-btn" onclick="closeRedoDeleteModal()">取消</button>
+                <button type="button" class="redo-confirm-btn danger" onclick="confirmRedoDelete()">确认移除</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 重做重置确认弹窗 -->
+    <div id="redo-reset-modal" class="modal" style="align-items: center;" onclick="closeRedoResetModal()">
+        <div class="redo-confirm-box" onclick="event.stopPropagation()">
+            <div class="redo-confirm-icon" style="background: #fff7e6; color: #fa8c16;">
+                <i class="fas fa-undo-alt"></i>
+            </div>
+            <div class="redo-confirm-title">重置作答记录</div>
+            <div class="redo-confirm-desc">确定要重置本次答题吗？重置后将清空所有答案并回到第 1 题。</div>
+            <div class="redo-confirm-actions">
+                <button type="button" class="redo-confirm-btn" onclick="closeRedoResetModal()">取消</button>
+                <button type="button" class="redo-confirm-btn danger" onclick="confirmRedoReset()">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notebook-toast" class="notebook-toast"></div>
 </body>
 </html>

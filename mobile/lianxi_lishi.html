@@ -89,8 +89,8 @@
         }
 
         .nav-tab {
-            padding: 0 16px;
-            font-size: 16px;
+            padding: 0 10px;
+            font-size: 15px;
             font-weight: 500;
             color: #666;
             cursor: pointer;
@@ -98,6 +98,7 @@
             height: 56px;
             display: flex;
             align-items: center;
+            flex-shrink: 0;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -113,8 +114,8 @@
             content: '';
             position: absolute;
             bottom: 0;
-            left: 16px;
-            right: 16px;
+            left: 10px;
+            right: 10px;
             height: 2px;
             background-color: #ff4d4f;
         }
@@ -538,6 +539,7 @@
         <div class="nav-tabs">
             <div class="nav-tab">错题本</div>
             <div class="nav-tab">收藏本</div>
+            <div class="nav-tab">笔记本</div>
             <div class="nav-tab active">练习历史</div>
         </div>
     </header>
@@ -728,6 +730,8 @@
                     window.location.href = 'cuotiben.html';
                 } else if (targetText === '收藏本') {
                     window.location.href = 'shoucangben.html';
+                } else if (targetText === '笔记本') {
+                    window.location.href = 'bijiben.html';
                 } else if (targetText === '练习历史') {
                     // 当前页
                 }
