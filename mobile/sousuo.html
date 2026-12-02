@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>题库搜索</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333;
+            background-color: #fff;
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body.has-results {
+            background-color: #f6f7f9;
+        }
+
+        /* 顶部搜索栏 */
+        .search-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: #fff;
+            padding: 12px 14px 4px;
+            transition: background-color 0.15s;
+        }
+
+        body.has-results .search-header {
+            background-color: #f6f7f9;
+        }
+
+        .search-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn {
+            width: 30px;
+            height: 36px;
+            border: none;
+            background: transparent;
+            font-size: 18px;
+            color: #222;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 0;
+            height: 40px;
+            border: 1px solid #f5222d;
+            border-radius: 8px;
+            padding: 3px 3px 3px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #fff;
+            transition: border-color 0.15s;
+        }
+
+        body.has-results .search-box {
+            border-color: transparent;
+        }
+
+        .search-box-icon {
+            color: #b5b5b5;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            color: #222;
+            background: transparent;
+        }
+
+        .search-box input::placeholder {
+            color: #b5b5b5;
+        }
+
+        .search-clear-btn {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: none;
+            background-color: #e2e4e8;
+            color: #fff;
+            font-size: 11px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .search-clear-btn.visible {
+            display: inline-flex;
+        }
+
+        .search-submit-btn {
+            height: 32px;
+            padding: 0 16px;
+            border: none;
+            border-radius: 6px;
+            background-color: #f0202b;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            flex-shrink: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .search-submit-btn:active {
+            opacity: 0.88;
+        }
+
+        .search-scope-tip {
+            text-align: center;
+            font-size: 13px;
+            color: #666;
+            padding: 12px 16px 6px;
+        }
+
+        /* 选项卡 */
+        .result-tabs {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            padding: 4px 20px 0;
+            background-color: #f6f7f9;
+        }
+
+        .result-tab {
+            position: relative;
+            font-size: 15px;
+            color: #555;
+            font-weight: 500;
+            padding: 8px 0 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .result-tab.active {
+            color: #f5222d;
+            font-weight: 600;
+        }
+
+        .result-tab.active::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 4px;
+            width: 14px;
+            height: 3px;
+            background-color: #f5222d;
+            border-radius: 2px;
+        }
+
+        /* 白色圆角结果列表卡片 */
+        .results-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .result-list-card {
+            flex: 1;
+            background-color: #fff;
+            border-radius: 16px 16px 0 0;
+            padding: 4px 18px 24px;
+        }
+
+        .question-row {
+            padding: 16px 0;
+            border-bottom: 1px solid #f2f3f5;
+            font-size: 14px;
+            color: #1f2937;
+            line-height: 1.6;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .question-text {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            word-break: break-word;
+        }
+
+        .question-row:last-child {
+            border-bottom: none;
+        }
+
+        .question-row:active {
+            background-color: #fafafa;
+        }
+
+        .paper-row {
+            padding: 16px 0;
+            border-bottom: 1px solid #f2f3f5;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .paper-row:last-child {
+            border-bottom: none;
+        }
+
+        .paper-row:active {
+            background-color: #fafafa;
+        }
+
+        .paper-title {
+            font-size: 15px;
+            color: #1f2937;
+            line-height: 1.5;
+            margin-bottom: 6px;
+        }
+
+        .paper-sub {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 64px 20px;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .empty-state i {
+            display: block;
+            font-size: 36px;
+            color: #d9d9d9;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header class="search-header">
+        <div class="search-bar-row">
+            <button type="button" class="back-btn" onclick="goBack()" aria-label="返回">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="search-box">
+                <i class="fas fa-search search-box-icon"></i>
+                <input type="text" id="sousuo-input" placeholder="搜索试题、试卷" autofocus autocomplete="off">
+                <button type="button" class="search-clear-btn" id="clear-search-btn" aria-label="清空">
+                    <i class="fas fa-times"></i>
+                </button>
+                <button type="button" class="search-submit-btn" id="sousuo-submit-btn">搜索</button>
+            </div>
+        </div>
+        <div class="search-scope-tip">(仅搜索所选目标下的数据)</div>
+    </header>
+
+    <section class="results-section" id="results-panel" style="display: none;">
+        <div class="result-tabs">
+            <button type="button" class="result-tab active" data-kind="question">试题</button>
+            <button type="button" class="result-tab" data-kind="paper">试卷</button>
+        </div>
+        <div class="result-list-card" id="result-list"></div>
+    </section>
+
+    <script>
+        const QUESTION_DATA = [
+            { id: 'q1', text: '清代四川籍学者彭端淑在《为学一首示子侄》中写道：“天下事有难易乎？为之，则难者亦易矣；不为，则易者亦难矣。”这段话阐述了立志与勤学对成才的重要意义，体现了百年传承的治学精神。' },
+            { id: 'q2', text: '为营造爱读书、读好书、善读书的校园文化氛围，××大学定于2026年11月举办“书香润心·经典同行”读书节，现面向全校师生征集活动方案与优秀书评。' },
+            { id: 'q3', text: '（二）阅读下面的文字，回答问题。（18分） 老茶馆 云舒 ①川南小镇的东头有一座老茶馆，青瓦木柱，四壁透风，至今已历经百余年风雨沧桑……' },
+            { id: 'q4', text: '（一）阅读下面的文字，回答问题。（12分） 汉字：中华文明的精神标识 ①在世界几种古老文字中，两河流域的楔形文字和古埃及的象形文字均在历史长河中逐渐消亡，唯有汉字延续数千年至今……' },
+            { id: 'q5', text: '旅夜书怀 [唐]杜甫 细草微风岸，危樯独夜舟。星垂平野阔，月涌大江流。名岂文章著，官应老病休。飘飘何所似，天地一沙鸥。' },
+            { id: 'q6', text: '阅读《儒林外史》中的文字，完成下列题目。（共8分） 范进不看便罢，看了一遍，又念一遍，自己把两手拍了一下，笑了一声，道：“噫！好了！我中了！”多年苦读终成一场荒诞悲喜……' },
+            { id: 'q7', text: '《祭十二郎文》是韩愈撰写的一篇祭文，被称为“祭文中千年绝调”。（ ）' },
+            { id: 'q8', text: '陆游《关山月》：____，将军不战空临边。' },
+            { id: 'q9', text: '阅读下面的文字，回答问题。（16分） 吴召儿 孙犁 我们的机关搬到三将台，是个秋天，枣儿正红，芦苇正吐花。我组织民校妇女识字班，有一天，我翻着点名册，随便叫了一个名字：“...' },
+            { id: 'q10', text: '王蒙的《组织部来了个年轻人》描写了工厂改革中的矛盾冲突，是改革文学的代表作。（ ）' },
+            { id: 'q11', text: '《郑伯克段于鄢》选自《左传》，文中“多行不义必自毙”一句的说话对象是（ ）' },
+            { id: 'q12', text: '利用定积分计算由曲线 y = x² 与直线 y = 2x 所围成的平面图形面积为（ ）' }
+        ];
+
+        const PAPER_DATA = [
+            { id: 'p1', title: '2026年河南专升本入学测试-大学语文', source: '大联考' },
+            { id: 'p2', title: '2026年河南专升本第一次全真模拟联考-大学语文', source: '大联考' },
+            { id: 'p3', title: '2026年河南专升本第二次全真模拟联考-大学语文', source: '大联考' },
+            { id: 'p4', title: '2027年河南专升本入学测试-大学语文', source: '大联考' },
+            { id: 'p5', title: '2027年河南专升本期中联考-大学语文', source: '大联考' },
+            { id: 'p6', title: '2024年河南省普通专升本考试《大学语文》历年真题卷', source: '历年真题' },
+            { id: 'p7', title: '2025年专升本《大学语文》考前冲刺估分试卷', source: '估分试卷' },
+            { id: 'p8', title: '2025年专升本《高等数学》全真模拟统考试卷（一）', source: '统考试卷' }
+        ];
+
+        const inputEl = document.getElementById('sousuo-input');
+        const clearBtn = document.getElementById('clear-search-btn');
+        const submitBtn = document.getElementById('sousuo-submit-btn');
+        const resultsPanel = document.getElementById('results-panel');
+        const resultListEl = document.getElementById('result-list');
+        const resultTabs = document.querySelectorAll('.result-tab');
+
+        let currentQuery = '';
+        let currentKind = 'question';
+
+        function goBack() {
+            if (window.history.length > 1 && document.referrer) {
+                window.history.back();
+            } else {
+                window.location.href = 'tiku.html';
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function updateClearBtn() {
+            if (inputEl.value.trim().length > 0) {
+                clearBtn.classList.add('visible');
+            } else {
+                clearBtn.classList.remove('visible');
+            }
+        }
+
+        function renderResults() {
+            const kw = currentQuery.trim().toLowerCase();
+            if (!kw) {
+                document.body.classList.remove('has-results');
+                resultsPanel.style.display = 'none';
+                return;
+            }
+
+            document.body.classList.add('has-results');
+            resultsPanel.style.display = 'flex';
+
+            if (currentKind === 'question') {
+                const matched = QUESTION_DATA.filter(item => item.text.toLowerCase().includes(kw));
+                if (matched.length === 0) {
+                    resultListEl.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-search"></i>
+                            暂无与“${escapeHtml(currentQuery)}”相关的试题
+                        </div>
+                    `;
+                    return;
+                }
+                resultListEl.innerHTML = matched.map(item => `
+                    <div class="question-row" onclick="location.href='dati_yemian.html'"><div class="question-text">${escapeHtml(item.text)}</div></div>
+                `).join('');
+            } else {
+                const matched = PAPER_DATA.filter(item =>
+                    item.title.toLowerCase().includes(kw) || item.source.toLowerCase().includes(kw)
+                );
+                if (matched.length === 0) {
+                    resultListEl.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-file-alt"></i>
+                            暂无与“${escapeHtml(currentQuery)}”相关的试卷
+                        </div>
+                    `;
+                    return;
+                }
+                resultListEl.innerHTML = matched.map(item => `
+                    <div class="paper-row" onclick="location.href='shijuan_xiangqing.html'">
+                        <div class="paper-title">${escapeHtml(item.title)}</div>
+                        <div class="paper-sub">${escapeHtml(item.source)}</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function runSearch(value) {
+            currentQuery = (value !== undefined ? value : inputEl.value).trim();
+            updateClearBtn();
+            renderResults();
+        }
+
+        inputEl.addEventListener('input', () => {
+            runSearch(inputEl.value);
+        });
+
+        inputEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                runSearch(inputEl.value);
+            }
+        });
+
+        submitBtn.addEventListener('click', () => {
+            runSearch(inputEl.value);
+        });
+
+        clearBtn.addEventListener('click', () => {
+            inputEl.value = '';
+            currentQuery = '';
+            updateClearBtn();
+            document.body.classList.remove('has-results');
+            resultsPanel.style.display = 'none';
+            inputEl.focus();
+        });
+
+        resultTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                resultTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                currentKind = tab.getAttribute('data-kind') || 'question';
+                renderResults();
+            });
+        });
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const initQ = urlParams.get('q');
+        if (initQ && initQ.trim()) {
+            inputEl.value = initQ.trim();
+            runSearch(initQ.trim());
+        }
+    </script>
+</body>
+</html>

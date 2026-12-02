@@ -1084,6 +1084,616 @@
                 margin-right: 4px;
             }
         }
+
+        /* 笔记弹窗样式 */
+        .notebook-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            background-color: #fff;
+        }
+
+        .notebook-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .notebook-icon-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background-color: #f9f0ff;
+            color: #722ed1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .notebook-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .notebook-close-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: #f5f5f5;
+            border-radius: 50%;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .notebook-close-btn:active {
+            background: #e5e7eb;
+        }
+
+        .notebook-body {
+            padding: 16px 20px;
+            flex: 1;
+        }
+
+        .notebook-textarea-wrap {
+            position: relative;
+        }
+
+        .notebook-textarea {
+            width: 100%;
+            min-height: 140px;
+            padding: 12px 14px 32px 14px;
+            border: 1px solid #d9d9d9;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fafafa;
+            resize: none;
+            font-family: inherit;
+            transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+        }
+
+        .notebook-textarea:focus {
+            outline: none;
+            border-color: #722ed1;
+            background-color: #fff;
+            box-shadow: 0 0 0 2px rgba(114, 46, 209, 0.12);
+        }
+
+        .notebook-char-counter {
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            font-size: 12px;
+            color: #9ca3af;
+            pointer-events: none;
+        }
+
+        .notebook-char-counter.near-limit {
+            color: #fa8c16;
+            font-weight: 500;
+        }
+
+        .notebook-char-counter.at-limit {
+            color: #ff4d4f;
+            font-weight: 600;
+        }
+
+        .notebook-footer {
+            padding: 12px 20px 16px 20px;
+            border-top: 1px solid #f0f0f0;
+            background-color: #fff;
+        }
+
+        .notebook-save-btn {
+            width: 100%;
+            padding: 11px 0;
+            border: none;
+            background-color: #722ed1;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .notebook-save-btn:active {
+            background-color: #531dab;
+        }
+
+        .notebook-toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.78);
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            z-index: 3000;
+            display: none;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        /* 更多设置弹窗样式 */
+        .more-menu-section {
+            padding: 16px 20px;
+        }
+
+        .more-menu-section + .more-menu-section {
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .more-section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+
+        .mode-switch-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .display-mode-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 8px;
+            border-radius: 12px;
+            border: 1.5px solid #e5e7eb;
+            background-color: #f9fafb;
+            color: #374151;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .display-mode-card .mode-swatch {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .display-mode-card[data-mode="day"] .mode-swatch {
+            background-color: #ffffff;
+            color: #f59e0b;
+        }
+
+        .display-mode-card[data-mode="eye"] .mode-swatch {
+            background-color: #e6f3df;
+            color: #389e0d;
+        }
+
+        .display-mode-card[data-mode="night"] .mode-swatch {
+            background-color: #1f2430;
+            color: #93c5fd;
+        }
+
+        .display-mode-card.active {
+            border-color: #1890ff;
+            background-color: #e6f7ff;
+            color: #1890ff;
+            font-weight: 600;
+        }
+
+        .more-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .more-action-item {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 8px;
+            border-radius: 12px;
+            border: 1px solid #f0f0f0;
+            background-color: #fafafa;
+            color: #333;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.15s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .more-action-item:active {
+            transform: scale(0.97);
+            background-color: #f0f0f0;
+        }
+
+        .more-action-item i {
+            font-size: 18px;
+            color: #555;
+        }
+
+        .more-action-item.has-note {
+            border-color: #d3adf7;
+            background-color: #f9f0ff;
+            color: #722ed1;
+        }
+
+        .more-action-item.has-note i {
+            color: #722ed1;
+        }
+
+        .more-action-item.has-note::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #722ed1;
+        }
+
+        /* 答题卡弹窗样式 */
+        #answer-card-grid-container .answer-item {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        #answer-card-grid-container .answer-item.active {
+            border: 2.5px solid #1f2937 !important;
+            box-shadow: 0 0 0 2px rgba(31, 41, 55, 0.15);
+        }
+
+        /* 草稿浮层样式 */
+        .scratchpad-overlay {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            height: 100vh;
+            z-index: 2500;
+            display: none;
+            flex-direction: column;
+            background: rgba(128, 128, 128, 0.16);
+        }
+
+        .scratchpad-overlay.active {
+            display: flex;
+        }
+
+        .scratchpad-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 56px;
+            padding: 0 12px;
+            background-color: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            z-index: 2;
+        }
+
+        .scratchpad-tools-left {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .scratchpad-color-btn {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform 0.15s;
+            flex-shrink: 0;
+        }
+
+        .scratchpad-color-btn.active {
+            border-color: #1890ff;
+            transform: scale(1.15);
+            box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+        }
+
+        .scratchpad-tool-btn {
+            padding: 4px 6px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            background: #fff;
+            color: #4b5563;
+            font-size: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            white-space: nowrap;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .scratchpad-tool-btn.active {
+            border-color: #1890ff;
+            background-color: #e6f7ff;
+            color: #1890ff;
+            font-weight: 500;
+        }
+
+        .scratchpad-close-btn {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.06);
+            color: #4b5563;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color 0.2s, color 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .scratchpad-close-btn:hover {
+            background-color: rgba(0, 0, 0, 0.12);
+            color: #1f2937;
+        }
+
+        .scratchpad-canvas-wrap {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        #scratchpad-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            touch-action: none;
+        }
+
+        /* 护眼模式 */
+        body.theme-eye {
+            background-color: #dcebd5;
+            color: #2b3a29;
+        }
+
+        body.theme-eye .header,
+        body.theme-eye .footer,
+        body.theme-eye .modal-content,
+        body.theme-eye .modal-header,
+        body.theme-eye .notebook-header,
+        body.theme-eye .notebook-footer {
+            background-color: #e4f0dd;
+            color: #2b3a29;
+            border-color: #cfe0c5;
+        }
+
+        body.theme-eye .main-container,
+        body.theme-eye .error-detail {
+            background-color: #edf5e8;
+        }
+
+        body.theme-eye .question-type {
+            border-top-color: #cfe0c5;
+            color: #2b3a29;
+        }
+
+        body.theme-eye .chapter-name,
+        body.theme-eye .question-header,
+        body.theme-eye .question-content,
+        body.theme-eye .back-btn,
+        body.theme-eye .option-content,
+        body.theme-eye .analysis-content,
+        body.theme-eye .notebook-title,
+        body.theme-eye .modal-title {
+            color: #2b3a29;
+        }
+
+        body.theme-eye .progress-text,
+        body.theme-eye .header-btn,
+        body.theme-eye .more-section-title,
+        body.theme-eye .answer-detail,
+        body.theme-eye .stat-label {
+            color: #556b52;
+        }
+
+        body.theme-eye .option,
+        body.theme-eye .answer-analysis,
+        body.theme-eye .stats-container,
+        body.theme-eye .video-analysis,
+        body.theme-eye .more-action-item,
+        body.theme-eye .display-mode-card {
+            background-color: #e2eedb;
+            border-color: #cfe0c5;
+            color: #2b3a29;
+        }
+
+        body.theme-eye .option.correct {
+            background-color: #dcf2d3;
+        }
+
+        body.theme-eye .option.wrong {
+            background-color: #f6e1df;
+        }
+
+        body.theme-eye .notebook-textarea,
+        body.theme-eye .prev-btn,
+        body.theme-eye .next-btn {
+            background-color: #f4faef;
+            border-color: #c3d9b8;
+            color: #2b3a29;
+        }
+
+        body.theme-eye .display-mode-card.active {
+            background-color: #d7ebd0;
+            border-color: #389e0d;
+            color: #237804;
+        }
+
+        /* 夜间模式 */
+        body.theme-night {
+            background-color: #11141a;
+            color: #e5e7eb;
+        }
+
+        body.theme-night .header,
+        body.theme-night .footer,
+        body.theme-night .modal-content,
+        body.theme-night .modal-header,
+        body.theme-night .notebook-header,
+        body.theme-night .notebook-footer {
+            background-color: #1d222b;
+            color: #e5e7eb;
+            border-color: #2d3442;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+        }
+
+        body.theme-night .main-container,
+        body.theme-night .error-detail {
+            background-color: #161a22;
+        }
+
+        body.theme-night .question-type {
+            border-top-color: #2d3442;
+            color: #f3f4f6;
+        }
+
+        body.theme-night .chapter-name,
+        body.theme-night .question-header,
+        body.theme-night .question-content,
+        body.theme-night .back-btn,
+        body.theme-night .option-content,
+        body.theme-night .analysis-content,
+        body.theme-night .notebook-title,
+        body.theme-night .modal-title {
+            color: #e5e7eb;
+        }
+
+        body.theme-night .progress-text,
+        body.theme-night .header-btn,
+        body.theme-night .more-section-title,
+        body.theme-night .answer-detail,
+        body.theme-night .stat-label {
+            color: #9ca3af;
+        }
+
+        body.theme-night .option,
+        body.theme-night .answer-analysis,
+        body.theme-night .stats-container,
+        body.theme-night .video-analysis,
+        body.theme-night .more-action-item,
+        body.theme-night .display-mode-card {
+            background-color: #232936;
+            border-color: #323a4a;
+            color: #e5e7eb;
+        }
+
+        body.theme-night .option.correct {
+            background-color: rgba(82, 196, 26, 0.16);
+        }
+
+        body.theme-night .option.wrong {
+            background-color: rgba(255, 77, 79, 0.16);
+        }
+
+        body.theme-night .option-label,
+        body.theme-night .notebook-close-btn {
+            background-color: #323a4a;
+            color: #d1d5db;
+        }
+
+        body.theme-night .more-action-item i {
+            color: #cbd5e1;
+        }
+
+        body.theme-night .more-action-item.has-note {
+            background-color: rgba(114, 46, 209, 0.18);
+            border-color: rgba(179, 127, 235, 0.45);
+            color: #d3adf7;
+        }
+
+        body.theme-night .more-action-item.has-note i {
+            color: #b37feb;
+        }
+
+        body.theme-night .more-action-item.has-note::after {
+            background-color: #b37feb;
+        }
+
+        body.theme-night .notebook-textarea,
+        body.theme-night .prev-btn,
+        body.theme-night .next-btn {
+            background-color: #232936;
+            border-color: #374151;
+            color: #e5e7eb;
+        }
+
+        body.theme-night .more-menu-section + .more-menu-section {
+            border-top-color: #2d3442;
+        }
+
+        body.theme-night .display-mode-card.active {
+            background-color: rgba(24, 144, 255, 0.2);
+            border-color: #3b82f6;
+            color: #60a5fa;
+        }
+
+        body.theme-night .scratchpad-overlay {
+            background: rgba(55, 65, 81, 0.24);
+        }
+
+        body.theme-night .scratchpad-toolbar {
+            background-color: rgba(29, 34, 43, 0.96);
+            border-bottom: 1px solid #2d3442;
+        }
+
+        body.theme-night .scratchpad-tool-btn {
+            background-color: #232936;
+            border-color: #374151;
+            color: #e5e7eb;
+        }
+
+        body.theme-night .scratchpad-tool-btn.active {
+            border-color: #3b82f6;
+            background-color: rgba(24, 144, 255, 0.2);
+            color: #60a5fa;
+        }
+
+        body.theme-night .scratchpad-close-btn {
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #e5e7eb;
+        }
     </style>
 </head>
 <body>
@@ -1095,10 +1705,10 @@
         <div class="header-right">
             <button class="header-btn" title="移除"><i class="fas fa-trash"></i></button>
             <button class="header-btn" title="重做"><i class="fas fa-redo"></i></button>
-            <button class="header-btn" title="分享"><i class="fas fa-share-alt"></i></button>
-            <button class="header-btn" title="纠错"><i class="fas fa-exclamation-circle"></i></button>
+            <button class="header-btn" title="草稿" id="scratchpad-header-btn"><i class="fas fa-pencil-alt"></i></button>
             <button class="header-btn collect-btn collected" id="collectBtn" title="已收藏"><i class="fas fa-star" style="color: #faad14;"></i></button>
             <button class="header-btn" title="答题卡"><i class="fas fa-list"></i></button>
+            <button class="header-btn" title="更多" id="more-header-btn"><i class="fas fa-ellipsis-h"></i></button>
         </div>
     </header>
 
@@ -1448,11 +2058,12 @@
             const fromParam = urlParams.get('from') || urlParams.get('source');
             const referrer = document.referrer || '';
             const isShoucang = fromParam === 'shoucangben' || fromParam === '收藏本' || referrer.includes('shoucangben');
+            const isBijiben = fromParam === 'bijiben' || fromParam === '笔记本' || referrer.includes('bijiben');
 
             if (window.history.length > 1) {
                 window.history.back();
             } else {
-                window.location.href = isShoucang ? 'shoucangben.html' : 'cuotiben.html';
+                window.location.href = isBijiben ? 'bijiben.html' : (isShoucang ? 'shoucangben.html' : 'cuotiben.html');
             }
         });
 
@@ -1531,26 +2142,52 @@
             }
         }
 
-        // 顶部按钮功能
-        headerBtns.forEach((btn, index) => {
+        // 当前题目索引与总题数
+        let currentQuestionIndex = 0;
+        let totalQuestionsCount = 15;
+
+        function updateQuestionViewMeta() {
+            const progressElem = document.querySelector('.progress-text');
+            if (progressElem) {
+                progressElem.textContent = `${currentQuestionIndex + 1}/${totalQuestionsCount}`;
+            }
+            const qNumElem = document.querySelector('.question-number');
+            if (qNumElem) {
+                qNumElem.textContent = `${currentQuestionIndex + 1}、`;
+            }
+            if (typeof updateNotebookButtonState === 'function') {
+                updateNotebookButtonState();
+            }
+        }
+
+        // 顶部按钮功能（最多6个：移除、重做、草稿、收藏、答题卡、更多）
+        headerBtns.forEach((btn) => {
             btn.addEventListener('click', () => {
-                if (btn.id === 'collectBtn' || index === 4) {
+                if (btn.id === 'collectBtn') {
                     toggleCollect();
                     return;
                 }
-                const actions = ['移除', '重做', '分享', '纠错', '收藏', '答题卡'];
-                const action = actions[index];
+                const action = btn.getAttribute('title');
                 console.log(action);
                 if (action === '移除') {
-                    alert('移除');
+                    showToast('已从列表中移除');
                 } else if (action === '重做') {
-                    alert('重做');
-                } else if (action === '分享') {
-                    alert('分享');
-                } else if (action === '纠错') {
-                    alert('纠错');
+                    const params = new URLSearchParams(window.location.search);
+                    const fromParam = params.get('from') || params.get('source') || '';
+                    const isShoucangSource = fromParam === 'shoucangben' || fromParam === '收藏本' || (document.referrer || '').includes('shoucangben');
+                    const isBijibenSource = fromParam === 'bijiben' || fromParam === '笔记本' || (document.referrer || '').includes('bijiben');
+                    const nextParams = new URLSearchParams();
+                    nextParams.set('mode', 'redo');
+                    nextParams.set('from', isBijibenSource ? 'bijiben' : (isShoucangSource ? 'shoucangben' : 'cuotiben'));
+                    if (params.get('type')) nextParams.set('type', params.get('type'));
+                    nextParams.set('q', String(currentQuestionIndex + 1));
+                    window.location.href = 'dati_yemian.html?' + nextParams.toString();
+                } else if (action === '草稿') {
+                    openScratchpad();
                 } else if (action === '答题卡') {
-                    alert('答题卡');
+                    showAnswerCard();
+                } else if (action === '更多') {
+                    openMoreMenuModal();
                 }
             });
 
@@ -1564,7 +2201,11 @@
         // 上一题按钮功能
         prevBtn.addEventListener('click', () => {
             console.log('上一题');
-            alert('上一题');
+            currentQuestionIndex--;
+            if (currentQuestionIndex < 0) {
+                currentQuestionIndex = totalQuestionsCount - 1;
+            }
+            updateQuestionViewMeta();
         });
 
         // 触摸事件（移动端优化）
@@ -1576,7 +2217,11 @@
         // 下一题按钮功能
         nextBtn.addEventListener('click', () => {
             console.log('下一题');
-            alert('下一题');
+            currentQuestionIndex++;
+            if (currentQuestionIndex >= totalQuestionsCount) {
+                currentQuestionIndex = 0;
+            }
+            updateQuestionViewMeta();
         });
 
         // 触摸事件（移动端优化）
@@ -1744,7 +2389,7 @@
         if (videoAnalysis) {
             videoAnalysis.addEventListener('click', () => {
                 console.log('视频解析');
-                alert('视频解析');
+                showToast('视频解析加载中...');
             });
 
             // 触摸事件（移动端优化）
@@ -1761,10 +2406,12 @@
             const fromParam = urlParams.get('from') || urlParams.get('source');
             const referrer = document.referrer || '';
             
-            // 判断来源：从收藏本进入还是错题本进入
+            // 判断来源：从收藏本进入还是错题本或笔记本进入
             let sourceName = '错题本';
             if (fromParam === 'shoucangben' || fromParam === '收藏本' || referrer.includes('shoucangben')) {
                 sourceName = '收藏本';
+            } else if (fromParam === 'bijiben' || fromParam === '笔记本' || referrer.includes('bijiben')) {
+                sourceName = '笔记本';
             } else if (fromParam === 'cuotiben' || fromParam === '错题本' || referrer.includes('cuotiben')) {
                 sourceName = '错题本';
             }
@@ -1788,9 +2435,10 @@
                         questionTypeElem.textContent = typeParam;
                     }
                 } else if (typeParam === '未关联知识点') {
+                    totalQuestionsCount = sourceName === '收藏本' ? 5 : 8;
                     const progressElem = document.querySelector('.progress-text');
                     if (progressElem) {
-                        progressElem.textContent = sourceName === '收藏本' ? '1/5' : '1/8';
+                        progressElem.textContent = `1/${totalQuestionsCount}`;
                     }
                     const questionTypeElem = document.querySelector('.question-type');
                     if (questionTypeElem) {
@@ -1804,7 +2452,411 @@
                     });
                 }
             }
+            updateNotebookButtonState();
         });
+
+        // 答题卡交互逻辑
+        window.showAnswerCard = function() {
+            const modal = document.getElementById('answer-card-modal');
+            const gridContainer = document.getElementById('answer-card-grid-container');
+            if (!modal || !gridContainer) return;
+
+            let html = '';
+            const correctIndices = [1, 3, 5, 8, 10, 12, 14];
+            const wrongIndices = [2, 6, 9, 13];
+            const halfIndices = [7, 11];
+
+            for (let i = 1; i <= totalQuestionsCount; i++) {
+                let statusClass = '';
+                if (correctIndices.includes(i)) {
+                    statusClass = 'correct';
+                } else if (wrongIndices.includes(i)) {
+                    statusClass = 'wrong';
+                } else if (halfIndices.includes(i)) {
+                    statusClass = 'half-correct';
+                } else {
+                    statusClass = 'unanswered';
+                }
+
+                if (i === currentQuestionIndex + 1) {
+                    statusClass += ' active';
+                }
+
+                html += `<div class="answer-item ${statusClass}" onclick="jumpToQuestion(${i})">${i}</div>`;
+            }
+            gridContainer.innerHTML = html;
+
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.classList.add('active');
+            }, 10);
+        };
+
+        window.closeAnswerCard = function() {
+            const modal = document.getElementById('answer-card-modal');
+            if (!modal) return;
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        };
+
+        window.jumpToQuestion = function(i) {
+            currentQuestionIndex = i - 1;
+            updateQuestionViewMeta();
+            closeAnswerCard();
+        };
+
+        // 笔记功能逻辑（最多100字限制，与答题页/解析页共用题号笔记存储）
+        const NOTEBOOK_MAX_LENGTH = 100;
+        const NOTEBOOK_STORAGE_KEY = 'dati_yemian_notes_v1';
+
+        function getAllNotes() {
+            try {
+                const raw = localStorage.getItem(NOTEBOOK_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveAllNotes(notes) {
+            try {
+                localStorage.setItem(NOTEBOOK_STORAGE_KEY, JSON.stringify(notes));
+            } catch (e) {
+                console.error('保存笔记失败', e);
+            }
+        }
+
+        function updateNotebookButtonState() {
+            const btn = document.getElementById('more-notebook-action');
+            if (!btn) return;
+            const notes = getAllNotes();
+            const currentNote = notes[String(currentQuestionIndex + 1)];
+            if (currentNote && currentNote.content && currentNote.content.trim().length > 0) {
+                btn.classList.add('has-note');
+            } else {
+                btn.classList.remove('has-note');
+            }
+        }
+
+        function updateNotebookCounter() {
+            const textarea = document.getElementById('notebook-textarea');
+            const counter = document.getElementById('notebook-char-counter');
+            if (!textarea || !counter) return;
+
+            if (textarea.value.length > NOTEBOOK_MAX_LENGTH) {
+                textarea.value = textarea.value.slice(0, NOTEBOOK_MAX_LENGTH);
+            }
+            const len = textarea.value.length;
+            counter.textContent = `${len}/${NOTEBOOK_MAX_LENGTH}`;
+            counter.classList.remove('near-limit', 'at-limit');
+            if (len >= NOTEBOOK_MAX_LENGTH) {
+                counter.classList.add('at-limit');
+            } else if (len >= Math.floor(NOTEBOOK_MAX_LENGTH * 0.9)) {
+                counter.classList.add('near-limit');
+            }
+        }
+
+        function showNotebookToast(msg) {
+            const toast = document.getElementById('notebook-toast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.style.display = 'block';
+            clearTimeout(window._notebookToastTimer);
+            window._notebookToastTimer = setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2000);
+        }
+
+        window.openNotebookModal = function() {
+            const modal = document.getElementById('notebook-modal');
+            const textarea = document.getElementById('notebook-textarea');
+            if (!modal || !textarea) return;
+
+            const notes = getAllNotes();
+            const existing = notes[String(currentQuestionIndex + 1)];
+            const initialVal = existing && existing.content ? existing.content.slice(0, NOTEBOOK_MAX_LENGTH) : '';
+            textarea.value = initialVal;
+            updateNotebookCounter();
+
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.classList.add('active');
+            }, 10);
+        };
+
+        window.closeNotebookModal = function() {
+            const modal = document.getElementById('notebook-modal');
+            if (!modal) return;
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        };
+
+        window.saveCurrentNote = function() {
+            const textarea = document.getElementById('notebook-textarea');
+            if (!textarea) return;
+
+            let content = textarea.value;
+            if (content.length > NOTEBOOK_MAX_LENGTH) {
+                content = content.slice(0, NOTEBOOK_MAX_LENGTH);
+                textarea.value = content;
+            }
+
+            const notes = getAllNotes();
+            const key = String(currentQuestionIndex + 1);
+            if (content.trim().length === 0) {
+                delete notes[key];
+                saveAllNotes(notes);
+                updateNotebookButtonState();
+                showNotebookToast('已保存');
+                closeNotebookModal();
+                return;
+            }
+
+            notes[key] = {
+                content: content
+            };
+            saveAllNotes(notes);
+            updateNotebookButtonState();
+            showNotebookToast('笔记已保存');
+            closeNotebookModal();
+        };
+
+        const notebookTextareaEl = document.getElementById('notebook-textarea');
+        if (notebookTextareaEl) {
+            notebookTextareaEl.addEventListener('input', updateNotebookCounter);
+        }
+
+        // 更多菜单与显示模式（默认/护眼/夜间）
+        const DISPLAY_MODE_STORAGE_KEY = 'dati_yemian_display_mode_v1';
+
+        window.openMoreMenuModal = function() {
+            const modal = document.getElementById('more-menu-modal');
+            if (!modal) return;
+            updateNotebookButtonState();
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.classList.add('active');
+            }, 10);
+        };
+
+        window.closeMoreMenuModal = function() {
+            const modal = document.getElementById('more-menu-modal');
+            if (!modal) return;
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        };
+
+        window.setDisplayMode = function(mode) {
+            document.body.classList.remove('theme-eye', 'theme-night');
+            if (mode === 'eye') {
+                document.body.classList.add('theme-eye');
+            } else if (mode === 'night') {
+                document.body.classList.add('theme-night');
+            }
+
+            document.querySelectorAll('.display-mode-card').forEach(card => {
+                if (card.getAttribute('data-mode') === mode) {
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                }
+            });
+
+            try {
+                localStorage.setItem(DISPLAY_MODE_STORAGE_KEY, mode);
+            } catch (e) {}
+
+            const modeLabel = mode === 'eye' ? '护眼模式' : (mode === 'night' ? '夜间模式' : '默认模式');
+            showNotebookToast('已切换为' + modeLabel);
+        };
+
+        window.handleMoreAction = function(actionName) {
+            closeMoreMenuModal();
+            setTimeout(() => {
+                if (actionName === '笔记') {
+                    openNotebookModal();
+                } else {
+                    showNotebookToast(actionName + '功能开发中');
+                }
+            }, 180);
+        };
+
+        // 恢复保存的显示模式
+        (function initDisplayMode() {
+            try {
+                const savedMode = localStorage.getItem(DISPLAY_MODE_STORAGE_KEY) || 'day';
+                if (savedMode === 'eye' || savedMode === 'night') {
+                    document.body.classList.add('theme-' + savedMode);
+                }
+                document.querySelectorAll('.display-mode-card').forEach(card => {
+                    card.classList.toggle('active', card.getAttribute('data-mode') === savedMode);
+                });
+            } catch (e) {}
+        })();
+
+        // 草稿画板逻辑
+        let scratchCtx = null;
+        let scratchDrawing = false;
+        let scratchColor = '#ff3b30';
+        let scratchTool = 'pen';
+        let scratchHistory = [];
+        let scratchRedoHistory = [];
+
+        function initScratchpadCanvas() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            const wrap = document.getElementById('scratchpad-canvas-wrap');
+            if (!canvas || !wrap) return;
+
+            const rect = wrap.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
+                canvas.width = Math.floor(rect.width * dpr);
+                canvas.height = Math.floor(rect.height * dpr);
+                scratchCtx = canvas.getContext('2d');
+                scratchCtx.scale(dpr, dpr);
+                scratchCtx.lineCap = 'round';
+                scratchCtx.lineJoin = 'round';
+            } else {
+                scratchCtx = canvas.getContext('2d');
+            }
+        }
+
+        function saveScratchHistory() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            if (!canvas || !scratchCtx) return;
+            if (scratchHistory.length >= 20) scratchHistory.shift();
+            scratchHistory.push(scratchCtx.getImageData(0, 0, canvas.width, canvas.height));
+        }
+
+        function getCanvasPoint(e) {
+            const canvas = document.getElementById('scratchpad-canvas');
+            const rect = canvas.getBoundingClientRect();
+            const touch = e.touches && e.touches[0] ? e.touches[0] : (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0] : null);
+            const clientX = touch ? touch.clientX : e.clientX;
+            const clientY = touch ? touch.clientY : e.clientY;
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        function bindScratchpadEvents() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            if (!canvas || canvas.dataset.bound === 'true') return;
+            canvas.dataset.bound = 'true';
+
+            const startDraw = (e) => {
+                e.preventDefault();
+                initScratchpadCanvas();
+                saveScratchHistory();
+                scratchRedoHistory = [];
+                scratchDrawing = true;
+                const pt = getCanvasPoint(e);
+                scratchCtx.beginPath();
+                scratchCtx.moveTo(pt.x, pt.y);
+                if (scratchTool === 'eraser') {
+                    scratchCtx.globalCompositeOperation = 'destination-out';
+                    scratchCtx.lineWidth = 18;
+                } else {
+                    scratchCtx.globalCompositeOperation = 'source-over';
+                    scratchCtx.strokeStyle = scratchColor;
+                    scratchCtx.lineWidth = 2.5;
+                }
+            };
+
+            const moveDraw = (e) => {
+                if (!scratchDrawing) return;
+                e.preventDefault();
+                const pt = getCanvasPoint(e);
+                scratchCtx.lineTo(pt.x, pt.y);
+                scratchCtx.stroke();
+            };
+
+            const endDraw = () => {
+                if (!scratchDrawing) return;
+                scratchDrawing = false;
+                scratchCtx.closePath();
+            };
+
+            canvas.addEventListener('mousedown', startDraw);
+            canvas.addEventListener('mousemove', moveDraw);
+            window.addEventListener('mouseup', endDraw);
+
+            canvas.addEventListener('touchstart', startDraw, { passive: false });
+            canvas.addEventListener('touchmove', moveDraw, { passive: false });
+            canvas.addEventListener('touchend', endDraw);
+        }
+
+        function updateScratchToolButtons() {
+            const penBtn = document.getElementById('scratch-pen-btn');
+            const eraserBtn = document.getElementById('scratch-eraser-btn');
+            if (penBtn) penBtn.classList.toggle('active', scratchTool === 'pen');
+            if (eraserBtn) eraserBtn.classList.toggle('active', scratchTool === 'eraser');
+        }
+
+        window.openScratchpad = function() {
+            const overlay = document.getElementById('scratchpad-overlay');
+            if (!overlay) return;
+            overlay.classList.add('active');
+            initScratchpadCanvas();
+            bindScratchpadEvents();
+            updateScratchToolButtons();
+        };
+
+        window.closeScratchpad = function() {
+            const overlay = document.getElementById('scratchpad-overlay');
+            if (!overlay) return;
+            overlay.classList.remove('active');
+        };
+
+        window.selectScratchTool = function(tool) {
+            scratchTool = tool === 'eraser' ? 'eraser' : 'pen';
+            updateScratchToolButtons();
+        };
+
+        window.setScratchColor = function(color, btn) {
+            scratchColor = color;
+            scratchTool = 'pen';
+            document.querySelectorAll('.scratchpad-color-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            updateScratchToolButtons();
+        };
+
+        window.toggleScratchEraser = function() {
+            selectScratchTool(scratchTool === 'eraser' ? 'pen' : 'eraser');
+        };
+
+        window.undoScratchpad = function() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            if (!canvas || !scratchCtx || scratchHistory.length === 0) return;
+            if (scratchRedoHistory.length >= 20) scratchRedoHistory.shift();
+            scratchRedoHistory.push(scratchCtx.getImageData(0, 0, canvas.width, canvas.height));
+            const prev = scratchHistory.pop();
+            scratchCtx.putImageData(prev, 0, 0);
+        };
+
+        window.redoScratchpad = function() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            if (!canvas || !scratchCtx || scratchRedoHistory.length === 0) return;
+            if (scratchHistory.length >= 20) scratchHistory.shift();
+            scratchHistory.push(scratchCtx.getImageData(0, 0, canvas.width, canvas.height));
+            const next = scratchRedoHistory.pop();
+            scratchCtx.putImageData(next, 0, 0);
+        };
+
+        window.clearScratchpad = function() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            if (!canvas || !scratchCtx) return;
+            saveScratchHistory();
+            scratchRedoHistory = [];
+            scratchCtx.clearRect(0, 0, canvas.width, canvas.height);
+        };
 
         // 触摸事件优化（移动端）
         document.addEventListener('touchstart', function() {}, { passive: true });
@@ -1816,5 +2868,152 @@
             event.preventDefault();
         });
     </script>
+
+    <!-- 答题卡弹窗 -->
+    <div id="answer-card-modal" class="modal bottom-drawer" onclick="closeAnswerCard()">
+        <div class="modal-content" onclick="event.stopPropagation()" style="height: auto; max-height: 80vh;">
+            <div class="modal-header">
+                <span class="modal-title" style="font-size: 18px; font-weight: 700; color: #333;">答题卡</span>
+                <span class="close-btn" onclick="closeAnswerCard()" style="cursor: pointer; font-size: 20px; color: #999;">&times;</span>
+            </div>
+            <div class="answer-card-content" style="padding: 20px;">
+                <div class="answer-card-stats" style="margin-bottom: 20px; justify-content: flex-start; gap: 12px;">
+                    <div class="stat-item" style="display: flex; align-items: center; gap: 6px;">
+                        <span class="answer-item correct" style="width: 14px; height: 14px; border-radius: 50%; display: inline-block;"></span>
+                        <span style="font-size: 12px; color: #666;">正确</span>
+                    </div>
+                    <div class="stat-item" style="display: flex; align-items: center; gap: 6px;">
+                        <span class="answer-item wrong" style="width: 14px; height: 14px; border-radius: 50%; display: inline-block;"></span>
+                        <span style="font-size: 12px; color: #666;">错误</span>
+                    </div>
+                    <div class="stat-item" style="display: flex; align-items: center; gap: 6px;">
+                        <span class="answer-item half-correct" style="width: 14px; height: 14px; border-radius: 50%; display: inline-block;"></span>
+                        <span style="font-size: 12px; color: #666;">半对</span>
+                    </div>
+                    <div class="stat-item" style="display: flex; align-items: center; gap: 6px;">
+                        <span class="answer-item answered" style="width: 14px; height: 14px; border-radius: 50%; display: inline-block;"></span>
+                        <span style="font-size: 12px; color: #666;">已答</span>
+                    </div>
+                    <div class="stat-item" style="display: flex; align-items: center; gap: 6px;">
+                        <span class="answer-item unanswered" style="width: 14px; height: 14px; border-radius: 50%; display: inline-block;"></span>
+                        <span style="font-size: 12px; color: #666;">未答</span>
+                    </div>
+                </div>
+                <div class="answer-grid" id="answer-card-grid-container" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; justify-items: center;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 笔记弹窗 -->
+    <div id="notebook-modal" class="modal bottom-drawer" onclick="closeNotebookModal()">
+        <div class="modal-content" onclick="event.stopPropagation()" style="height: auto; max-height: 85vh; padding-bottom: env(safe-area-inset-bottom);">
+            <div class="notebook-header">
+                <div class="notebook-title-wrap">
+                    <div class="notebook-icon-badge"><i class="fas fa-book"></i></div>
+                    <span class="notebook-title">笔记</span>
+                </div>
+                <button class="notebook-close-btn" onclick="closeNotebookModal()" title="关闭">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="notebook-body">
+                <div class="notebook-textarea-wrap">
+                    <textarea id="notebook-textarea" class="notebook-textarea" maxlength="100" placeholder="请输入本题学习笔记"></textarea>
+                    <div id="notebook-char-counter" class="notebook-char-counter">0/100</div>
+                </div>
+            </div>
+
+            <div class="notebook-footer">
+                <button class="notebook-save-btn" onclick="saveCurrentNote()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 更多设置与功能弹窗 -->
+    <div id="more-menu-modal" class="modal bottom-drawer" onclick="closeMoreMenuModal()">
+        <div class="modal-content" onclick="event.stopPropagation()" style="height: auto; max-height: 85vh; padding-bottom: env(safe-area-inset-bottom);">
+            <div class="notebook-header">
+                <div class="notebook-title-wrap">
+                    <div class="notebook-icon-badge" style="background-color: #e6f7ff; color: #1890ff;"><i class="fas fa-sliders-h"></i></div>
+                    <span class="notebook-title">更多设置</span>
+                </div>
+                <button class="notebook-close-btn" onclick="closeMoreMenuModal()" title="关闭">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="more-menu-section">
+                <div class="more-section-title">模式设置</div>
+                <div class="mode-switch-grid">
+                    <div class="display-mode-card active" data-mode="day" onclick="setDisplayMode('day')">
+                        <div class="mode-swatch"><i class="fas fa-sun"></i></div>
+                        <span>默认模式</span>
+                    </div>
+                    <div class="display-mode-card" data-mode="eye" onclick="setDisplayMode('eye')">
+                        <div class="mode-swatch"><i class="fas fa-leaf"></i></div>
+                        <span>护眼模式</span>
+                    </div>
+                    <div class="display-mode-card" data-mode="night" onclick="setDisplayMode('night')">
+                        <div class="mode-swatch"><i class="fas fa-moon"></i></div>
+                        <span>夜间模式</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="more-menu-section">
+                <div class="more-section-title">常用操作</div>
+                <div class="more-actions-grid">
+                    <div class="more-action-item" onclick="handleMoreAction('分享')">
+                        <i class="fas fa-share-alt"></i>
+                        <span>分享</span>
+                    </div>
+                    <div class="more-action-item" onclick="handleMoreAction('纠错')">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>纠错</span>
+                    </div>
+                    <div class="more-action-item" id="more-notebook-action" onclick="handleMoreAction('笔记')">
+                        <i class="fas fa-book"></i>
+                        <span>笔记</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 草稿浮层 -->
+    <div id="scratchpad-overlay" class="scratchpad-overlay">
+        <div class="scratchpad-toolbar">
+            <div class="scratchpad-tools-left">
+                <button class="scratchpad-tool-btn active" id="scratch-pen-btn" onclick="selectScratchTool('pen')">
+                    <i class="fas fa-pen"></i>
+                    <span>画笔</span>
+                </button>
+                <button class="scratchpad-tool-btn" id="scratch-eraser-btn" onclick="selectScratchTool('eraser')">
+                    <i class="fas fa-eraser"></i>
+                    <span>橡皮</span>
+                </button>
+                <button class="scratchpad-tool-btn" onclick="undoScratchpad()">
+                    <i class="fas fa-undo"></i>
+                    <span>撤销</span>
+                </button>
+                <button class="scratchpad-tool-btn" onclick="redoScratchpad()">
+                    <i class="fas fa-redo"></i>
+                    <span>恢复</span>
+                </button>
+                <button class="scratchpad-tool-btn" onclick="clearScratchpad()">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>清空</span>
+                </button>
+            </div>
+            <button class="scratchpad-close-btn" onclick="closeScratchpad()" title="关闭" aria-label="关闭"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="scratchpad-canvas-wrap" id="scratchpad-canvas-wrap">
+            <canvas id="scratchpad-canvas"></canvas>
+        </div>
+    </div>
+
+    <div id="notebook-toast" class="notebook-toast"></div>
 </body>
 </html>

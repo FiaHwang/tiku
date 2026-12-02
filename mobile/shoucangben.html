@@ -88,8 +88,8 @@
         }
 
         .nav-tab {
-            padding: 0 16px;
-            font-size: 16px;
+            padding: 0 10px;
+            font-size: 15px;
             font-weight: 500;
             color: #666;
             cursor: pointer;
@@ -97,6 +97,7 @@
             height: 56px;
             display: flex;
             align-items: center;
+            flex-shrink: 0;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -112,8 +113,8 @@
             content: '';
             position: absolute;
             bottom: 0;
-            left: 16px;
-            right: 16px;
+            left: 10px;
+            right: 10px;
             height: 2px;
             background-color: #ff4d4f;
         }
@@ -564,6 +565,7 @@
         <div class="nav-tabs">
             <div class="nav-tab">错题本</div>
             <div class="nav-tab active">收藏本</div>
+            <div class="nav-tab">笔记本</div>
             <div class="nav-tab">练习历史</div>
         </div>
     </header>
@@ -674,7 +676,10 @@
                 if (targetText === '错题本') {
                     window.location.href = 'cuotiben.html';
                 } else if (targetText === '收藏本') {
-                    // 当前页
+                    const typeTab = Array.from(sourceTabs).find(t => t.textContent.trim() === '题型分类');
+                    if (typeTab) typeTab.click();
+                } else if (targetText === '笔记本') {
+                    window.location.href = 'bijiben.html';
                 } else if (targetText === '练习历史') {
                     window.location.href = 'lianxi_lishi.html';
                 }
@@ -1097,10 +1102,11 @@
         
         // 页面加载完成后执行
         window.addEventListener('load', () => {
-            // 恢复上次选中的来源标签
             if (sourceTabs && sourceTabs.length > 0) {
-                let savedTab = localStorage.getItem('shoucangben_active_tab') || '题型分类';
-                const matchedTab = Array.from(sourceTabs).find(t => t.textContent.trim() === savedTab);
+                const urlParams = new URLSearchParams(window.location.search);
+                const tabParam = urlParams.get('tab');
+                const targetLabel = tabParam === 'knowledge' ? '知识点分类' : '题型分类';
+                const matchedTab = Array.from(sourceTabs).find(t => t.textContent.trim() === targetLabel);
                 if (matchedTab) {
                     matchedTab.click();
                 }
