@@ -9,5 +9,71 @@
         window.location.replace("mobile/chuangguan_lianxi_lishi.html" + search);
     </script>
 </head>
-<body></body>
+<body><!-- tiku-autoreload -->
+<meta name="tiku-build" content="20261211-105500">
+<script data-tiku-autoreload>
+(function () {
+  var m = document.querySelector('meta[name="tiku-build"]');
+  if (!m) return;
+  var cur = m.getAttribute('content');
+  var busy = false;
+  var GUARD = 'tiku_ar_guard';
+
+  function apply(build) {
+    if (busy) return;
+    busy = true;
+    // 循环保护：同一个 build 短时间内已尝试过跳转，说明服务端/缓存没跟上，不再重试
+    try {
+      var g = sessionStorage.getItem(GUARD);
+      if (g) {
+        var o = JSON.parse(g);
+        if (o.build === build && Date.now() - o.t < 15000) return;
+      }
+      sessionStorage.setItem(GUARD, JSON.stringify({ build: build, t: Date.now() }));
+    } catch (e) {}
+
+    try {
+      var bar = document.createElement('div');
+      bar.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:2147483647;background:#ff4d4f;color:#fff;font:13px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center;padding:7px 12px;box-shadow:0 2px 10px rgba(0,0,0,.25)';
+      bar.textContent = '页面已更新，正在加载最新版本…';
+      (document.body || document.documentElement).appendChild(bar);
+    } catch (e) {}
+
+    // 用带版本参数的 URL 强制走网络，避免 HTML 本身命中缓存
+    setTimeout(function () {
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set('_b', build);
+        location.replace(u.toString());
+      } catch (e) {
+        location.reload();
+      }
+    }, 600);
+  }
+
+  function check() {
+    if (busy || document.visibilityState === 'hidden') return;
+    // file:// 直接打开时没有服务端，跳过检测（否则控制台会报 CORS 错误）
+    if (location.protocol === 'file:') return;
+    fetch('/version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (d && d.build && d.build !== cur) apply(d.build);
+      })
+      .catch(function () {});
+  }
+
+  // 进入页面先核对一次，之后每 30 秒轮询，切回标签页时立即核对
+  check();
+  setInterval(check, 30000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') check();
+  });
+  // 从 bfcache（浏览器往返缓存）恢复时不会触发 load，单独接一次
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) check();
+  });
+})();
+</script>
+</body>
 </html>

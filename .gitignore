@@ -6,3 +6,24 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# ── 本地工具与编辑器 ──
+.idea/
+.workbuddy/
+.playwright-cli/
+.wbapp_*.genie
+.vscode/
+
+# ── 备份与临时快照 ──
+*.bak_*
+bak_*.md
+PRD-*.bak_*
+*.orig
+
+# ── 截图等验收产物（不进仓库，避免体积膨胀）──
+screenshots/
+houtai/screenshots/
+
+# ── 产品文档与规划稿（本地留存，不进仓库）──
+PRD-*.md
+规划-*.md
