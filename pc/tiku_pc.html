@@ -2532,6 +2532,17 @@
                             btnHtml = `<button class="action-btn primary" style="margin-left: 12px; height: 26px; line-height: 24px; padding: 0 12px; font-size: 12px; border-radius: 13px; white-space: nowrap;">立即开通</button>`;
                         }
                         scorePredictionTitle.innerHTML = modeName + ' <i class="fas fa-chevron-right" style="font-size: 12px; margin-left: 4px;"></i>' + btnHtml;
+
+                        // 历年真题：点击模块标题（带箭头）进入历年真题详情页
+                        if (modeName === '历年真题') {
+                            scorePredictionTitle.style.cursor = 'pointer';
+                            scorePredictionTitle.onclick = function() {
+                                window.location.href = 'mokuai_xiangqing_guda_pc.html?_v=20261210-115032';
+                            };
+                        } else {
+                            scorePredictionTitle.style.cursor = 'default';
+                            scorePredictionTitle.onclick = null;
+                        }
                     }
                     
                     // 移除旧的右侧按钮区域（如果存在）
@@ -2824,11 +2835,6 @@
                                     <span style="font-size: 14px; color: #999;">4</span>
                                     <span style="font-size: 14px; color: #999;">5</span>
                                     <span style="font-size: 14px; color: #999; margin-left: 8px;">下一页 &gt;</span>
-                                </div>
-
-                                <!-- 进入历年真题详情页 -->
-                                <div style="display: flex; justify-content: center; margin-top: 8px;">
-                                    <button onclick="window.location.href='mokuai_xiangqing_guda_pc.html?_v=20261210-115032'" style="padding: 8px 24px; background-color: #fff; color: #ff4d4f; border: 1px solid #ff4d4f; border-radius: 16px; font-size: 13px; cursor: pointer;">进入历年真题详情页</button>
                                 </div>
                             `;
                         } else {
