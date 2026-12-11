@@ -612,90 +612,145 @@
     <div class="main-container">
         <div class="left-content">
             <div class="special-practice">
-                <div class="practice-list">
-                    <div class="list-header" style="grid-template-columns: 2fr 100px 120px 230px;">
-                        <div style="padding-left: 8px;">试卷</div>
-                        <div style="text-align: center;">题量</div>
-                        <div style="text-align: center;">参与人数</div>
-                        <div style="text-align: right; padding-right: 8px;">操作</div>
-                    </div>
-                    <!-- 2023年河南省专升本《大学语文》真题试卷 -->
-                    <div class="practice-item" style="grid-template-columns: 2fr 100px 120px 230px;">
-                        <div class="item-title" style="display: flex; align-items: center; gap: 8px;">
-                            <span style="padding: 2px 8px; background-color: #52c41a; color: #fff; border-radius: 10px; font-size: 12px; white-space: nowrap; flex-shrink: 0;">免费</span>
-                            <div style="display: flex; flex-direction: column; gap: 2px;">
-                                <span>2023年河南省专升本《大学语文》真题试卷</span>
-                                <span style="font-size: 12px; color: #999; font-weight: 400;">总分：150分</span>
+                <div class="score-prediction-container" style="padding: 20px;">
+                    <!-- 历年真题项 1 -->
+                    <div class="score-prediction-item" style="background-color: #f9f9f9; border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+                        <div class="score-prediction-header">
+                            <div class="score-prediction-title" onclick="window.location.href='dati_yemian_pc.html?_v=20261210-115032'" style="font-size: 14px; font-weight: 500; color: #333; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                                <div style="display:flex; align-items:center;">
+                                    <span style="display: inline-block; background-color: #52c41a; color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px; margin-right: 8px; white-space: nowrap;">免费</span>
+                                    <span>2023年河南省专升本《大学语文》真题试卷</span>
+                                </div>
+                                <i class="fas fa-chevron-right" style="font-size: 12px; color: #999;"></i>
                             </div>
                         </div>
-                        <div class="item-stats">60 道</div>
-                        <div class="item-progress">1,200 人</div>
-                        <div class="item-actions"><button class="action-btn primary" onclick="window.location.href='dati_yemian_pc.html?_v=20261210-115032'">开始答题</button></div>
+                        <div class="score-prediction-stats" style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; color: #666;">
+                            <span>总分：150分</span>
+                            <span>题量：60道</span>
+                            <span>参与人数：1,200人</span>
+                        </div>
+                        <div class="score-prediction-status" style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #666;">
+                            <span>未开始：-/60</span>
+                            <span style="font-size: 13px; color: #999; flex: 1; text-align: left; margin: 0 16px;">试卷说明：包含单选、多选、阅读理解和作文</span>
+                            <button class="score-prediction-btn" onclick="window.location.href='dati_yemian_pc.html?_v=20261210-115032'" style="padding: 6px 16px; background-color: #ff4d4f; color: #fff; border: none; border-radius: 4px; font-size: 14px; cursor: pointer;">开始答题</button>
+                        </div>
                     </div>
-                    <!-- 2022年河南省专升本《大学语文》真题试卷 -->
-                    <div class="practice-item" style="grid-template-columns: 2fr 100px 120px 230px;">
-                        <div class="item-title" style="display: flex; align-items: center; gap: 8px;">
-                            <i class="fas fa-unlock" style="color: #52c41a; font-size: 13px;"></i>
-                            <div style="display: flex; flex-direction: column; gap: 2px;">
-                                <span>2022年河南省专升本《大学语文》真题试卷</span>
-                                <span style="font-size: 12px; color: #999; font-weight: 400;">总分：150分</span>
+                    <!-- 历年真题项 2 -->
+                    <div class="score-prediction-item" style="background-color: #f9f9f9; border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+                        <div class="score-prediction-header">
+                            <div class="score-prediction-title" onclick="window.location.href='dati_yemian_pc.html?_v=20261210-115032'" style="font-size: 14px; font-weight: 500; color: #333; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                                <div style="display:flex; align-items:center;">
+                                    <i class="fas fa-unlock" style="margin-right: 8px; color: #52c41a;"></i>
+                                    <span>2022年河南省专升本《大学语文》真题试卷</span>
+                                </div>
+                                <i class="fas fa-chevron-right" style="font-size: 12px; color: #999;"></i>
                             </div>
                         </div>
-                        <div class="item-stats">60 道</div>
-                        <div class="item-progress">2,500 人</div>
-                        <div class="item-actions"><button class="action-btn primary" onclick="window.location.href='dati_yemian_pc.html?_v=20261210-115032'">继续答题</button></div>
+                        <div class="score-prediction-stats" style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; color: #666;">
+                            <span>总分：150分</span>
+                            <span>题量：60道</span>
+                            <span>参与人数：2,500人</span>
+                        </div>
+                        <div class="score-prediction-status" style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #666;">
+                            <span>进行中：15/60</span>
+                            <span style="font-size: 13px; color: #999; flex: 1; text-align: left; margin: 0 16px;">试卷说明：真题还原度99%，带详细解析</span>
+                            <button class="score-prediction-btn" onclick="window.location.href='dati_yemian_pc.html?_v=20261210-115032'" style="padding: 6px 16px; background-color: #ff4d4f; color: #fff; border: none; border-radius: 4px; font-size: 14px; cursor: pointer;">继续答题</button>
+                        </div>
                     </div>
-                    <!-- 2021年河南省专升本《大学语文》真题试卷 -->
-                    <div class="practice-item" style="grid-template-columns: 2fr 100px 120px 230px;">
-                        <div class="item-title" style="display: flex; align-items: center; gap: 8px;">
-                            <i class="fas fa-unlock" style="color: #52c41a; font-size: 13px;"></i>
-                            <div style="display: flex; flex-direction: column; gap: 2px;">
-                                <span>2021年河南省专升本《大学语文》真题试卷</span>
-                                <span style="font-size: 12px; color: #999; font-weight: 400;">总分：150分</span>
+                    <!-- 历年真题项 3 -->
+                    <div class="score-prediction-item" style="background-color: #f9f9f9; border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+                        <div class="score-prediction-header">
+                            <div class="score-prediction-title" onclick="window.location.href='dati_yemian_pc.html?_v=20261210-115032'" style="font-size: 14px; font-weight: 500; color: #333; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                                <div style="display:flex; align-items:center;">
+                                    <i class="fas fa-unlock" style="margin-right: 8px; color: #52c41a;"></i>
+                                    <span>2021年河南省专升本《大学语文》真题试卷</span>
+                                </div>
+                                <i class="fas fa-chevron-right" style="font-size: 12px; color: #999;"></i>
                             </div>
                         </div>
-                        <div class="item-stats">60 道</div>
-                        <div class="item-progress">3,800 人</div>
-                        <div class="item-actions"><button class="action-btn secondary" onclick="window.location.href='baogao_guda_pc.html?_v=20261210-115032'">查看报告</button><button class="action-btn primary" onclick="window.location.href='dati_yemian_pc.html?_v=20261210-115032'">再次答题</button></div>
+                        <div class="score-prediction-stats" style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; color: #666;">
+                            <span>总分：150分</span>
+                            <span>题量：60道</span>
+                            <span>参与人数：3,800人</span>
+                        </div>
+                        <div class="score-prediction-status" style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #666;">
+                            <span>已完成：60/60</span>
+                            <span style="font-size: 13px; color: #999; flex: 1; text-align: left; margin: 0 16px;">试卷说明：历史经典卷，必刷</span>
+                            <div style="display:flex; gap:8px;"><button onclick="window.location.href='baogao_guda_pc.html?_v=20261210-115032'" style="padding: 6px 12px; background-color: #fff; color: #666; border: 1px solid #d9d9d9; border-radius: 4px; font-size: 14px; cursor: pointer;">查看报告</button><button class="score-prediction-btn" onclick="window.location.href='dati_yemian_pc.html?_v=20261210-115032'" style="padding: 6px 12px; background-color: #ff4d4f; color: #fff; border: none; border-radius: 4px; font-size: 14px; cursor: pointer;">再次答题</button></div>
+                        </div>
                     </div>
-                    <!-- 2020年河南省专升本《大学语文》真题试卷 -->
-                    <div class="practice-item" style="grid-template-columns: 2fr 100px 120px 230px;">
-                        <div class="item-title" style="display: flex; align-items: center; gap: 8px;">
-                            <i class="fas fa-unlock" style="color: #52c41a; font-size: 13px;"></i>
-                            <div style="display: flex; flex-direction: column; gap: 2px;">
-                                <span>2020年河南省专升本《大学语文》真题试卷</span>
-                                <span style="font-size: 12px; color: #999; font-weight: 400;">总分：150分</span>
+                    <!-- 历年真题项 4 -->
+                    <div class="score-prediction-item" style="background-color: #f9f9f9; border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+                        <div class="score-prediction-header">
+                            <div class="score-prediction-title" onclick="window.location.href='dati_yemian_pc.html?_v=20261210-115032'" style="font-size: 14px; font-weight: 500; color: #333; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                                <div style="display:flex; align-items:center;">
+                                    <i class="fas fa-unlock" style="margin-right: 8px; color: #52c41a;"></i>
+                                    <span>2020年河南省专升本《大学语文》真题试卷</span>
+                                </div>
+                                <i class="fas fa-chevron-right" style="font-size: 12px; color: #999;"></i>
                             </div>
                         </div>
-                        <div class="item-stats">60 道</div>
-                        <div class="item-progress">4,100 人</div>
-                        <div class="item-actions"><button class="action-btn secondary" onclick="window.location.href='baogao_guda_pc.html?_v=20261210-115032'">查看报告</button><button class="action-btn primary" onclick="window.location.href='dati_yemian_pc.html?_v=20261210-115032'">再次答题</button></div>
+                        <div class="score-prediction-stats" style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; color: #666;">
+                            <span>总分：150分</span>
+                            <span>题量：60道</span>
+                            <span>参与人数：4,100人</span>
+                        </div>
+                        <div class="score-prediction-status" style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #666;">
+                            <span>已完成：60/60</span>
+                            <span style="font-size: 13px; color: #999; flex: 1; text-align: left; margin: 0 16px;">试卷说明：五年内的真题，参考价值大</span>
+                            <div style="display:flex; gap:8px;"><button onclick="window.location.href='baogao_guda_pc.html?_v=20261210-115032'" style="padding: 6px 12px; background-color: #fff; color: #666; border: 1px solid #d9d9d9; border-radius: 4px; font-size: 14px; cursor: pointer;">查看报告</button><button class="score-prediction-btn" onclick="window.location.href='dati_yemian_pc.html?_v=20261210-115032'" style="padding: 6px 12px; background-color: #ff4d4f; color: #fff; border: none; border-radius: 4px; font-size: 14px; cursor: pointer;">再次答题</button></div>
+                        </div>
                     </div>
-                    <!-- 2019年河南省专升本《大学语文》真题试卷 -->
-                    <div class="practice-item" style="grid-template-columns: 2fr 100px 120px 230px;">
-                        <div class="item-title" style="display: flex; align-items: center; gap: 8px;">
-                            <i class="fas fa-unlock" style="color: #52c41a; font-size: 13px;"></i>
-                            <div style="display: flex; flex-direction: column; gap: 2px;">
-                                <span>2019年河南省专升本《大学语文》真题试卷</span>
-                                <span style="font-size: 12px; color: #999; font-weight: 400;">总分：150分</span>
+                    <!-- 历年真题项 5 -->
+                    <div class="score-prediction-item" style="background-color: #f9f9f9; border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+                        <div class="score-prediction-header">
+                            <div class="score-prediction-title" onclick="window.location.href='dati_yemian_pc.html?_v=20261210-115032'" style="font-size: 14px; font-weight: 500; color: #333; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                                <div style="display:flex; align-items:center;">
+                                    <i class="fas fa-unlock" style="margin-right: 8px; color: #52c41a;"></i>
+                                    <span>2019年河南省专升本《大学语文》真题试卷</span>
+                                </div>
+                                <i class="fas fa-chevron-right" style="font-size: 12px; color: #999;"></i>
                             </div>
                         </div>
-                        <div class="item-stats">60 道</div>
-                        <div class="item-progress">3,500 人</div>
-                        <div class="item-actions"><button class="action-btn primary" onclick="window.location.href='dati_yemian_pc.html?_v=20261210-115032'">开始答题</button></div>
+                        <div class="score-prediction-stats" style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; color: #666;">
+                            <span>总分：150分</span>
+                            <span>题量：60道</span>
+                            <span>参与人数：3,500人</span>
+                        </div>
+                        <div class="score-prediction-status" style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #666;">
+                            <span>未开始：-/60</span>
+                            <span style="font-size: 13px; color: #999; flex: 1; text-align: left; margin: 0 16px;">试卷说明：题型覆盖全面</span>
+                            <button class="score-prediction-btn" onclick="window.location.href='dati_yemian_pc.html?_v=20261210-115032'" style="padding: 6px 16px; background-color: #ff4d4f; color: #fff; border: none; border-radius: 4px; font-size: 14px; cursor: pointer;">开始答题</button>
+                        </div>
                     </div>
-                    <!-- 2018年河南省专升本《大学语文》真题试卷 -->
-                    <div class="practice-item" style="grid-template-columns: 2fr 100px 120px 230px;">
-                        <div class="item-title" style="display: flex; align-items: center; gap: 8px;">
-                            <i class="fas fa-unlock" style="color: #52c41a; font-size: 13px;"></i>
-                            <div style="display: flex; flex-direction: column; gap: 2px;">
-                                <span>2018年河南省专升本《大学语文》真题试卷</span>
-                                <span style="font-size: 12px; color: #999; font-weight: 400;">总分：150分</span>
+                    <!-- 历年真题项 6 -->
+                    <div class="score-prediction-item" style="background-color: #f9f9f9; border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+                        <div class="score-prediction-header">
+                            <div class="score-prediction-title" onclick="window.location.href='dati_yemian_pc.html?_v=20261210-115032'" style="font-size: 14px; font-weight: 500; color: #333; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                                <div style="display:flex; align-items:center;">
+                                    <i class="fas fa-unlock" style="margin-right: 8px; color: #52c41a;"></i>
+                                    <span>2018年河南省专升本《大学语文》真题试卷</span>
+                                </div>
+                                <i class="fas fa-chevron-right" style="font-size: 12px; color: #999;"></i>
                             </div>
                         </div>
-                        <div class="item-stats">60 道</div>
-                        <div class="item-progress">2,900 人</div>
-                        <div class="item-actions"><button class="action-btn primary" onclick="window.location.href='dati_yemian_pc.html?_v=20261210-115032'">开始答题</button></div>
+                        <div class="score-prediction-stats" style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; color: #666;">
+                            <span>总分：150分</span>
+                            <span>题量：60道</span>
+                            <span>参与人数：2,900人</span>
+                        </div>
+                        <div class="score-prediction-status" style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #666;">
+                            <span>未开始：-/60</span>
+                            <span style="font-size: 13px; color: #999; flex: 1; text-align: left; margin: 0 16px;">试卷说明：基础巩固推荐</span>
+                            <button class="score-prediction-btn" onclick="window.location.href='dati_yemian_pc.html?_v=20261210-115032'" style="padding: 6px 16px; background-color: #ff4d4f; color: #fff; border: none; border-radius: 4px; font-size: 14px; cursor: pointer;">开始答题</button>
+                        </div>
+                    </div>
+                    <!-- 页码指示器 -->
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 8px;">
+                        <span style="font-size: 14px; color: #ff4d4f;">1</span>
+                        <span style="font-size: 14px; color: #999;">2</span>
+                        <span style="font-size: 14px; color: #999;">3</span>
+                        <span style="font-size: 14px; color: #999;">下一页 &gt;</span>
                     </div>
                 </div>
             </div>
