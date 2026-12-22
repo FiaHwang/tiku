@@ -349,13 +349,13 @@
     <!-- 顶部导航栏 -->
     <div class="header">
         <div class="nav-bar">
-            <button class="back-btn" onclick="window.location.href='tiku.html?_v=20261222-123238'" title="返回">
+            <button class="back-btn" onclick="window.location.href='tiku.html?_v=20261222-134410'" title="返回">
                 <i class="fas fa-chevron-left"></i>
             </button>
             <!-- 页面级标签切换（替代原页面标题） -->
             <div class="page-switch-tabs">
-                <div class="page-switch-tab" onclick="location.href='dati_paihang.html?_v=20261222-123238'">答题排行</div>
-                <div class="page-switch-tab active" onclick="location.href='shiti_bangdan.html?_v=20261222-123238'">试题榜单</div>
+                <div class="page-switch-tab" onclick="location.href='dati_paihang.html?_v=20261222-134410'">答题排行</div>
+                <div class="page-switch-tab active" onclick="location.href='shiti_bangdan.html?_v=20261222-134410'">试题榜单</div>
             </div>
             <div class="header-actions"></div>
         </div>
@@ -648,7 +648,7 @@
         function onQuestionClick(rank) {
             // 错题榜 / 收藏榜：与搜索试题进入的详情页完全一致
             const from = currentBoardKey.indexOf('Favorite') >= 0 ? 'shoucang' : 'cuotibang';
-            window.location.href = `dati_yemian.html?id=${rank}&from=${from}&_v=20261222-123238`;
+            window.location.href = `dati_yemian.html?id=${rank}&from=${from}&_v=20261222-134410`;
         }
 
         // Toast 提示
@@ -662,7 +662,7 @@
         }
     </script>
 <!-- tiku-autoreload -->
-<meta name="tiku-build" content="20261222-123238">
+<meta name="tiku-build" content="20261222-134410">
 <script data-tiku-autoreload>
 (function () {
   var m = document.querySelector('meta[name="tiku-build"]');

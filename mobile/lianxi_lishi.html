@@ -704,34 +704,34 @@
 
         // Action Handlers for Module Practice List
         function startPractice(subject) {
-            window.location.href = 'dati_yemian.html?mode=knowledge&title=&_v=20261222-123238' + encodeURIComponent(subject);
+            window.location.href = 'dati_yemian.html?_v=20261222-134410&mode=knowledge&title=' + encodeURIComponent(subject);
         }
 
         function continueGufen(subject) {
-            window.location.href = 'dati_yemian.html?mode=gufen&title=&_v=20261222-123238' + encodeURIComponent(subject || '估分试卷');
+            window.location.href = 'dati_yemian.html?_v=20261222-134410&mode=gufen&title=' + encodeURIComponent(subject || '估分试卷');
         }
 
         function viewReport(subject) {
             if (subject === '大联考') {
-                window.location.href = 'baogao_guda.html?from=daliankao&title=&_v=20261222-123238' + encodeURIComponent('2026届卓越联盟联合学业水准测试语文试卷');
+                window.location.href = 'baogao_guda.html?_v=20261222-134410&from=daliankao&title=' + encodeURIComponent('2026届卓越联盟联合学业水准测试语文试卷');
             } else if (subject === '统考试卷') {
-                window.location.href = 'baogao_guda.html?from=tongkao&title=&_v=20261222-123238' + encodeURIComponent('2026年普通高等学校招生全国统一考试高三学业诊断（一）');
+                window.location.href = 'baogao_guda.html?_v=20261222-134410&from=tongkao&title=' + encodeURIComponent('2026年普通高等学校招生全国统一考试高三学业诊断（一）');
             } else if (subject === '模拟试卷') {
-                window.location.href = 'baogao_guda.html?from=moni&status=teacher_reviewing&title=&_v=20261222-123238' + encodeURIComponent('2026届高三年级教学质量诊断性模拟考试（二）语文试卷');
+                window.location.href = 'baogao_guda.html?_v=20261222-134410&from=moni&status=teacher_reviewing&title=' + encodeURIComponent('2026届高三年级教学质量诊断性模拟考试（二）语文试卷');
             } else if (subject === '月考试卷') {
-                window.location.href = 'baogao_guda.html?from=yuekao&status=teacher_reviewed&title=&_v=20261222-123238' + encodeURIComponent('2026届高三下学期教学阶段质量检测（五月月考）语文试卷');
+                window.location.href = 'baogao_guda.html?_v=20261222-134410&from=yuekao&status=teacher_reviewed&title=' + encodeURIComponent('2026届高三下学期教学阶段质量检测（五月月考）语文试卷');
             } else if (subject === '估分试卷') {
-                window.location.href = 'baogao_gufen.html?title=&_v=20261222-123238' + encodeURIComponent(subject);
+                window.location.href = 'baogao_gufen.html?_v=20261222-134410&title=' + encodeURIComponent(subject);
             } else {
-                window.location.href = 'zhishidian_lianxi_baogao.html?title=&_v=20261222-123238' + encodeURIComponent(subject);
+                window.location.href = 'zhishidian_lianxi_baogao.html?_v=20261222-134410&title=' + encodeURIComponent(subject);
             }
         }
 
         function viewAnalysis(subject) {
             if (subject === '章节练习' || subject === '每日一练') {
-                window.location.href = 'baogao_zhangjie.html?_v=20261222-123238';
+                window.location.href = 'baogao_zhangjie.html?_v=20261222-134410';
             } else {
-                window.location.href = 'shiti_jiexi.html?_v=20261222-123238';
+                window.location.href = 'shiti_jiexi.html?_v=20261222-134410';
             }
         }
 
@@ -741,11 +741,11 @@
                 const targetText = tab.textContent.trim();
                 console.log('切换到:', targetText);
                 if (targetText === '错题本') {
-                    window.location.href = 'cuotiben.html?_v=20261222-123238';
+                    window.location.href = 'cuotiben.html?_v=20261222-134410';
                 } else if (targetText === '收藏本') {
-                    window.location.href = 'shoucangben.html?_v=20261222-123238';
+                    window.location.href = 'shoucangben.html?_v=20261222-134410';
                 } else if (targetText === '笔记本') {
-                    window.location.href = 'bijiben.html?tab=note&_v=20261222-123238';
+                    window.location.href = 'bijiben.html?tab=note&_v=20261222-134410';
                 } else if (targetText === '练习历史') {
                     // 当前页
                 }
@@ -763,7 +763,7 @@
             if (window.history.length > 1) {
                 window.history.back();
             } else {
-                window.location.href = 'tiku.html?_v=20261222-123238';
+                window.location.href = 'tiku.html?_v=20261222-134410';
             }
         });
 
@@ -778,7 +778,7 @@
         });
     </script>
 <!-- tiku-autoreload -->
-<meta name="tiku-build" content="20261222-123238">
+<meta name="tiku-build" content="20261222-134410">
 <script data-tiku-autoreload>
 (function () {
   var m = document.querySelector('meta[name="tiku-build"]');

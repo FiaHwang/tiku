@@ -430,7 +430,7 @@
             if (window.history.length > 1 && document.referrer) {
                 window.history.back();
             } else {
-                window.location.href = 'tiku_pc.html?_v=20261222-123238';
+                window.location.href = 'tiku_pc.html?_v=20261222-134410';
             }
         }
 
@@ -463,7 +463,7 @@
                     return;
                 }
                 resultListEl.innerHTML = matched.map(item => `
-                    <div class="question-row" onclick="window.location.href='shiti_xiangqing_pc.html?from=sousuo&_v=20261222-123238'"><div class="question-text">${escapeHtml(item.text)}</div></div>
+                    <div class="question-row" onclick="window.location.href='shiti_xiangqing_pc.html?from=sousuo&_v=20261222-134410'"><div class="question-text">${escapeHtml(item.text)}</div></div>
                 `).join('');
             } else {
                 const matched = PAPER_DATA.filter(item =>
@@ -479,7 +479,7 @@
                     return;
                 }
                 resultListEl.innerHTML = matched.map(item => `
-                    <div class="paper-row" onclick="window.location.href='shijuan_xiangqing_pc.html?_v=20261222-123238'">
+                    <div class="paper-row" onclick="window.location.href='shijuan_xiangqing_pc.html?_v=20261222-134410'">
                         <div class="paper-title">${escapeHtml(item.title)}</div>
                         <div class="paper-sub">${escapeHtml(item.source)}</div>
                     </div>
@@ -523,7 +523,7 @@
         }
     </script>
 <!-- tiku-autoreload -->
-<meta name="tiku-build" content="20261222-123238">
+<meta name="tiku-build" content="20261222-134410">
 <script data-tiku-autoreload>
 (function () {
   var m = document.querySelector('meta[name="tiku-build"]');

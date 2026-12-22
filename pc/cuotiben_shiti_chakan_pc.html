@@ -1551,14 +1551,14 @@
 <body>
     <!-- 顶部导航栏 -->
     <header class="top-nav">
-        <div class="logo" onclick="window.location.href='../index.html?_v=20261222-123238'" style="cursor: pointer;">
+        <div class="logo" onclick="window.location.href='../index.html?_v=20261222-134410'" style="cursor: pointer;">
             <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMzIiIGZpbGw9InJnYigyNTEsMTQ2LDYwKSIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMjUiIHI9IjExIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9Ii45MiIvPjxwYXRoIGQ9Ik0zMiAzOWMtMTEuNSAwLTIwIDcuNC0yMCAxNi41VjY0aDQwdi04LjVDNTIgNDYuNCA0My41IDM5IDMyIDM5eiIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIuOTIiLz48L3N2Zz4=" alt="库课网校">
             <span style="font-weight: bold; color: #333;">库课网校</span>
         </div>
         <div class="nav-menu">
-            <a href="tiku_pc.html?_v=20261222-123238" class="nav-item">首页</a>
+            <a href="tiku_pc.html?_v=20261222-134410" class="nav-item">首页</a>
             <a href="#" class="nav-item">课程中心</a>
-            <a href="tiku_pc.html?_v=20261222-123238" class="nav-item active">题库</a>
+            <a href="tiku_pc.html?_v=20261222-134410" class="nav-item active">题库</a>
             <a href="#" class="nav-item">资讯</a>
             <a href="#" class="nav-item">直播日历</a>
             <a href="#" class="nav-item">各地专升本</a>
@@ -1569,8 +1569,8 @@
                 <button class="search-btn">搜索</button>
             </div>
             <div class="user-links">
-                <a href="xuexi_zhongxin_pc.html?_v=20261222-123238" class="user-link">学习中心</a>
-                <div class="notification" style="cursor: pointer;" onclick="window.location.href='xiaoxi_pc.html?_v=20261222-123238'">
+                <a href="xuexi_zhongxin_pc.html?_v=20261222-134410" class="user-link">学习中心</a>
+                <div class="notification" style="cursor: pointer;" onclick="window.location.href='xiaoxi_pc.html?_v=20261222-134410'">
                     <i class="fas fa-bell"></i>
                     <span class="notification-badge">3</span>
                 </div>
@@ -2798,15 +2798,15 @@
                 const label = item.textContent.trim();
                 
                 if (label === '题库') {
-                    window.location.href = 'tiku_pc.html?_v=20261222-123238';
+                    window.location.href = 'tiku_pc.html?_v=20261222-134410';
                 } else if (label === '错题本') {
-                    window.location.href = 'cuotiben_pc.html?sub=cuotiben&_v=20261222-123238';
+                    window.location.href = 'cuotiben_pc.html?sub=cuotiben&_v=20261222-134410';
                 } else if (label === '收藏本') {
-                    window.location.href = 'shoucangben_pc.html?_v=20261222-123238';
+                    window.location.href = 'shoucangben_pc.html?_v=20261222-134410';
                 } else if (label === '笔记本') {
-                    window.location.href = 'bijiben_pc.html?tab=note&_v=20261222-123238';
+                    window.location.href = 'bijiben_pc.html?tab=note&_v=20261222-134410';
                 } else if (label === '练习历史') {
-                    window.location.href = 'lianxi_lishi_pc.html?_v=20261222-123238';
+                    window.location.href = 'lianxi_lishi_pc.html?_v=20261222-134410';
                 }
             });
         });
@@ -2964,19 +2964,19 @@
                 
                 if (text === '题型分类') {
                     localStorage.setItem('cuotiben_active_tab_pc', '题型分类');
-                    window.location.href = 'cuotiben_pc.html?tab=&_v=20261222-123238' + encodeURIComponent('题型分类') + subQuery;
+                    window.location.href = 'cuotiben_pc.html?_v=20261222-134410&tab=' + encodeURIComponent('题型分类') + subQuery;
                     return;
                 } else if (text === '章节分类') {
                     localStorage.setItem('cuotiben_active_tab_pc', '章节分类');
-                    window.location.href = 'cuotiben_pc.html?tab=&_v=20261222-123238' + encodeURIComponent('章节分类') + subQuery;
+                    window.location.href = 'cuotiben_pc.html?_v=20261222-134410&tab=' + encodeURIComponent('章节分类') + subQuery;
                     return;
                 } else if (text === '知识点分类') {
                     localStorage.setItem('cuotiben_active_tab_pc', '知识点分类');
-                    window.location.href = 'cuotiben_pc.html?tab=&_v=20261222-123238' + encodeURIComponent('知识点分类') + subQuery;
+                    window.location.href = 'cuotiben_pc.html?_v=20261222-134410&tab=' + encodeURIComponent('知识点分类') + subQuery;
                     return;
                 } else if (text === '拍错题') {
                     localStorage.setItem('cuotiben_active_tab_pc', '拍错题');
-                    window.location.href = 'cuotiben_pc.html?tab=&_v=20261222-123238' + encodeURIComponent('拍错题') + subQuery;
+                    window.location.href = 'cuotiben_pc.html?_v=20261222-134410&tab=' + encodeURIComponent('拍错题') + subQuery;
                     return;
                 }
             });
@@ -3355,7 +3355,7 @@
             const isShoucang = document.querySelector('.sub-nav-item.active')?.textContent.trim() === '收藏本' ||
                                new URLSearchParams(window.location.search).get('sub') === 'shoucang';
             const subQuery = isShoucang ? '&sub=shoucang' : '';
-            window.location.href = 'cuotiben_shiti_chakan_pc.html?type=&_v=20261222-123238' + encodeURIComponent(name) + subQuery;
+            window.location.href = 'cuotiben_shiti_chakan_pc.html?_v=20261222-134410&type=' + encodeURIComponent(name) + subQuery;
         }
 
 
@@ -4352,7 +4352,7 @@
         </div>
     </div>
 <!-- tiku-autoreload -->
-<meta name="tiku-build" content="20261222-123238">
+<meta name="tiku-build" content="20261222-134410">
 <script data-tiku-autoreload>
 (function () {
   var m = document.querySelector('meta[name="tiku-build"]');

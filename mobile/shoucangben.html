@@ -825,14 +825,14 @@
             tab.addEventListener('click', () => {
                 const targetText = tab.textContent.trim();
                 if (targetText === '错题本') {
-                    window.location.href = 'cuotiben.html?_v=20261222-123238';
+                    window.location.href = 'cuotiben.html?_v=20261222-134410';
                 } else if (targetText === '收藏本') {
                     const typeTab = Array.from(sourceTabs).find(t => t.textContent.trim() === '题型分类');
                     if (typeTab) typeTab.click();
                 } else if (targetText === '笔记本') {
-                    window.location.href = 'bijiben.html?tab=note&_v=20261222-123238';
+                    window.location.href = 'bijiben.html?tab=note&_v=20261222-134410';
                 } else if (targetText === '练习历史') {
-                    window.location.href = 'lianxi_lishi.html?_v=20261222-123238';
+                    window.location.href = 'lianxi_lishi.html?_v=20261222-134410';
                 }
             });
 
@@ -874,7 +874,7 @@
             if (window.history.length > 1) {
                 window.history.back();
             } else {
-                window.location.href = 'tiku.html?_v=20261222-123238';
+                window.location.href = 'tiku.html?_v=20261222-134410';
             }
         });
 
@@ -1258,7 +1258,7 @@
                 }
                 return;
             }
-            window.location.href = 'cuotiben_shiti_chakan.html?from=shoucangben&tab=&_v=20261222-123238' + encodeURIComponent('章节分类') + '&type=' + encodeURIComponent(title);
+            window.location.href = 'cuotiben_shiti_chakan.html?_v=20261222-134410&from=shoucangben&tab=' + encodeURIComponent('章节分类') + '&type=' + encodeURIComponent(title);
         }
 
         // 弹窗相关逻辑
@@ -1330,9 +1330,9 @@
                 // 这里可以根据标签切换显示不同的内容
                 console.log('切换到:', tab.textContent);
                 if (tab.textContent === '练习历史') {
-                    window.location.href = 'lianxi_lishi.html?_v=20261222-123238';
+                    window.location.href = 'lianxi_lishi.html?_v=20261222-134410';
                 } else if (tab.textContent === '收藏本') {
-                    window.location.href = 'shoucangben.html?_v=20261222-123238';
+                    window.location.href = 'shoucangben.html?_v=20261222-134410';
                 }
             });
 
@@ -1393,7 +1393,7 @@
                 btn.addEventListener('click', () => {
                     console.log('查看:', title);
                     // 跳转到错题本试题查看页
-                    window.location.href = 'cuotiben_shiti_chakan.html?from=shoucangben&type=&_v=20261222-123238' + encodeURIComponent(title);
+                    window.location.href = 'cuotiben_shiti_chakan.html?_v=20261222-134410&from=shoucangben&type=' + encodeURIComponent(title);
                 });
 
                 // 触摸事件（移动端优化）
@@ -1432,7 +1432,7 @@
                 return;
             }
             console.log('查看知识点错题:', title, count);
-            window.location.href = 'cuotiben_shiti_chakan.html?from=shoucangben&type=&_v=20261222-123238' + encodeURIComponent(title);
+            window.location.href = 'cuotiben_shiti_chakan.html?_v=20261222-134410&from=shoucangben&type=' + encodeURIComponent(title);
         }
 
         
@@ -1460,7 +1460,7 @@
         }
     </script>
 <!-- tiku-autoreload -->
-<meta name="tiku-build" content="20261222-123238">
+<meta name="tiku-build" content="20261222-134410">
 <script data-tiku-autoreload>
 (function () {
   var m = document.querySelector('meta[name="tiku-build"]');
