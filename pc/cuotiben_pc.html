@@ -190,6 +190,26 @@
             cursor: pointer;
         }
 
+        /* 返回键：置于二级导航「错题本」左侧（与移动端 header 同位置） */
+        .sub-nav-back {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 4px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+            cursor: pointer;
+            flex-shrink: 0;
+            background: none;
+            border: none;
+            transition: color 0.2s;
+        }
+
+        .sub-nav-back:hover {
+            color: #ff4d4f;
+        }
+
         .sub-nav-item:hover {
             background-color: #f5f5f5;
         }
@@ -2376,14 +2396,14 @@
 <body>
     <!-- 顶部导航栏 -->
     <header class="top-nav">
-        <div class="logo" onclick="window.location.href='../index.html?_v=20261210-115032'" style="cursor: pointer;">
+        <div class="logo" onclick="window.location.href='../index.html?_v=20261222-123238'" style="cursor: pointer;">
             <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMzIiIGZpbGw9InJnYigyNTEsMTQ2LDYwKSIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMjUiIHI9IjExIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9Ii45MiIvPjxwYXRoIGQ9Ik0zMiAzOWMtMTEuNSAwLTIwIDcuNC0yMCAxNi41VjY0aDQwdi04LjVDNTIgNDYuNCA0My41IDM5IDMyIDM5eiIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIuOTIiLz48L3N2Zz4=" alt="库课网校">
             <span style="font-weight: bold; color: #333;">库课网校</span>
         </div>
         <div class="nav-menu">
-            <a href="tiku_pc.html?_v=20261210-115032" class="nav-item">首页</a>
+            <a href="tiku_pc.html?_v=20261222-123238" class="nav-item">首页</a>
             <a href="#" class="nav-item">课程中心</a>
-            <a href="tiku_pc.html?_v=20261210-115032" class="nav-item active">题库</a>
+            <a href="tiku_pc.html?_v=20261222-123238" class="nav-item active">题库</a>
             <a href="#" class="nav-item">资讯</a>
             <a href="#" class="nav-item">直播日历</a>
             <a href="#" class="nav-item">各地专升本</a>
@@ -2394,8 +2414,8 @@
                 <button class="search-btn">搜索</button>
             </div>
             <div class="user-links">
-                <a href="xuexi_zhongxin_pc.html?_v=20261210-115032" class="user-link">学习中心</a>
-                <div class="notification" style="cursor: pointer;" onclick="window.location.href='xiaoxi_pc.html?_v=20261210-115032'">
+                <a href="xuexi_zhongxin_pc.html?_v=20261222-123238" class="user-link">学习中心</a>
+                <div class="notification" style="cursor: pointer;" onclick="window.location.href='xiaoxi_pc.html?_v=20261222-123238'">
                     <i class="fas fa-bell"></i>
                     <span class="notification-badge">3</span>
                 </div>
@@ -2409,10 +2429,14 @@
     <!-- 二级导航栏 -->
     <div class="sub-nav">
         <div class="sub-nav-content">
-            <div class="sub-nav-item active" onclick="window.location.href='cuotiben_pc.html?_v=20261210-115032'">错题本</div>
-            <div class="sub-nav-item" onclick="window.location.href='shoucangben_pc.html?_v=20261210-115032'">收藏本</div>
-            <div class="sub-nav-item" onclick="window.location.href='bijiben_pc.html?_v=20261210-115032'">笔记本</div>
-            <div class="sub-nav-item" onclick="window.location.href='lianxi_lishi_pc.html?_v=20261210-115032'">练习历史</div>
+            <div class="sub-nav-back" role="button" tabindex="0" aria-label="返回" onclick="subNavBack()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();subNavBack();}">
+                <i class="fas fa-arrow-left"></i>
+                <span>返回</span>
+            </div>
+            <div class="sub-nav-item active" onclick="window.location.href='cuotiben_pc.html?_v=20261222-123238'">错题本</div>
+            <div class="sub-nav-item" onclick="window.location.href='shoucangben_pc.html?_v=20261222-123238'">收藏本</div>
+            <div class="sub-nav-item" onclick="window.location.href='bijiben_pc.html?_v=20261222-123238'">笔记本</div>
+            <div class="sub-nav-item" onclick="window.location.href='lianxi_lishi_pc.html?_v=20261222-123238'">练习历史</div>
             <div class="sub-nav-item" id="data-range-tip" style="margin-left: 20px; color: #999; font-size: 12px; pointer-events: none;">仅展示所选目标下近三年的数据</div>
             <div style="margin-left: 12px; display: flex; align-items: center; gap: 12px;" id="pc-settings-btn-container">
                 <button class="settings-btn-pc" id="pc-settings-btn" onclick="openPcSettingsModal()">
@@ -2651,7 +2675,7 @@
                                         </div>
                                     </div>
                                     <p><strong>文字解析：</strong>本题是新增一级题型的示例题目，用于展示全新的一级题型功能。</p>
-                                    <div class="juyifansan-card" style="margin-top: 14px; margin-bottom: 14px; padding: 12px 18px; background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%); border: 1px solid #91d5ff; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.boxShadow='0 4px 12px rgba(24, 144, 255, 0.15)'" onmouseout="this.style.boxShadow='none'" onclick="window.location.href='dati_yemian_pc.html?from=juyifansan&mode=knowledge&title=新一级题型&_v=20261210-115032'">
+                                    <div class="juyifansan-card" style="margin-top: 14px; margin-bottom: 14px; padding: 12px 18px; background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%); border: 1px solid #91d5ff; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.boxShadow='0 4px 12px rgba(24, 144, 255, 0.15)'" onmouseout="this.style.boxShadow='none'" onclick="window.location.href='dati_yemian_pc.html?from=juyifansan&mode=knowledge&title=新一级题型&_v=20261222-123238'">
                                         <div style="display: flex; align-items: center; gap: 12px;">
                                             <div style="width: 36px; height: 36px; background-color: #1890ff; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 2px 6px rgba(24, 144, 255, 0.3);">
                                                 <i class="fas fa-lightbulb"></i>
@@ -2802,7 +2826,7 @@
                                         </div>
                                     </div>
                                     <p><strong>文字解析：</strong>"多行不义必自毙"出自《左传·郑伯克段于鄢》，是郑庄公评价共叔段的话。</p>
-                                    <div class="juyifansan-card" style="margin-top: 14px; margin-bottom: 14px; padding: 12px 18px; background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%); border: 1px solid #91d5ff; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.boxShadow='0 4px 12px rgba(24, 144, 255, 0.15)'" onmouseout="this.style.boxShadow='none'" onclick="window.location.href='dati_yemian_pc.html?from=juyifansan&mode=knowledge&title=成语出处&_v=20261210-115032'">
+                                    <div class="juyifansan-card" style="margin-top: 14px; margin-bottom: 14px; padding: 12px 18px; background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%); border: 1px solid #91d5ff; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.boxShadow='0 4px 12px rgba(24, 144, 255, 0.15)'" onmouseout="this.style.boxShadow='none'" onclick="window.location.href='dati_yemian_pc.html?from=juyifansan&mode=knowledge&title=成语出处&_v=20261222-123238'">
                                         <div style="display: flex; align-items: center; gap: 12px;">
                                             <div style="width: 36px; height: 36px; background-color: #1890ff; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 2px 6px rgba(24, 144, 255, 0.3);">
                                                 <i class="fas fa-lightbulb"></i>
@@ -2953,7 +2977,7 @@
                                         </div>
                                     </div>
                                     <p><strong>文字解析：</strong>"多行不义必自毙"和"退避三舍"均出自《左传》，"卧薪尝胆"出自《史记》，"纸上谈兵"出自《史记·廉颇蔺相如列传》。</p>
-                                    <div class="juyifansan-card" style="margin-top: 14px; margin-bottom: 14px; padding: 12px 18px; background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%); border: 1px solid #91d5ff; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.boxShadow='0 4px 12px rgba(24, 144, 255, 0.15)'" onmouseout="this.style.boxShadow='none'" onclick="window.location.href='dati_yemian_pc.html?from=juyifansan&mode=knowledge&title=古代文学&_v=20261210-115032'">
+                                    <div class="juyifansan-card" style="margin-top: 14px; margin-bottom: 14px; padding: 12px 18px; background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%); border: 1px solid #91d5ff; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.boxShadow='0 4px 12px rgba(24, 144, 255, 0.15)'" onmouseout="this.style.boxShadow='none'" onclick="window.location.href='dati_yemian_pc.html?from=juyifansan&mode=knowledge&title=古代文学&_v=20261222-123238'">
                                         <div style="display: flex; align-items: center; gap: 12px;">
                                             <div style="width: 36px; height: 36px; background-color: #1890ff; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 2px 6px rgba(24, 144, 255, 0.3);">
                                                 <i class="fas fa-lightbulb"></i>
@@ -3104,7 +3128,7 @@
                                         </div>
                                     </div>
                                     <p><strong>文字解析：</strong>《左传》是编年体史书，作者是左丘明，记载了春秋时期的历史。第一部纪传体史书是《史记》。</p>
-                                    <div class="juyifansan-card" style="margin-top: 14px; margin-bottom: 14px; padding: 12px 18px; background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%); border: 1px solid #91d5ff; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.boxShadow='0 4px 12px rgba(24, 144, 255, 0.15)'" onmouseout="this.style.boxShadow='none'" onclick="window.location.href='dati_yemian_pc.html?from=juyifansan&mode=knowledge&title=左传内容&_v=20261210-115032'">
+                                    <div class="juyifansan-card" style="margin-top: 14px; margin-bottom: 14px; padding: 12px 18px; background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%); border: 1px solid #91d5ff; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.boxShadow='0 4px 12px rgba(24, 144, 255, 0.15)'" onmouseout="this.style.boxShadow='none'" onclick="window.location.href='dati_yemian_pc.html?from=juyifansan&mode=knowledge&title=左传内容&_v=20261222-123238'">
                                         <div style="display: flex; align-items: center; gap: 12px;">
                                             <div style="width: 36px; height: 36px; background-color: #1890ff; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 2px 6px rgba(24, 144, 255, 0.3);">
                                                 <i class="fas fa-lightbulb"></i>
@@ -3261,7 +3285,7 @@
                                         </div>
                                     </div>
                                     <p><strong>文字解析：</strong>出自《老子》第六十四章，意思是合抱的大树，生长于细小的萌芽；九层的高台，筑起于每一堆泥土；千里的远行，是从脚下第一步开始走出来的。</p>
-                                    <div class="juyifansan-card" style="margin-top: 14px; margin-bottom: 14px; padding: 12px 18px; background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%); border: 1px solid #91d5ff; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.boxShadow='0 4px 12px rgba(24, 144, 255, 0.15)'" onmouseout="this.style.boxShadow='none'" onclick="window.location.href='dati_yemian_pc.html?from=juyifansan&mode=knowledge&title=名言警句&_v=20261210-115032'">
+                                    <div class="juyifansan-card" style="margin-top: 14px; margin-bottom: 14px; padding: 12px 18px; background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%); border: 1px solid #91d5ff; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.boxShadow='0 4px 12px rgba(24, 144, 255, 0.15)'" onmouseout="this.style.boxShadow='none'" onclick="window.location.href='dati_yemian_pc.html?from=juyifansan&mode=knowledge&title=名言警句&_v=20261222-123238'">
                                         <div style="display: flex; align-items: center; gap: 12px;">
                                             <div style="width: 36px; height: 36px; background-color: #1890ff; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 2px 6px rgba(24, 144, 255, 0.3);">
                                                 <i class="fas fa-lightbulb"></i>
@@ -3404,7 +3428,7 @@
                                         </div>
                                     </div>
                                     <p><strong>文字解析：</strong>"多行不义必自毙"出自《左传·郑伯克段于鄢》，不是《论语》。</p>
-                                    <div class="juyifansan-card" style="margin-top: 14px; margin-bottom: 14px; padding: 12px 18px; background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%); border: 1px solid #91d5ff; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.boxShadow='0 4px 12px rgba(24, 144, 255, 0.15)'" onmouseout="this.style.boxShadow='none'" onclick="window.location.href='dati_yemian_pc.html?from=juyifansan&mode=knowledge&title=文学背景&_v=20261210-115032'">
+                                    <div class="juyifansan-card" style="margin-top: 14px; margin-bottom: 14px; padding: 12px 18px; background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%); border: 1px solid #91d5ff; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.boxShadow='0 4px 12px rgba(24, 144, 255, 0.15)'" onmouseout="this.style.boxShadow='none'" onclick="window.location.href='dati_yemian_pc.html?from=juyifansan&mode=knowledge&title=文学背景&_v=20261222-123238'">
                                         <div style="display: flex; align-items: center; gap: 12px;">
                                             <div style="width: 36px; height: 36px; background-color: #1890ff; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 2px 6px rgba(24, 144, 255, 0.3);">
                                                 <i class="fas fa-lightbulb"></i>
@@ -3542,7 +3566,7 @@
                                         </div>
                                     </div>
                                     <p><strong>文字解析：</strong>《左传·郑伯克段于鄢》：“多行不义必自毙，子姑待之。” 意思是做坏事多了，一定会自食其果，自己招致灭亡。</p>
-                                    <div class="juyifansan-card" style="margin-top: 14px; margin-bottom: 14px; padding: 12px 18px; background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%); border: 1px solid #91d5ff; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.boxShadow='0 4px 12px rgba(24, 144, 255, 0.15)'" onmouseout="this.style.boxShadow='none'" onclick="window.location.href='dati_yemian_pc.html?from=juyifansan&mode=knowledge&title=成语出处&_v=20261210-115032'">
+                                    <div class="juyifansan-card" style="margin-top: 14px; margin-bottom: 14px; padding: 12px 18px; background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%); border: 1px solid #91d5ff; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.boxShadow='0 4px 12px rgba(24, 144, 255, 0.15)'" onmouseout="this.style.boxShadow='none'" onclick="window.location.href='dati_yemian_pc.html?from=juyifansan&mode=knowledge&title=成语出处&_v=20261222-123238'">
                                         <div style="display: flex; align-items: center; gap: 12px;">
                                             <div style="width: 36px; height: 36px; background-color: #1890ff; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 2px 6px rgba(24, 144, 255, 0.3);">
                                                 <i class="fas fa-lightbulb"></i>
@@ -3960,6 +3984,11 @@
     </footer>
 
     <script>
+
+        // 二级导航返回键：固定回到题库首页（支持键盘 Enter / 空格）
+        function subNavBack() {
+            window.location.href = 'tiku_pc.html?_v=20261222-123238';
+        }
         (function() {
             const sub = new URLSearchParams(window.location.search).get('sub');
             if (sub === 'shoucang' || sub === 'shoucangben' || sub === '收藏本') {
@@ -4041,15 +4070,15 @@
                 const label = item.textContent.trim();
                 
                 if (label === '题库') {
-                    window.location.href = 'tiku_pc.html?_v=20261210-115032';
+                    window.location.href = 'tiku_pc.html?_v=20261222-123238';
                 } else if (label === '错题本') {
                     switchSubNav('错题本');
                 } else if (label === '收藏本') {
                     switchSubNav('收藏本');
                 } else if (label === '笔记本') {
-                    window.location.href = 'bijiben_pc.html?tab=note&_v=20261210-115032';
+                    window.location.href = 'bijiben_pc.html?tab=note&_v=20261222-123238';
                 } else if (label === '练习历史') {
-                    window.location.href = 'lianxi_lishi_pc.html?_v=20261210-115032';
+                    window.location.href = 'lianxi_lishi_pc.html?_v=20261222-123238';
                 }
             });
         });
@@ -4746,7 +4775,7 @@
                 return;
             }
             const subQuery = isShoucang ? '&sub=shoucang' : '';
-            window.location.href = 'cuotiben_shiti_chakan_pc.html?tab=' + encodeURIComponent('章节分类') + '&type=' + encodeURIComponent(name) + subQuery;
+            window.location.href = 'cuotiben_shiti_chakan_pc.html?tab=&_v=20261222-123238' + encodeURIComponent('章节分类') + '&type=' + encodeURIComponent(name) + subQuery;
         }
 
         // 点击空白处关闭下拉菜单
@@ -4872,7 +4901,7 @@
             const isShoucang = document.querySelector('.sub-nav-item.active')?.textContent.trim() === '收藏本' ||
                                new URLSearchParams(window.location.search).get('sub') === 'shoucang';
             const subQuery = isShoucang ? '&sub=shoucang' : '';
-            window.location.href = 'cuotiben_shiti_chakan_pc.html?type=&_v=20261210-115032' + encodeURIComponent(name) + subQuery;
+            window.location.href = 'cuotiben_shiti_chakan_pc.html?type=&_v=20261222-123238' + encodeURIComponent(name) + subQuery;
         }
 
 
@@ -4895,13 +4924,6 @@
             `;
             document.body.appendChild(viewer);
         }
-
-        // 返回按钮功能
-        document.querySelectorAll('.return-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                window.history.back();
-            });
-        });
 
         // 初始化图片查看弹窗
         addImageViewer();
@@ -5346,7 +5368,7 @@
             returnBtn.addEventListener('click', () => {
                 console.log('返回题库');
                 // 返回题库PC页面
-                window.location.href = 'tiku_pc.html?_v=20261210-115032';
+                window.location.href = 'tiku_pc.html?_v=20261222-123238';
             });
         }
 
@@ -6242,7 +6264,7 @@
         </div>
     </div>
 <!-- tiku-autoreload -->
-<meta name="tiku-build" content="20261211-105500">
+<meta name="tiku-build" content="20261222-123238">
 <script data-tiku-autoreload>
 (function () {
   var m = document.querySelector('meta[name="tiku-build"]');

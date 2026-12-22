@@ -429,9 +429,9 @@
                 // 我们直接根据题库跳转到章节练习，让用户能去刷题！
                 let clickAction = `showToast('正在为您打开 ${item.title}...')`;
                 if (item.type === '题库模块') {
-                    clickAction = `window.location.href = 'yigou_mokuai_zhangjie.html?_v=20261210-115032'`;
+                    clickAction = `window.location.href = 'yigou_mokuai_zhangjie.html?_v=20261222-123238'`;
                 } else if (item.type === '题库单品') {
-                    clickAction = `window.location.href = 'shuati_mulu.html?_v=20261210-115032'`;
+                    clickAction = `window.location.href = 'shuati_mulu.html?_v=20261222-123238'`;
                 } else if (item.type === '试卷包') {
                     clickAction = `showToast('正在加载试卷：${item.title}')`;
                 } else if (item.type === '网课') {
@@ -520,7 +520,7 @@
         renderList();
     </script>
 <!-- tiku-autoreload -->
-<meta name="tiku-build" content="20261211-105500">
+<meta name="tiku-build" content="20261222-123238">
 <script data-tiku-autoreload>
 (function () {
   var m = document.querySelector('meta[name="tiku-build"]');

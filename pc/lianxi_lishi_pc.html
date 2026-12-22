@@ -186,6 +186,26 @@
             cursor: pointer;
         }
 
+        /* 返回键：置于二级导航「错题本」左侧（与移动端 header 同位置） */
+        .sub-nav-back {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 4px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+            cursor: pointer;
+            flex-shrink: 0;
+            background: none;
+            border: none;
+            transition: color 0.2s;
+        }
+
+        .sub-nav-back:hover {
+            color: #ff4d4f;
+        }
+
         .sub-nav-item:hover {
             background-color: #f5f5f5;
         }
@@ -419,14 +439,14 @@
 <body>
     <!-- 顶部导航栏 -->
     <header class="top-nav">
-        <div class="logo" onclick="window.location.href='../index.html?_v=20261210-115032'" style="cursor: pointer;">
+        <div class="logo" onclick="window.location.href='../index.html?_v=20261222-123238'" style="cursor: pointer;">
             <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMzIiIGZpbGw9InJnYigyNTEsMTQ2LDYwKSIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMjUiIHI9IjExIiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9Ii45MiIvPjxwYXRoIGQ9Ik0zMiAzOWMtMTEuNSAwLTIwIDcuNC0yMCAxNi41VjY0aDQwdi04LjVDNTIgNDYuNCA0My41IDM5IDMyIDM5eiIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIuOTIiLz48L3N2Zz4=" alt="库课网校">
             <span style="font-weight: bold; color: #333;">库课网校</span>
         </div>
         <div class="nav-menu">
-            <a href="tiku_pc.html?_v=20261210-115032" class="nav-item">首页</a>
+            <a href="tiku_pc.html?_v=20261222-123238" class="nav-item">首页</a>
             <a href="#" class="nav-item">课程中心</a>
-            <a href="tiku_pc.html?_v=20261210-115032" class="nav-item active">题库</a>
+            <a href="tiku_pc.html?_v=20261222-123238" class="nav-item active">题库</a>
             <a href="#" class="nav-item">资讯</a>
             <a href="#" class="nav-item">直播日历</a>
             <a href="#" class="nav-item">各地专升本</a>
@@ -437,7 +457,7 @@
                 <button class="search-btn">搜索</button>
             </div>
             <div class="user-links">
-                <a href="xuexi_zhongxin_pc.html?_v=20261210-115032" class="user-link">学习中心</a>
+                <a href="xuexi_zhongxin_pc.html?_v=20261222-123238" class="user-link">学习中心</a>
                 <div class="notification">
                     <i class="fas fa-bell"></i>
                     <span class="notification-badge">3</span>
@@ -452,6 +472,10 @@
     <!-- 二级导航栏 -->
     <div class="sub-nav">
         <div class="sub-nav-content">
+            <div class="sub-nav-back" role="button" tabindex="0" aria-label="返回" onclick="subNavBack()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();subNavBack();}">
+                <i class="fas fa-arrow-left"></i>
+                <span>返回</span>
+            </div>
             <div class="sub-nav-item">错题本</div>
             <div class="sub-nav-item">收藏本</div>
             <div class="sub-nav-item">笔记本</div>
@@ -462,14 +486,6 @@
 
     <!-- 主内容区域 -->
     <div class="main-container">
-        <!-- 返回键 -->
-        <div style="margin-bottom: 20px; display: flex; align-items: center;">
-            <div onclick="window.history.back()" style="cursor: pointer; color: #666; display: flex; align-items: center; gap: 8px; font-size: 14px; transition: color 0.2s; font-weight: 500;" onmouseover="this.style.color='#ff4d4f'" onmouseout="this.style.color='#666'">
-                <i class="fas fa-arrow-left"></i>
-                <span>返回</span>
-            </div>
-        </div>
-
         <div class="history-list">
             <!-- 1. 章节练习 -->
             <div class="history-card" onclick="viewAnalysis('章节练习');">
@@ -646,55 +662,60 @@
     </footer>
 
     <script>
+
+        // 二级导航返回键：固定回到题库首页（支持键盘 Enter / 空格）
+        function subNavBack() {
+            window.location.href = 'tiku_pc.html?_v=20261222-123238';
+        }
         // 二级导航点击事件
         document.querySelectorAll('.sub-nav-item').forEach(item => {
             item.addEventListener('click', () => {
                 const label = item.textContent.trim();
                 
                 if (label.includes('返回') || label === '题库') {
-                    window.location.href = 'tiku_pc.html?_v=20261210-115032';
+                    window.location.href = 'tiku_pc.html?_v=20261222-123238';
                 } else if (label === '错题本') {
-                    window.location.href = 'cuotiben_pc.html?_v=20261210-115032';
+                    window.location.href = 'cuotiben_pc.html?_v=20261222-123238';
                 } else if (label === '收藏本') {
-                    window.location.href = 'shoucangben_pc.html?_v=20261210-115032';
+                    window.location.href = 'shoucangben_pc.html?_v=20261222-123238';
                 } else if (label === '笔记本') {
-                    window.location.href = 'bijiben_pc.html?tab=note&_v=20261210-115032';
+                    window.location.href = 'bijiben_pc.html?tab=note&_v=20261222-123238';
                 } else if (label === '练习历史') {
-                    window.location.href = 'lianxi_lishi_pc.html?_v=20261210-115032';
+                    window.location.href = 'lianxi_lishi_pc.html?_v=20261222-123238';
                 }
             });
         });
 
         // 动作处理器
         function startPractice(subject) {
-            window.location.href = 'dati_yemian_pc.html?mode=knowledge&title=&_v=20261210-115032' + encodeURIComponent(subject);
+            window.location.href = 'dati_yemian_pc.html?mode=knowledge&title=&_v=20261222-123238' + encodeURIComponent(subject);
         }
 
         function continueGufen(subject) {
-            window.location.href = 'dati_yemian_pc.html?mode=gufen&title=&_v=20261210-115032' + encodeURIComponent(subject || '估分试卷');
+            window.location.href = 'dati_yemian_pc.html?mode=gufen&title=&_v=20261222-123238' + encodeURIComponent(subject || '估分试卷');
         }
 
         function viewReport(subject) {
             if (subject === '估分试卷') {
-                window.location.href = 'baogao_gufen_pc.html?title=&_v=20261210-115032' + encodeURIComponent(subject);
+                window.location.href = 'baogao_gufen_pc.html?title=&_v=20261222-123238' + encodeURIComponent(subject);
             } else if (subject === '大联考') {
-                window.location.href = 'baogao_guda_pc.html?from=daliankao&title=&_v=20261210-115032' + encodeURIComponent('2026届卓越联盟联合学业水准测试语文试卷');
+                window.location.href = 'baogao_guda_pc.html?from=daliankao&title=&_v=20261222-123238' + encodeURIComponent('2026届卓越联盟联合学业水准测试语文试卷');
             } else if (subject === '统考试卷') {
-                window.location.href = 'baogao_guda_pc.html?from=tongkao&title=&_v=20261210-115032' + encodeURIComponent('2026年普通高等学校招生全国统一考试高三学业诊断（一）');
+                window.location.href = 'baogao_guda_pc.html?from=tongkao&title=&_v=20261222-123238' + encodeURIComponent('2026年普通高等学校招生全国统一考试高三学业诊断（一）');
             } else if (subject === '模拟试卷') {
-                window.location.href = 'baogao_guda_pc.html?from=moni&status=teacher_reviewing&title=&_v=20261210-115032' + encodeURIComponent('2026届高三年级教学质量诊断性模拟考试（二）语文试卷');
+                window.location.href = 'baogao_guda_pc.html?from=moni&status=teacher_reviewing&title=&_v=20261222-123238' + encodeURIComponent('2026届高三年级教学质量诊断性模拟考试（二）语文试卷');
             } else if (subject === '月考试卷') {
-                window.location.href = 'baogao_guda_pc.html?from=yuekao&status=teacher_reviewed&title=&_v=20261210-115032' + encodeURIComponent('2026届高三下学期教学阶段质量检测（五月月考）语文试卷');
+                window.location.href = 'baogao_guda_pc.html?from=yuekao&status=teacher_reviewed&title=&_v=20261222-123238' + encodeURIComponent('2026届高三下学期教学阶段质量检测（五月月考）语文试卷');
             } else {
-                window.location.href = 'dati_baogao_pc.html?title=&_v=20261210-115032' + encodeURIComponent(subject);
+                window.location.href = 'dati_baogao_pc.html?title=&_v=20261222-123238' + encodeURIComponent(subject);
             }
         }
 
         function viewAnalysis(subject) {
             if (subject === '章节练习' || subject === '每日一练') {
-                window.location.href = 'baogao_zhangjie_pc.html?_v=20261210-115032';
+                window.location.href = 'baogao_zhangjie_pc.html?_v=20261222-123238';
             } else {
-                window.location.href = 'shiti_jiexi_pc.html?_v=20261210-115032';
+                window.location.href = 'shiti_jiexi_pc.html?_v=20261222-123238';
             }
         }
 
@@ -771,7 +792,7 @@
         renderPage(1);
     </script>
 <!-- tiku-autoreload -->
-<meta name="tiku-build" content="20261211-105500">
+<meta name="tiku-build" content="20261222-123238">
 <script data-tiku-autoreload>
 (function () {
   var m = document.querySelector('meta[name="tiku-build"]');
