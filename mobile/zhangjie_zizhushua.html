@@ -998,6 +998,21 @@
                 </div>
             </div>
 
+            <!-- 题型筛选（支持多选） -->
+            <div id="question-type-section">
+                <div class="section-title">题型<span style="font-size: 13px; font-weight: normal; color: #8c8c8c; margin-left: 4px;">（支持多选）</span></div>
+                <div class="filter-grid type-grid">
+                    <div class="filter-btn active" data-type="all">全部</div>
+                    <div class="filter-btn" data-type="single">单选题</div>
+                    <div class="filter-btn" data-type="multiple">多选题</div>
+                    <div class="filter-btn" data-type="indefinite">不定项选择题</div>
+                    <div class="filter-btn" data-type="fill">填空题</div>
+                    <div class="filter-btn" data-type="judge">判断题</div>
+                    <div class="filter-btn" data-type="essay">问答题</div>
+                    <div class="filter-btn" data-type="material">材料题</div>
+                </div>
+            </div>
+
             <div id="question-difficulty-section">
                 <div class="section-title">难度<span style="font-size: 13px; font-weight: normal; color: #8c8c8c; margin-left: 4px;">（支持多选）</span></div>
                 <div class="filter-grid difficulty-grid">
@@ -1040,18 +1055,6 @@
             </div>
         </div>
 
-            <!-- 题型筛选（支持多选） -->
-            <div id="question-type-section">
-                <div class="section-title">题型<span style="font-size: 13px; font-weight: normal; color: #8c8c8c; margin-left: 4px;">（支持多选）</span></div>
-                <div class="filter-grid type-grid">
-                    <div class="filter-btn active" data-type="all">全部</div>
-                    <div class="filter-btn" data-type="new-level-1">新一级题型</div>
-                    <div class="filter-btn" data-type="single">单选题</div>
-                    <div class="filter-btn" data-type="multiple">多选题</div>
-                    <div class="filter-btn" data-type="judge">判断题</div>
-                    <div class="filter-btn" data-type="essay">简答题</div>
-                </div>
-            </div>
 
         <button class="confirm-btn" id="confirm-settings-btn">确定</button>
     </div>
@@ -1174,7 +1177,7 @@
         function view解析(title) {
             showToast('正在加载 “' + title + '” 的答题报告...');
             setTimeout(() => {
-                window.location.href = 'baogao_zhangjie.html?_v=20261222-134410';
+                window.location.href = 'baogao_zhangjie.html?_v=20261230-003220';
             }, 1000);
         }
 
@@ -1185,7 +1188,7 @@
             }
             showToast(msg);
             setTimeout(() => {
-                window.location.href = 'dati_yemian.html?mode=zizhushua&_v=20261222-134410';
+                window.location.href = 'dati_yemian.html?mode=zizhushua&_v=20261230-003220';
             }, 1000);
         }
 
@@ -1391,7 +1394,7 @@
         });
     </script>
 <!-- tiku-autoreload -->
-<meta name="tiku-build" content="20261222-134410">
+<meta name="tiku-build" content="20261230-003220">
 <script data-tiku-autoreload>
 (function () {
   var m = document.querySelector('meta[name="tiku-build"]');

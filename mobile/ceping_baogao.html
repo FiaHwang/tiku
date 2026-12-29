@@ -762,7 +762,7 @@
             if (window.history.length > 1 && document.referrer) {
                 window.history.back();
             } else {
-                window.location.href = 'ai_ceping.html?_v=20261222-134410';
+                window.location.href = 'ai_ceping.html?_v=20261230-003220';
             }
         }
 
@@ -867,13 +867,13 @@
         function viewQuestion(qNum) {
             showToast(`正在跳转查看第 ${qNum} 题试题详情...`);
             setTimeout(() => {
-                window.location.href = `shiti_jiexi.html?q=${qNum}&_v=20261222-134410`;
+                window.location.href = `shiti_jiexi.html?q=${qNum}&_v=20261230-003220`;
             }, 400);
         }
 
         // 试题解析
         function goToAnalysis() {
-            window.location.href = 'shiti_jiexi.html?_v=20261222-134410';
+            window.location.href = 'shiti_jiexi.html?_v=20261230-003220';
         }
 
         // 重新测评
@@ -884,11 +884,11 @@
                 const province = params.get('province');
                 const subject = params.get('subject');
                 if (exam || province || subject) {
-                    window.location.href = `ai_ceping.html?exam=${encodeURIComponent(exam || '')}&province=${encodeURIComponent(province || '')}&subject=${encodeURIComponent(subject || '')}&_v=20261222-134410`;
+                    window.location.href = `ai_ceping.html?exam=${encodeURIComponent(exam || '')}&province=${encodeURIComponent(province || '')}&subject=${encodeURIComponent(subject || '')}&_v=20261230-003220`;
                     return;
                 }
             } catch (e) {}
-            window.location.href = 'ai_ceping.html?_v=20261222-134410';
+            window.location.href = 'ai_ceping.html?_v=20261230-003220';
         }
 
         // 解锁课程
@@ -1011,7 +1011,7 @@
         })();
     </script>
 <!-- tiku-autoreload -->
-<meta name="tiku-build" content="20261222-134410">
+<meta name="tiku-build" content="20261230-003220">
 <script data-tiku-autoreload>
 (function () {
   var m = document.querySelector('meta[name="tiku-build"]');

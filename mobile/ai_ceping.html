@@ -576,7 +576,7 @@
             if (window.history.length > 1) {
                 window.history.back();
             } else {
-                window.location.href = 'tiku.html?_v=20261222-134410';
+                window.location.href = 'tiku.html?_v=20261230-003220';
             }
         }
 
@@ -713,7 +713,7 @@
 
             showToast(`正在生成【${province} ${exam} - ${paperName}】AI测评卷...`);
             setTimeout(() => {
-                window.location.href = `dati_yemian.html?mode=ai_ceping&subject=${encodeURIComponent(subject)}&paper=${encodeURIComponent(paperName)}&_v=20261222-134410`;
+                window.location.href = `dati_yemian.html?mode=ai_ceping&subject=${encodeURIComponent(subject)}&paper=${encodeURIComponent(paperName)}&_v=20261230-003220`;
             }, 600);
         }
 
@@ -722,11 +722,11 @@
             const subject = document.getElementById('subjectSelect') ? document.getElementById('subjectSelect').value : '语文';
             const province = document.getElementById('provinceSelect') ? document.getElementById('provinceSelect').value : '河南省';
             const exam = document.getElementById('examTypeSelect') ? document.getElementById('examTypeSelect').value : '专升本';
-            window.location.href = `ceping_baogao.html?exam=${encodeURIComponent(exam)}&province=${encodeURIComponent(province)}&subject=${encodeURIComponent(subject)}&_v=20261222-134410`;
+            window.location.href = `ceping_baogao.html?exam=${encodeURIComponent(exam)}&province=${encodeURIComponent(province)}&subject=${encodeURIComponent(subject)}&_v=20261230-003220`;
         }
     </script>
 <!-- tiku-autoreload -->
-<meta name="tiku-build" content="20261222-134410">
+<meta name="tiku-build" content="20261230-003220">
 <script data-tiku-autoreload>
 (function () {
   var m = document.querySelector('meta[name="tiku-build"]');

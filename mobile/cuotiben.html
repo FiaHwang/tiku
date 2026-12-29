@@ -1028,7 +1028,7 @@
         <div id="by-photo-section" style="display: none;">
             <div class="photo-error-list" style="padding-bottom: 80px;">
                 <!-- 拍照错题项 1 -->
-                <div class="photo-error-item" onclick="window.location.href='paizhao_cuoti_chakan.html?_v=20261222-134410'">
+                <div class="photo-error-item" onclick="window.location.href='paizhao_cuoti_chakan.html?_v=20261230-003220'">
                     <div class="photo-error-header">
                         <div class="photo-error-date">2026-02-04 14:30</div>
                     </div>
@@ -1040,7 +1040,7 @@
                 </div>
 
                 <!-- 拍照错题项 2 -->
-                <div class="photo-error-item" onclick="window.location.href='paizhao_cuoti_chakan.html?_v=20261222-134410'">
+                <div class="photo-error-item" onclick="window.location.href='paizhao_cuoti_chakan.html?_v=20261230-003220'">
                     <div class="photo-error-header">
                         <div class="photo-error-date">2026-02-03 16:45</div>
                     </div>
@@ -1052,7 +1052,7 @@
                 </div>
 
                 <!-- 拍照错题项 3 -->
-                <div class="photo-error-item" onclick="window.location.href='paizhao_cuoti_chakan.html?_v=20261222-134410'">
+                <div class="photo-error-item" onclick="window.location.href='paizhao_cuoti_chakan.html?_v=20261230-003220'">
                     <div class="photo-error-header">
                         <div class="photo-error-date">2026-02-02 09:15</div>
                     </div>
@@ -1066,7 +1066,7 @@
 
             <!-- 底部操作按钮 - 悬浮放在页面最底部 -->
             <div style="position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto; background: #fff; padding: 12px 16px; border-top: 1px solid #f0f0f0; box-shadow: 0 -2px 10px rgba(0,0,0,0.08); z-index: 100; display: flex; gap: 12px; justify-content: center;">
-                <button onclick="window.location.href='paicuoti.html?_v=20261222-134410'" style="flex: 1; height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; background: #ff4d4f; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; -webkit-tap-highlight-color: transparent;">
+                <button onclick="window.location.href='paicuoti.html?_v=20261230-003220'" style="flex: 1; height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; background: #ff4d4f; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; -webkit-tap-highlight-color: transparent;">
                     <i class="fas fa-camera"></i> 拍照
                 </button>
                 <button onclick="selectFromAlbum()" style="flex: 1; height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; background: #fff; color: #333; border: 1px solid #d9d9d9; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; -webkit-tap-highlight-color: transparent;">
@@ -1459,7 +1459,7 @@
                 showCustomAlert('该章节目前没有错题哦！');
                 return;
             }
-            window.location.href = 'cuotiben_shiti_chakan.html?_v=20261222-134410&from=cuotiben&tab=' + encodeURIComponent('章节分类') + '&type=' + encodeURIComponent(title);
+            window.location.href = 'cuotiben_shiti_chakan.html?_v=20261230-003220&from=cuotiben&tab=' + encodeURIComponent('章节分类') + '&type=' + encodeURIComponent(title);
         }
 
         // 弹窗相关逻辑
@@ -1534,11 +1534,11 @@
                     const typeTab = Array.from(sourceTabs).find(t => t.textContent.trim() === '题型分类');
                     if (typeTab) typeTab.click();
                 } else if (targetText === '收藏本') {
-                    window.location.href = 'shoucangben.html?_v=20261222-134410';
+                    window.location.href = 'shoucangben.html?_v=20261230-003220';
                 } else if (targetText === '笔记本') {
-                    window.location.href = 'bijiben.html?tab=note&_v=20261222-134410';
+                    window.location.href = 'bijiben.html?tab=note&_v=20261230-003220';
                 } else if (targetText === '练习历史') {
-                    window.location.href = 'lianxi_lishi.html?_v=20261222-134410';
+                    window.location.href = 'lianxi_lishi.html?_v=20261230-003220';
                 }
             });
 
@@ -1625,7 +1625,7 @@
                 btn.addEventListener('click', () => {
                     console.log('查看:', title);
                     // 跳转到错题本试题查看页
-                    window.location.href = 'cuotiben_shiti_chakan.html?_v=20261222-134410&from=cuotiben&type=' + encodeURIComponent(title);
+                    window.location.href = 'cuotiben_shiti_chakan.html?_v=20261230-003220&from=cuotiben&type=' + encodeURIComponent(title);
                 });
 
                 // 触摸事件（移动端优化）
@@ -1664,7 +1664,7 @@
                 return;
             }
             console.log('查看知识点错题:', title, count);
-            window.location.href = 'cuotiben_shiti_chakan.html?_v=20261222-134410&from=cuotiben&type=' + encodeURIComponent(title);
+            window.location.href = 'cuotiben_shiti_chakan.html?_v=20261230-003220&from=cuotiben&type=' + encodeURIComponent(title);
         }
 
         // 返回按钮功能
@@ -1673,7 +1673,7 @@
             if (window.history.length > 1) {
                 window.history.back();
             } else {
-                window.location.href = 'tiku.html?_v=20261222-134410';
+                window.location.href = 'tiku.html?_v=20261230-003220';
             }
         });
 
@@ -1753,7 +1753,7 @@
                         try {
                             const imageUrl = event.target.result;
                             localStorage.setItem('cropImageUrl', imageUrl);
-                            window.location.href = 'jiequ_zhaopian.html?_v=20261222-134410';
+                            window.location.href = 'jiequ_zhaopian.html?_v=20261230-003220';
                         } catch (error) {
                             console.error('处理图片失败:', error);
                             showCustomAlert('处理图片失败，请重试');
@@ -1894,7 +1894,7 @@
         }
     </script>
 <!-- tiku-autoreload -->
-<meta name="tiku-build" content="20261222-134410">
+<meta name="tiku-build" content="20261230-003220">
 <script data-tiku-autoreload>
 (function () {
   var m = document.querySelector('meta[name="tiku-build"]');

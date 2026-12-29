@@ -682,18 +682,18 @@
             // 若 200ms 后仍留在当前页面（例如在 iframe 或直接刷新无上一页），则兜底跳转回 ai_chuangguan.html
             setTimeout(function() {
                 if (window.location.href === currentHref) {
-                    window.location.href = 'ai_chuangguan.html?_v=20261222-134410';
+                    window.location.href = 'ai_chuangguan.html?_v=20261230-003220';
                 }
             }, 200);
         }
 
         function handleKpClick(kpName) {
             // 点击知识点可跳转至该知识点练习或专项突破
-            window.location.href = `dati_yemian.html?mode=knowledge&title=${encodeURIComponent(kpName)}&_v=20261222-134410`;
+            window.location.href = `dati_yemian.html?mode=knowledge&title=${encodeURIComponent(kpName)}&_v=20261230-003220`;
         }
     </script>
 <!-- tiku-autoreload -->
-<meta name="tiku-build" content="20261222-134410">
+<meta name="tiku-build" content="20261230-003220">
 <script data-tiku-autoreload>
 (function () {
   var m = document.querySelector('meta[name="tiku-build"]');

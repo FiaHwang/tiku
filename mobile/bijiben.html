@@ -566,14 +566,14 @@
             tab.addEventListener('click', () => {
                 const targetText = tab.textContent.trim();
                 if (targetText === '错题本') {
-                    window.location.href = 'cuotiben.html?_v=20261222-134410';
+                    window.location.href = 'cuotiben.html?_v=20261230-003220';
                 } else if (targetText === '收藏本') {
-                    window.location.href = 'shoucangben.html?_v=20261222-134410';
+                    window.location.href = 'shoucangben.html?_v=20261230-003220';
                 } else if (targetText === '笔记本') {
                     const typeTab = Array.from(sourceTabs).find(t => t.textContent.trim() === '题型分类');
                     if (typeTab) typeTab.click();
                 } else if (targetText === '练习历史') {
-                    window.location.href = 'lianxi_lishi.html?_v=20261222-134410';
+                    window.location.href = 'lianxi_lishi.html?_v=20261230-003220';
                 }
             });
 
@@ -611,7 +611,7 @@
 
         // 返回按钮功能
         backBtn.addEventListener('click', () => {
-            window.location.href = 'tiku.html?_v=20261222-134410';
+            window.location.href = 'tiku.html?_v=20261230-003220';
         });
 
         // 知识点体系数据
@@ -898,7 +898,7 @@
                 showToast('该章节目前没有笔记哦！');
                 return;
             }
-            window.location.href = 'cuotiben_shiti_chakan.html?_v=20261222-134410&from=bijiben&tab=' + encodeURIComponent('章节分类') + '&type=' + encodeURIComponent(title);
+            window.location.href = 'cuotiben_shiti_chakan.html?_v=20261230-003220&from=bijiben&tab=' + encodeURIComponent('章节分类') + '&type=' + encodeURIComponent(title);
         }
 
         let systemSelectorMode = 'knowledge';
@@ -976,7 +976,7 @@
                 showToast('该知识点目前没有笔记哦！');
                 return;
             }
-            window.location.href = 'cuotiben_shiti_chakan.html?_v=20261222-134410&from=bijiben&type=' + encodeURIComponent(title);
+            window.location.href = 'cuotiben_shiti_chakan.html?_v=20261230-003220&from=bijiben&type=' + encodeURIComponent(title);
         }
 
         // 查看卡片笔记按钮
@@ -985,7 +985,7 @@
             if (btn) {
                 const title = card.querySelector('.error-category-title').textContent.trim();
                 btn.addEventListener('click', () => {
-                    window.location.href = 'cuotiben_shiti_chakan.html?_v=20261222-134410&from=bijiben&type=' + encodeURIComponent(title);
+                    window.location.href = 'cuotiben_shiti_chakan.html?_v=20261230-003220&from=bijiben&type=' + encodeURIComponent(title);
                 });
             }
         });
@@ -1027,7 +1027,7 @@
         }
     </script>
 <!-- tiku-autoreload -->
-<meta name="tiku-build" content="20261222-134410">
+<meta name="tiku-build" content="20261230-003220">
 <script data-tiku-autoreload>
 (function () {
   var m = document.querySelector('meta[name="tiku-build"]');
